@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>2026釜山跨年（無 BIG3 悠閒版）</title>
+<style>
+  :root {
+    font-size: 20px; /* 放大字體格式 */
+    --tabs-h: 48px;
+    --bg: #f4f3ef;
+    --card: #ffffff;
+    --surface: #faf9f6;
+    --ink: #182230;
+    --ink-soft: #475569;
+    --muted: #64748b;
+    --line: rgba(24, 34, 48, 0.09);
+    --line-strong: rgba(24, 34, 48, 0.16);
+    --brand: #1b4965;
+    --brand-mid: #27668c;
+    --brand-soft: #eef5f9;
+    --warm: #b45309;
+    --warm-bg: #fdf8ef;
+    --warm-border: #f0cfa0;
+    --scenic-bg: #f0f7fb;
+    --scenic-border: #bfdeee;
+    --scenic-ink: #144966;
+    --naver: #047857;
+    --naver-bg: #ecfdf5;
+    --naver-border: #a7f3d0;
+    --pass-bg: #e7f6ef;
+    --pass-ink: #0f5c41;
+    --tmoney-bg: #fceeee;
+    --tmoney-ink: #9b2226;
+    --mixed-bg: #f2eefc;
+    --mixed-ink: #5b21b6;
+    --radius: 16px;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    padding-bottom: 52px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+
+  /* Editorial Hero Header (Compact) */
+  .hero {
+    background: linear-gradient(145deg, #102536 0%, #1b4965 55%, #2b6e91 100%);
+    color: #fff;
+    padding: 11px 0 12px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 1.26rem;
+    line-height: 1.28;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  .info-pill {
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 13px;
+    padding: 9px 13px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    backdrop-filter: blur(8px);
+  }
+  .info-pill strong {
+    display: block;
+    font-size: 0.82rem;
+    color: #cde8f6;
+    margin-bottom: 2px;
+  }
+
+  /* Compact Hotel Quick Card */
+  .hotel-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    padding: 12px 14px;
+    margin: 12px 0 10px;
+  }
+  .hotel-compact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hotel-info {
+    min-width: 0;
+    flex: 1 1 240px;
+  }
+  .hotel-title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .hotel-title {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .hotel-kr {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .hotel-meta {
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .hotel-btns {
+    flex: 0 0 auto;
+    width: 170px;
+    margin-top: 0;
+  }
+
+  /* Single-Row Search + 3 Quick Tool Buttons */
+  .search-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin: 0 0 10px;
+    box-shadow: var(--shadow-sm);
+  }
+  .search-box {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  .search-select {
+    flex: 0 0 auto;
+    width: 112px;
+    border: 1.5px solid #d5dbe3;
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .search-select:focus {
+    border-color: var(--brand);
+    background: #fff;
+  }
+  .search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 1.5px solid #d5dbe3;
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 0.88rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .15s, background .15s;
+    font-family: inherit;
+  }
+  .search-input:focus {
+    border-color: var(--brand);
+    background: #fff;
+  }
+  .search-clear {
+    flex: 0 0 auto;
+    background: #edf1f5;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+    display: none;
+    white-space: nowrap;
+  }
+
+  /* 3 Compact Tool Buttons: 拆單 / 支付優惠 / 匯率 */
+  .tool-btn-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 6px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s ease;
+    white-space: nowrap;
+  }
+  .tool-btn:active { transform: scale(0.97); }
+  .tool-btn.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(27, 73, 101, 0.22);
+  }
+
+  /* Expandable Tool Drawer */
+  .tool-panel {
+    margin: 0 0 12px;
+    display: none;
+  }
+  .tool-panel.open {
+    display: block;
+  }
+  .tool-drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  .tool-drawer-title {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .tool-close-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Compact Single-Line Sticky Day Navigation */
+  #tabsAnchor {
+    height: 1px;
+    margin-top: -1px;
+  }
+  .tabs-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244, 243, 239, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-strong);
+    padding: 7px 0;
+    margin-bottom: 14px;
+  }
+  .tabs-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 14px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .tabs-scroll::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 15px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .tab-btn.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+    box-shadow: 0 3px 9px rgba(27, 73, 101, 0.24);
+  }
+
+  /* Day Summary Header */
+  .day-header {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-md);
+  }
+  .day-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .day-title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .ticket-badge {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .ticket-pass { background: var(--pass-bg); color: var(--pass-ink); }
+  .ticket-tmoney { background: var(--tmoney-bg); color: var(--tmoney-ink); }
+  .ticket-mixed { background: var(--mixed-bg); color: var(--mixed-ink); }
+
+  .route-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 11px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    margin-bottom: 10px;
+  }
+  .route-node {
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .route-arrow {
+    color: #94a3b8;
+    font-weight: 800;
+    font-size: 0.78rem;
+  }
+  .day-alert {
+    background: var(--warm-bg);
+    border-left: 4px solid #d97706;
+    color: #78350f;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  /* Timeline Section Blocks */
+  .block {
+    margin-bottom: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 15px;
+    box-shadow: var(--shadow-sm);
+  }
+  .block-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .time-pill {
+    background: var(--brand);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 7px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.2px;
+  }
+  .block-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .block-transit {
+    font-size: 0.87rem;
+    color: #2c3e50;
+    background: var(--brand-soft);
+    border-left: 3.5px solid var(--brand-mid);
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin: 0 0 11px;
+  }
+  .transit-map-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .naver-station-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #ffffff;
+    border: 1px solid #34d399;
+    color: var(--naver);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    transition: transform .08s, background .15s;
+  }
+  .naver-station-btn:active {
+    transform: scale(0.96);
+    background: var(--naver-bg);
+  }
+
+  /* Ultra-clean Single-Row Collapsible Food Bar */
+  .food-drawer {
+    margin-top: 8px;
+  }
+  .food-toggle-bar {
+    width: 100%;
+    text-align: left;
+    background: var(--warm-bg);
+    border: 1.5px solid var(--warm-border);
+    border-radius: 11px;
+    padding: 9px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #78350f;
+    font-size: 0.88rem;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all .15s ease;
+  }
+  .food-toggle-bar:hover {
+    background: #fef3dc;
+    border-color: #eab354;
+  }
+  .food-toggle-bar.is-open {
+    position: sticky;
+    top: var(--tabs-h);
+    z-index: 35;
+    background: #182230;
+    border-color: #182230;
+    color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    margin-bottom: 12px;
+  }
+  .food-toggle-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .food-toggle-hint {
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: #b45309;
+    margin-left: 4px;
+  }
+  .food-toggle-bar.is-open .food-toggle-hint {
+    color: #fde68a;
+  }
+  .food-bottom-close {
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  /* Filter / Toggle Bars inside blocks */
+  .sub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 2px 0 10px;
+  }
+  .sub-btn {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .sub-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .drone-box {
+    background: var(--scenic-bg);
+    border: 1px solid var(--scenic-border);
+    border-radius: 11px;
+    padding: 10px 13px;
+    font-size: 0.87rem;
+    color: var(--scenic-ink);
+    margin-bottom: 10px;
+  }
+
+  /* Place Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .card-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #eaeef3;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .card-tag.main {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f5d08a;
+  }
+  .card-name {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .card-kr {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 2px 0 9px;
+  }
+  .meta-list {
+    font-size: 0.86rem;
+    color: #293548;
+    margin: 0 0 9px;
+    padding: 0;
+    list-style: none;
+  }
+  .meta-list li {
+    margin-bottom: 3px;
+  }
+  .price-line {
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .twd-approx {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--brand-mid);
+    margin-left: 4px;
+    display: inline-block;
+  }
+  .card-desc {
+    font-size: 0.87rem;
+    color: var(--ink-soft);
+    margin: 0 0 10px;
+  }
+
+  /* Highlight Callout Boxes */
+  .hl-box {
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 0.85rem;
+    margin-bottom: 11px;
+    line-height: 1.52;
+  }
+  .hl-box.no-btn-mb {
+    margin-bottom: 0;
+  }
+  .hl-food {
+    background: var(--warm-bg);
+    border-left: 3.5px solid #e09f3e;
+    color: #78350f;
+  }
+  .hl-scenic {
+    background: var(--scenic-bg);
+    border-left: 3.5px solid #3888b3;
+    color: var(--scenic-ink);
+  }
+  .hl-label {
+    font-weight: 800;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* Compact Single-Row Action Buttons (No Icons) */
+  .btn-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: auto;
+  }
+  .btn-row.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 240px;
+  }
+  .act-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform .08s, background .15s;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .act-btn:active { transform: scale(0.96); }
+  .act-google { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+  .act-naver { background: var(--naver-bg); border-color: var(--naver-border); color: var(--naver); }
+  .act-ig { background: #fdf2f8; border-color: #fbcfe8; color: #be185d; }
+  .act-copy { background: #f1f5f9; border-color: #d5dbe3; color: #334155; }
+
+  /* Generic Panel */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Search Result Banner */
+  .search-banner {
+    background: var(--brand-soft);
+    border: 1px solid #b6d3e4;
+    color: var(--brand);
+    border-radius: 11px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .day-badge-inline {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    background: var(--brand);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+  }
+
+  /* === Tool 1: 拆 (雙人共同記帳) === */
+  .ledger-lock-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .ledger-lock-desc {
+    margin: 0 0 13px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.52;
+  }
+  .ledger-config-warn {
+    background: var(--warm-bg);
+    border: 1px solid var(--warm-border);
+    border-left: 4px solid #d97706;
+    color: #78350f;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .ledger-error-box {
+    background: var(--tmoney-bg);
+    border: 1px solid #f5c2c7;
+    border-left: 4px solid var(--tmoney-ink);
+    color: var(--tmoney-ink);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 11px;
+    line-height: 1.5;
+  }
+  .ledger-pass-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ledger-input {
+    width: 100%;
+    border: 1.5px solid #cbd5e1;
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.92rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .15s, background .15s;
+    font-family: inherit;
+  }
+  .ledger-input:focus {
+    border-color: var(--brand);
+    background: #fff;
+  }
+  .ledger-eye-btn {
+    flex: 0 0 auto;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: var(--ink-soft);
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ledger-primary-btn {
+    width: 100%;
+    border: none;
+    background: var(--brand);
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .15s, transform .08s, opacity .15s;
+    font-family: inherit;
+  }
+  .ledger-primary-btn:hover { background: #14384e; }
+  .ledger-primary-btn:active { transform: scale(0.98); }
+  .ledger-primary-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .balance-hero {
+    background: linear-gradient(145deg, #102536 0%, #1b4965 60%, #27668c 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 15px 15px 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-md);
+  }
+  .balance-eyebrow {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #cde8f6;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .balance-verdict {
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.38;
+    margin: 0 0 12px;
+  }
+  .balance-verdict .verdict-twd {
+    display: inline-block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #fde68a;
+  }
+  .balance-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .stat-tile {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 11px;
+    padding: 9px 10px;
+  }
+  .stat-label {
+    font-size: 0.74rem;
+    color: #cde8f6;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .stat-krw {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+  .stat-twd {
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .ledger-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ledger-panel-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .me-status-btn {
+    background: var(--brand-soft);
+    border: 1px solid #b6d3e4;
+    color: var(--brand);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .identity-prompt {
+    background: var(--warm-bg);
+    border: 1.5px solid var(--warm-border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin-bottom: 12px;
+  }
+  .identity-prompt-text {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #78350f;
+    margin-bottom: 8px;
+  }
+  .identity-btn-row, .payer-segment {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .identity-pick-btn {
+    border: 1.5px solid var(--brand);
+    background: #fff;
+    color: var(--brand);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .identity-pick-btn.meiji {
+    border-color: var(--warm);
+    color: #92400e;
+  }
+  .payer-opt {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .payer-opt.active-qq {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  .payer-opt.active-mj {
+    background: #b45309;
+    border-color: #b45309;
+    color: #fff;
+  }
+  .ledger-field {
+    margin-bottom: 10px;
+  }
+  .ledger-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+  .krw-preview {
+    margin-top: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .krw-preview.has-val {
+    background: var(--brand-soft);
+    border-color: #b6d3e4;
+    color: var(--brand);
+  }
+  .ledger-refresh-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 5px 11px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .ledger-refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .tx-date-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .tx-date-group {
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .tx-date-btn {
+    width: 100%;
+    border: none;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+  }
+  .tx-date-btn.is-open {
+    background: var(--brand-soft);
+    border-bottom: 1px solid #b6d3e4;
+  }
+  .tx-date-left {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+  }
+  .tx-date-title {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .tx-date-count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .tx-date-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .tx-date-sum {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+  }
+  .tx-date-arrow {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .tx-date-body {
+    padding: 9px;
+    background: #ffffff;
+  }
+  .tx-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tx-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .tx-left { min-width: 0; flex: 1; }
+  .tx-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+  .payer-pill {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .payer-pill.qq { background: var(--brand-soft); color: var(--brand); border: 1px solid #b6d3e4; }
+  .payer-pill.mj { background: var(--warm-bg); color: #92400e; border: 1px solid var(--warm-border); }
+  .tx-time { font-size: 0.76rem; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tx-name { font-size: 0.94rem; font-weight: 800; color: var(--ink); word-break: break-word; line-height: 1.35; }
+  .tx-right {
+    text-align: right;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+  }
+  .tx-krw { font-size: 0.96rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .tx-twd { font-size: 0.74rem; font-weight: 700; color: var(--brand-mid); }
+  .tx-del-btn {
+    border: 1px solid #f5c2c7;
+    background: #fff;
+    color: var(--tmoney-ink);
+    border-radius: 7px;
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .tx-del-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .tx-empty {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.86rem;
+    padding: 18px 10px;
+    background: var(--surface);
+    border: 1px dashed var(--line-strong);
+    border-radius: 11px;
+  }
+  .ledger-tools-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .ledger-share-btn {
+    border: 1.5px solid #9dc3d9;
+    background: var(--brand-soft);
+    color: var(--brand);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .ledger-logout-btn {
+    border: 1.5px solid #e2e8f0;
+    background: #fff;
+    color: var(--ink-soft);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ledger-tools-note {
+    margin: 8px 0 0;
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* === Tool 2: 匯率 (韓幣兌台幣・即時更新) === */
+  .fx-input-wrap {
+    position: relative;
+    margin-bottom: 9px;
+  }
+  .fx-prefix {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .fx-input {
+    padding-left: 34px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .fx-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 11px;
+  }
+  .fx-chip {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 7px 4px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    font-family: inherit;
+    transition: transform .08s, background .15s;
+    white-space: nowrap;
+  }
+  .fx-chip:active { transform: scale(0.97); background: var(--brand-soft); color: var(--brand); }
+  .fx-chip.clear-chip {
+    background: var(--tmoney-bg);
+    border-color: #f5c2c7;
+    color: var(--tmoney-ink);
+  }
+  .fx-result-box {
+    background: var(--brand-soft);
+    border: 1px solid #b6d3e4;
+    color: var(--brand);
+    border-radius: 11px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .fx-result-main {
+    font-size: 1.32rem;
+    font-weight: 800;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+  .fx-rate-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .fx-refresh-btn {
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--brand);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .fx-refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* === Tool 3: 信 (信用卡／行動支付優惠) === */
+  .promo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .promo-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 13px;
+  }
+  .promo-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .promo-name {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .promo-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--pass-bg);
+    color: var(--pass-ink);
+    white-space: nowrap;
+  }
+  .promo-badge.warn {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .promo-list-ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .promo-list-ul li {
+    margin-bottom: 3px;
+  }
+  .promo-note {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #92400e;
+    background: var(--warm-bg);
+    border-left: 3px solid #d97706;
+    padding: 6px 9px;
+    border-radius: 7px;
+    line-height: 1.48;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) translateY(14px);
+    background: rgba(24, 34, 48, 0.94);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s;
+    z-index: 80;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 680px) {
+    .container { padding: 0 12px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.2rem; }
+    .block { padding: 13px 12px; }
+    .btn-row.cols-2 { max-width: 100%; }
+    .hotel-btns { width: 100%; }
+    .balance-stats { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stat-tile { padding: 8px 6px; }
+    .stat-krw { font-size: 0.86rem; }
+    .ledger-tools-row { grid-template-columns: 1fr; }
+    .balance-verdict { font-size: 1.08rem; }
+    .search-select { width: 98px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1>2026釜山跨年（無 BIG3 悠閒版）</h1>
+    <div class="info-pill">
+      <strong>大韓航空（託運每人 23kg）</strong>
+      去 12/31 KE2086 桃園 T1 17:30 → 金海 20:45<br>
+      回 1/4 KE2085 金海 14:50 → 桃園 T1 16:30
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hotel-card" id="hotelCard"></section>
+
+  <section class="search-wrap">
+    <div class="search-box">
+      <input type="search" id="searchInput" class="search-input" placeholder="搜尋店名、韓文、料理…">
+      <button type="button" id="searchClear" class="search-clear">清除</button>
+      <select id="searchPreset" class="search-select" aria-label="建議選項">
+        <option value="">建議選項</option>
+        <option value="購物">購物</option>
+        <option value="藍緞帶">藍緞帶</option>
+        <option value="米其林">米其林</option>
+        <option value="24H">24H</option>
+        <option value="CatchTable">CatchTable</option>
+        <option value="豬肉湯飯">豬肉湯飯</option>
+        <option value="烤肉">烤肉</option>
+        <option value="咖啡">咖啡</option>
+        <option value="麵包">麵包甜點</option>
+      </select>
+    </div>
+    <div class="tool-btn-row" id="toolBtnRow">
+      <button type="button" class="tool-btn" data-tool="split">拆單</button>
+      <button type="button" class="tool-btn" data-tool="card">支付優惠</button>
+      <button type="button" class="tool-btn" data-tool="fx">匯率</button>
+    </div>
+  </section>
+
+  <section class="tool-panel" id="toolPanel"></section>
+</div>
+
+<div id="tabsAnchor"></div>
+<nav class="tabs-bar" id="tabsBar">
+  <div class="tabs-scroll" id="tabsScroll"></div>
+</nav>
+
+<main class="container" id="mainContent"></main>
+
+<div class="toast" id="toast">已複製</div>
+
+<script>
+// =========================================================================
+// 【共同記帳設定區】部署 Google Apps Script 後，將網頁應用程式網址貼在下方
+// 範例：const GAS_API_URL = 'https://script.google.com/macros/s/AKfycb.../exec';
+// 注意：12 碼以上長密碼「只寫在」Google Apps Script（Code.gs），切勿寫在這裡！
+// =========================================================================
+const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxnsKpDWHeII6uEX8janWAr5uMJXDPLpj-8uxXPPVNVnfBZiTPkt-jlnrpiGZjc1pRdfg/exec';
+
+const DATA = {"hotel": {"name": "東橫INN 釜山西面", "kr": "토요코인 부산서면", "igTag": "토요코인부산서면", "mapQuery": "토요코인 부산서면", "naverQuery": "토요코인 부산서면", "badge": "四晚住宿・含免費早餐", "address": "부산광역시 부산진구 서전로 39（西面站 10 號出口有手扶梯，步行約 8 分）", "hours": "入住 15:00 / 退房 10:00｜早餐 06:30–09:00（建議 07:30 前避開尖峰）", "phone": "+82-51-638-1045", "highlightType": "scenic", "highlight": "出發前務必先更新訂房預計抵達時間為 23:30 並備註 KE2086；拖行李請走西面站 10 號出口（8 號出口無電梯與手扶梯）。", "simpleMapOnly": true, "btnMode": "maps"}, "days": [{"id": "day1", "short": "Day 1", "date": "12/31 (四)", "title": "抵達釜山・西面入住・24H 湯飯宵夜", "area": "金海機場・西面", "ticketBadge": "刷 T-money（切勿誤刷 3 日票！）", "ticketType": "tmoney", "route": ["桃園 T1", "金海機場", "沙上轉乘", "西面 10 號出口", "東橫INN 入住", "西面湯飯巷"], "alert": "3 日票以首次掃碼日計算連續 3 個日曆日，今晚進市區務必刷 T-money！另外西面地下街約 22:00 打烊，抵達時無法借道避風。", "blocks": [{"time": "15:00–17:30", "title": "桃園機場 T1 報到起飛（KE2086）", "transit": "機捷或客運直達桃園機場 T1，15:00 前抵大韓航空櫃台；託運每人 23kg。", "places": [{"name": "桃園國際機場 T1 → 金海機場", "kr": "김해국제공항", "igTag": "김해국제공항", "tag": "航班", "tags": ["航班"], "priceText": "KE2086｜17:30 → 20:45", "walk": "託運 23kg／隨身備厚外套", "hours": "飛行約 2 小時 15 分", "desc": "落地就是釜山零度上下冬夜，下機前先在機艙或入境大廳內穿好厚外套、毛帽與手套。", "highlightType": "scenic", "highlight": "降落金海機場時靠窗可看洛東江出海口與釜山夜景，出關後直奔機場輕軌站。", "btnMode": "none"}], "transitMaps": []}, {"time": "20:45–22:55", "title": "入境、換錢加值與前往西面", "transit": "輕軌金海機場站→沙上（約 7 分）→轉地鐵 2 號線往萇山→西面（約 15–20 分），走 10 號出口有手扶梯。", "places": [{"name": "金海國際機場輕軌站（24H 換錢機）", "kr": "김해국제공항역", "igTag": "김해공항", "tag": "入境・換錢", "tags": ["交通"], "priceText": "台灣先換約 ₩30,000 備用", "krw": [30000], "walk": "輕軌末班約 00:09｜2 號線末班 23:45–00:02", "hours": "Money Box 換錢機 24H（人工櫃台與 WOWPASS 僅至 21:00）", "desc": "帶台幣 500／1000 元鈔與護照，在輕軌驗票口前 Money Box 24H 無人機台換韓元，接著在站內幫 T-money 加值。", "highlightType": "scenic", "highlight": "沙上站轉乘指標清楚，到西面站拖行李務必走 10 號出口（有手扶梯），不要走 8 號出口。", "btnMode": "maps"}], "transitMaps": [{"label": "西面站 10 號出口（手扶梯）", "kr": "서면역 10번출구"}, {"label": "西面站 12 號出口（電梯）", "kr": "서면역 12번출구"}]}, {"time": "23:00–23:15", "title": "東橫INN 釜山西面辦理入住", "transit": "西面站 10 號出口步行約 8 分鐘至飯店放行李。", "places": [{"name": "東橫INN 釜山西面", "kr": "토요코인 부산서면", "igTag": "토요코인부산서면", "tag": "住宿", "tags": ["住宿"], "priceText": "含免費自助早餐", "walk": "西面站 10 號出口步行約 8 分", "hours": "入住 15:00 / 退房 10:00｜早餐 06:30–09:00", "desc": "地址：부산진구 서전로 39，電話 +82-51-638-1045。出發前先於訂房紀錄將預計抵達時間更新為 23:30，若遇延誤立即致電。", "highlightType": "scenic", "highlight": "位在西面與田浦之間，步行可達田浦咖啡街與西面商圈；免費早餐 08:00 尖峰座位易滿，建議 07:30 前吃。", "simpleMapOnly": true, "btnMode": "maps"}], "transitMaps": []}, {"time": "23:25–00:30", "title": "西面宵夜五選一（主推 24H 湯飯 A–C）", "transit": "從東橫INN 跨大路步行至西面湯飯巷實測約 10–13 分鐘（原行程寫 2–4 分為西面 1 號出口起算）。", "places": [], "transitMaps": [{"label": "西面站 1 號出口", "kr": "서면역 1번출구"}], "foodGroup": {"id": "d1_supper", "label": "西面宵夜", "places": [{"name": "수영본가돼지국밥（水營本家豬肉湯飯）", "kr": "수영본가돼지국밥", "igTag": "수영본가돼지국밥", "tag": "宵夜 A・主推", "tags": ["豬肉湯飯", "24H"], "priceText": "豬肉湯飯 ₩10,000｜五花湯飯 ₩11,000", "krw": [10000, 11000], "walk": "西面 1 號出口 3 分／飯店走 10–13 分", "hours": "常態 24H（跨年夜先致電 0507-1331-2698 確認）", "desc": "西面湯飯巷超高人氣老店，半夜落地喝一碗滾燙乳白大骨湯最暖胃。", "highlightType": "food", "highlight": "乳白濃郁大骨湯底配厚切五花肉片，自己加蝦醬、辣韭菜與細麵線調整鹹度，小菜可自助續。"}, {"name": "송정3대국밥（松亭三代豬肉湯飯）", "kr": "송정3대국밥", "igTag": "송정3대국밥", "tag": "宵夜 B・1946 老店", "tags": ["豬肉湯飯", "24H"], "priceText": "湯飯分開 ₩9,500｜白切肉定食 ₩12,000", "krw": [9500, 12000], "walk": "西面湯飯巷內（飯店走 10–13 分）", "hours": "常態 24H（部分來源稱 02:30–04:30 短休）", "desc": "1946 年開業的釜山代表性老店，就在湯飯巷內，和 A/C 看現場哪家免排就吃哪家。", "highlightType": "food", "highlight": "點「따로국밥」湯飯分開吃口感最俐落，白切肉定食附一大盤溫熱五花肉片配生蒜與辣醬。"}, {"name": "포항돼지국밥（浦項豬肉湯飯）", "kr": "포항돼지국밥", "igTag": "포항돼지국밥", "tag": "宵夜 C・24H", "tags": ["豬肉湯飯", "24H"], "priceText": "豬肉湯飯 ₩10,000｜白切肉定食 ₩13,000", "krw": [10000, 13000], "walk": "西面湯飯巷內（飯店走 10–13 分）", "hours": "24H 全年無休（跨年夜出發前再確認）", "desc": "同在湯飯巷內的三強之一，另提供三層五花湯飯（삼겹국밥 ₩11,000），湯頭走清甜順口路線。", "highlightType": "food", "highlight": "沒有豬腥味的清爽派湯頭，門口熱氣騰騰的大鍋相當醒目，適合不敢吃重口味的人。"}, {"name": "83해치（83獬豸烤肉）", "kr": "83해치 서면", "igTag": "83해치", "tag": "宵夜 D・備案（易客滿）", "tags": ["烤肉"], "priceText": "生五花／梅花肉 ₩14,000｜松阪豬 ₩15,000", "krw": [14000, 15000], "walk": "西面站 8 號出口 2 分（서전로 11-1）", "hours": "實務約 15:30–01:00（LO 約 23:50–00:15）", "desc": "在地人愛排的炭火烤肉名店。注意：首輪低消常須點 3 份肉，跨年夜 23:30 抵達極易客滿或趕不上點餐，僅列備案。", "highlightType": "food", "highlight": "炭火厚切生五花配辣炒泡菜與特製沾醬，外皮烤到微焦脆口，配大醬湯超下飯。"}, {"name": "고기굽는남자 서면점（烤肉的男子）", "kr": "고기굽는남자 서면점", "igTag": "고기굽는남자", "tag": "宵夜 E・備案（店員幫烤）", "tags": ["烤肉"], "priceText": "熟成五花／梅花／醃豬排 ₩14,000", "krw": [14000], "walk": "西面站 6 號出口 4 分（동천로95번길 13）", "hours": "11:30–00:30（LO 00:00，跨年夜待確認）", "desc": "全程店員代烤免動手，但同樣因跨年夜客滿與接近最後點餐，第一晚不建議硬衝。", "highlightType": "food", "highlight": "厚切熟成生五花烤到外酥內多汁，搭配蒜片、山葵與行者蒜葉包著吃特別解膩。"}]}}], "tabLabel": "12/31 金海機場/西面"}, {"id": "day2", "short": "Day 2", "date": "1/1 (五・元旦)", "title": "影島 Arte Museum・富平南浦・光復路樹燈＆SPAO", "area": "影島・富平・南浦", "tabLabel": "1/1 影島/南浦", "ticketBadge": "啟用 3 日票（Day 1 / 3）＋ 影島公車刷 T-money（₩1,550×2）", "ticketType": "mixed", "route": ["飯店早餐", "南浦8號出口公車", "影島 Arte Museum", "富平市場+南浦午餐", "BIFF+光復路樹燈+SPAO", "南浦晚餐", "晚間預備：樂天超市", "西面"], "alert": "今日正式啟用 3 日票（手機 QR 票請走專用閘門）！元旦改走全室內為主的影島＋南浦，多數店家可刷卡，大筆韓元現金與萬元小鈔留待明天 1/2（六）早上在西面一次換齊；本日南浦餐廳與超市 1/1 營業狀況出發前請先用 Naver Map 複查。", "blocks": [{"time": "08:30–12:45", "title": "飯店早餐 → 影島 Arte Museum 釜山（約 2 小時）", "transit": "吃完早餐啟用 3 日票，西面搭 1 號線至南浦站（約 25 分），由 8 號出口「影島大橋（영도대교）」搭公車 17 或 186 至「아르떼뮤지엄·미창석유」下車走 3 分（單程含等車約 35–40 分，刷 T-money ₩1,550）。回程若在海邊等公車逾 15 分，2 人可改叫 Uber／Kakao T 回南浦（約 ₩7,000–₩9,000）。", "transitMaps": [{"label": "南浦站 8 號出口（搭公車）", "kr": "남포역 8번출구"}], "places": [{"name": "Arte Museum 釜山（아르떼뮤지엄 부산）", "kr": "아르떼뮤지엄 부산", "igTag": "아르떼뮤지엄부산", "tag": "沉浸式媒體藝術", "tags": ["景點"], "priceText": "週末官網優惠 ₩22,000（定價 ₩25,000）", "krw": [22000, 25000], "walk": "南浦 8 號出口搭公車 17 / 186（影島）", "hours": "10:00–20:00（全年無休，最晚入場 19:00）", "desc": "全球最大沉浸式光影美術館，19 件作品加壓軸 Garden 輪播，留足約 2 小時（10:45–12:45）全室內吹暖氣慢慢拍；1/1 元旦適用國定假日票價。", "highlightType": "scenic", "highlight": "超震撼的立體翻騰巨浪、鏡面萬花筒花海、雷電森林與釜山專屬名畫投影，搭配香氛與環繞音效完全零冷風。"}]}, {"time": "13:30–14:45", "title": "富平罐頭市場散策＋南浦午餐（四選一）", "transit": "公車返回南浦後步行逛富平罐頭市場並吃午餐；1/1 元旦各店實際營業出發前請先用 Naver Map 複查。", "transitMaps": [{"label": "札嘎其站 7 號出口", "kr": "자갈치역 7번출구"}, {"label": "南浦站 1 號出口", "kr": "남포역 1번출구"}], "places": [{"name": "富平罐頭市場（부평깡통시장）", "kr": "부평깡통시장", "igTag": "부평깡통시장", "tag": "市場散策", "tags": ["市場"], "priceText": "免費逛（魚板／小吃另計）", "walk": "札嘎其／南浦步行 5–10 分", "hours": "各攤不一（1/1 元旦營業攤位依現場為準）", "desc": "挑高拱頂不怕寒風，裡面有各式釜山手工魚板、綠豆煎餅與雜貨，逛完剛好就在市場內或南浦周邊吃午餐。", "highlightType": "scenic", "highlight": "色彩繽紛的巨型罐頭入口地標與熱鬧巷弄，順買魚板串邊走邊吃很有在地氣氛。"}], "foodGroup": {"id": "d2_nampo_lunch", "label": "南浦／富平午餐", "places": [{"name": "양산집（梁山家豬肉湯飯）", "kr": "양산집 부평시장", "igTag": "양산집", "tag": "午餐 A・主推 1954 老店", "tags": ["豬肉湯飯"], "priceText": "白切肉定食 ₩13,000–14,000｜豬肉湯飯 ₩11,000", "krw": [13500, 11000], "walk": "富平罐頭市場內（중구로47번길 30）", "hours": "常態 09:00–20:00（LO 19:30，週二休；1/1 元旦營業複查）", "desc": "1954 年傳承三代的老味道，就在富平市場裡面，逛完市場直接入座最順路。", "highlightType": "food", "highlight": "溫潤清甜的大骨湯頭撒滿翠綠韭菜，白切肉定食切盤油脂細緻，配酸脆蘿蔔泡菜很下飯。"}, {"name": "할매가야밀면（奶奶伽倻小麥麵）", "kr": "할매가야밀면 남포", "igTag": "할매가야밀면", "tag": "午餐 B・1970 老店", "tags": ["麵食"], "priceText": "密麵／拌密麵／芝麻刀削麵 ₩8,000｜大餃子 ₩5,000", "krw": [8000, 5000], "walk": "南浦站 1 號出口 5 分（광복로 56-14）", "hours": "10:30–21:30（1/1 元旦營業複查）", "desc": "南浦洞超人氣釜山小麥麵老店，冬天怕冷也有熱呼呼的紫蘇芝麻刀削麵可選。", "highlightType": "food", "highlight": "桌上附整壺熱牛骨肉湯暖胃，冰涼 Q 彈小麥麵或熱芝麻刀削麵配 4 顆皮薄多汁手工蒸大餃子超值。"}, {"name": "콩밭에（豆田裡韓食吃到飽）", "kr": "콩밭에 남포", "igTag": "콩밭에", "tag": "午餐 C・1995 老店", "tags": ["吃到飽"], "priceText": "點主餐約 ₩13,500（二十種小菜無限續）", "krw": [13500], "walk": "南浦站附近（광복중앙로 9 B1）", "hours": "10:30–21:00（1/1 元旦營業複查）", "desc": "1995 年開業的在地名店，點一份嫩豆腐鍋、泡菜鍋或炸豬排就能享滿滿二十多種韓式小菜自助吧。", "highlightType": "food", "highlight": "小菜檯像家常料理博覽會，有醬燒豆腐、雜菜、各類醃菜與熱湯，蔬菜攝取一次補滿。"}, {"name": "돌고래순두부（海豚嫩豆腐）", "kr": "돌고래순두부", "igTag": "돌고래순두부", "tag": "午餐 D・藍緞帶老店", "tags": ["藍緞帶", "湯鍋"], "priceText": "嫩豆腐定食／大醬鍋定食 ₩9,000", "krw": [9000], "walk": "札嘎其站 7 號出口 9 分（중구로40번길 15）", "hours": "07:00–21:00（LO 20:30，051-246-1825；1/1 元旦複查）", "desc": "藍緞帶收錄、亮黃色招牌辨識度超高的平價嫩豆腐老店，翻桌快。", "highlightType": "food", "highlight": "紅通通滾燙陶鍋裡滿是滑嫩豆腐與鮮甜蛤蜊，辣度過癮，配招牌爽脆白蘿蔔泡菜能扒兩碗飯。"}]}}, {"time": "14:45–17:50", "title": "BIFF 廣場＋光復路冬季光之樹節＋SPAO", "transit": "午後沿 BIFF 廣場與光復路悠閒逛街採購（帶護照優先辦理現場即時退稅），17:30 剛好遇上冬季樹燈點燈；16:30–17:00 開 CatchTable 查看晚餐即時組數！", "transitMaps": [{"label": "南浦站", "kr": "남포역"}], "places": [{"name": "BIFF 廣場＆光復路冬季光之樹節", "kr": "광복로 겨울빛 트리축제", "igTag": "광복로트리축제", "tag": "冬季樹燈・免費", "tags": ["景點", "夜景"], "priceText": "免費散步", "walk": "南浦站步行即達", "hours": "2026/12/4–2027/1/31｜17:30–22:30 點燈", "desc": "逛 BIFF 廣場吃個黑糖堅果糖餅，順著光復路時裝街一路拍冬季限定華麗燈海。", "highlightType": "scenic", "highlight": "整條光復路高掛金色星光燈幕與巨型聖誕／新年主樹，搭配街頭熱騰騰堅果糖餅超有冬日氛圍。"}, {"name": "SPAO 釜山南浦店（光復路）", "kr": "스파오 부산남포점", "igTag": "스파오", "tag": "購物・退稅", "tags": ["購物"], "priceText": "發熱衣／冬季基本款・帶護照退稅", "walk": "光復路主街上（광복로 82，1–3 樓）", "hours": "10:30–22:00（全年無休，1/1 正常營業）", "desc": "韓國國民平價服飾品牌 3 層樓大店，發熱衣、羽絨外套與卡通聯名睡衣選擇超多，結帳記得帶護照優先辦理現場即時退稅。", "highlightType": "scenic", "highlight": "1–3 樓空間明亮好逛，各種人氣 IP 聯名睡衣與平價冬季針織衫很好挖寶。"}]}, {"time": "18:00–19:30", "title": "南浦晚餐（五選一）", "transit": "光復路步行可達五家；1/1 元旦實際營業出發前先以 Naver Map 複查。", "transitMaps": [], "places": [], "foodGroup": {"id": "d2_nampo_dinner", "label": "南浦晚餐", "places": [{"name": "톤쇼우 남포점（Tonshou 炸豬排）", "kr": "톤쇼우 남포점", "igTag": "톤쇼우남포", "tag": "晚餐 A・主推", "tags": ["炸豬排", "CatchTable"], "priceText": "炸豬排定食約 ₩14,500 起", "krw": [14500], "walk": "光復路步行 3 分（광복중앙로24번길 9）", "hours": "11:00–21:00（LO 20:00，051-255-7978；1/1 元旦複查）", "desc": "CatchTable 屬即時叫號制，改在 16:30–17:00 逛光復路／SPAO 時視即時組數登記；熱門限量款可能提早售完或截止候位，1/1 營業出發前請複查。", "highlightType": "food", "highlight": "低溫熟成厚切粉紅斷面腰內／特上里肌豬排外衣金黃酥脆，沾黑炭鹽、山葵與冷湯超驚豔。"}, {"name": "원조부산족발（元祖釜山豬腳）", "kr": "원조부산족발", "igTag": "원조부산족발", "tag": "晚餐 B・涼拌豬腳老店", "tags": ["豬腳"], "priceText": "小份約 ₩35,000｜中份約 ₩40,000", "krw": [35000, 40000], "walk": "南浦／札嘎其步行 5–7 分（광복로 13-1）", "hours": "約 10:00–24:00（1/1 元旦營業複查）", "desc": "釜山富平豬腳一條街最代表性的老店，沒排到炸豬排時吃這家超有釜山特色。", "highlightType": "food", "highlight": "必點釜山獨創「冷菜豬腳（냉채족발）」，薄片 Q 彈豬腳搭脆海蜇皮、小黃瓜絲與嗆香黃芥末醬清爽開胃。"}, {"name": "승승축산（勝勝畜產烤肉）", "kr": "승승축산 남포", "igTag": "승승축산", "tag": "晚餐 C・秤重平價烤肉", "tags": ["烤肉"], "priceText": "熟成生五花 100g ₩4,990｜醃豬排 500g ₩24,950", "krw": [4990, 24950], "walk": "南浦站 1 號出口 3 分（남포길 34）", "hours": "常態 11:00–23:00（1/1 元旦營業複查）", "desc": "按重量計價、標價透明實惠的烤肉店，就在南浦站出口旁。", "highlightType": "food", "highlight": "CP 值極高的熟成厚切生五花與大份量醃豬排，肉品新鮮多汁，小菜吧可自取。"}, {"name": "목구멍 남포점（喉嚨烤肉）", "kr": "목구멍 남포점", "igTag": "목구멍남포", "tag": "晚餐 D・鍋蓋烤盤", "tags": ["烤肉"], "priceText": "帶皮五花／特級梅花 150g ₩13,000", "krw": [13000], "walk": "南浦／札嘎其步行（광복로6번길 11）", "hours": "約 16:00–24:00（LO 23:00；1/1 元旦複查）", "desc": "以巨型傾斜鐵鍋蓋烤盤聞名的韓式連鎖名店，門面整牆綠瓶裝飾超搶眼。", "highlightType": "food", "highlight": "五花肉油脂順著鍋蓋流下，把底下的泡菜、豆芽與水芹菜煎得油香逼人，香氣超犯規。"}, {"name": "돈킹삼겹살（豬王薄切五花）", "kr": "돈킹삼겹살 남포", "igTag": "돈킹삼겹살", "tag": "晚餐 E・24H 平價", "tags": ["烤肉", "24H"], "priceText": "薄切五花 100g 約 ₩3,500 起（以現場為準）", "krw": [3500], "walk": "札嘎其站步行 5 分（광복로 12）", "hours": "24H 營業（價格以現場菜單為準；1/1 元旦複查）", "desc": "平價快速、營業至深夜的薄切大盤五花肉店，適合逛太晚或想省預算時吃。", "highlightType": "food", "highlight": "薄片五花肉一下烤盤幾秒就熟透微焦，沾蒜味醬油配蔥絲與大量蔬菜吃起來超爽快。"}]}}, {"time": "19:30–20:45", "title": "【晚間預備】Lotte Mart 光復店 → 返回西面", "transit": "晚餐後有體力可走地下通道順逛樂天超市買伴手禮（帶護照退稅），累了就直接從南浦站搭 1 號線回西面（約 25 分，3 日票）。", "transitMaps": [{"label": "南浦站（地下連通樂天）", "kr": "남포역"}, {"label": "西面站 10 號出口（回程）", "kr": "서면역 10번출구"}], "places": [{"name": "Lotte Mart 光復店（롯데마트 광복점）", "kr": "롯데마트 광복점", "igTag": "롯데마트광복점", "tag": "晚間預備・地下連通", "tags": ["購物", "超市"], "priceText": "海苔・泡麵・餅乾伴手禮（帶護照退稅）", "walk": "樂天百貨光復店 B1（與南浦站地下連通，중앙대로 2）", "hours": "常態 10:00–23:00（每月第 2、4 週一休；1/1 元旦出發前再複查）", "desc": "全程免吹海風的地下連通大型超市，伴手禮與零食齊全；列為晚間預備，逛累了或遇元旦調整營業可直接跳過搭 1 號線回西面。", "highlightType": "scenic", "highlight": "結帳後直接走地下通道進南浦站搭 1 號線回西面，零戶外吹風；結帳出示護照可辦理退稅。"}]}]}, {"id": "day3", "short": "Day 3", "date": "1/2 (六)", "title": "西面換錢・釜田市場・西面午餐・田浦咖啡・Centum・廣安里", "area": "西面・釜田・田浦・Centum・廣安里", "tabLabel": "1/2 釜田/田浦/廣安", "ticketBadge": "釜山地鐵 3 日票（Day 2 / 3）", "ticketType": "pass", "route": ["飯店早餐", "西面換錢(小鈔)", "釜田市場買水果", "回飯店冰水果", "西面午餐(11:15)", "田浦咖啡(1.5H)", "Centum", "廣安里晚餐＋無人機秀", "西面"], "alert": "超順動線：週六 09:00 老奶奶換錢所正常開門，換好韓元與 ₩10,000 小鈔直接逛釜田市場→回飯店冰草莓→11:15 先吃西面午餐→12:30 進田浦咖啡街放寬至 1.5 小時（14 家全開），喝完直接從田浦站搭 2 號線去 Centum 零折返！", "blocks": [{"time": "08:15–09:40", "title": "飯店早餐 → 西面換錢（順換萬元小鈔）", "transit": "09:00 前吃完飯店免費早餐，步行至西面站 7 號出口西面市場 1 樓換錢；週六老奶奶換錢所正常開門，換完順便找開 ₩10,000 小鈔供逛市場使用。", "transitMaps": [{"label": "西面站 7 號出口", "kr": "서면역 7번출구"}], "places": [{"name": "나영환전소（那英／老奶奶換錢所）", "kr": "나영환전소", "igTag": "나영환전소", "tag": "換錢主推・週六開門", "tags": ["換錢"], "priceText": "先問匯率、當面點清", "walk": "西面站 7 號出口步行 2 分", "hours": "週一至六 09:00–19:00（週日休，1/2 週六正常營業）", "desc": "西面匯率知名的民間換錢所，週六 09:00 正常開門！換完記得順便找開幾張 ₩10,000 小鈔，接著去釜田市場買水果最好用。", "highlightType": "scenic", "highlight": "位在西面市場黃色招牌巷口內，記得帶護照與台幣千元大鈔，現場點清再離開。"}, {"name": "Money Box 西面分店（24H 無人換錢機）", "kr": "머니박스 서면지점", "igTag": "머니박스서면", "tag": "同棟備案・24H", "tags": ["換錢", "24H"], "priceText": "帶護照＋台幣 500／1000 元鈔", "walk": "與老奶奶換錢所同棟西面市場 1 樓（서면로 56）", "hours": "無人兌換機 24H（不受 1/1 元旦公休影響）", "desc": "若老奶奶換錢所人太多或臨時未開時的零折返備案，就在同棟西面市場 1 樓，隨時可補換韓元。", "highlightType": "scenic", "highlight": "支援繁體中文介面，放入台幣現鈔直接吐韓元，全年無休不怕元旦吃閉門羹。"}]}, {"time": "09:45–10:55", "title": "釜田市場買水果 → 回飯店冰草莓", "transit": "換完錢從西面搭 1 號線 1 站至釜田市場買草莓橘子，買完走回東橫INN 放進房內冰箱再輕裝出門。（若必買易售完的 희와제과 外帶麵包，10:35 回飯店前可順路多走 3 分鐘買完一併放回飯店）", "transitMaps": [{"label": "釜田站 1 號出口", "kr": "부전역 1번출구"}], "places": [{"name": "釜田市場（부전시장）", "kr": "부전시장", "igTag": "부전시장", "tag": "市場・買水果", "tags": ["市場"], "priceText": "冬草莓約 ₩5,000–10,000｜橘子約 ₩4,500", "krw": [5000, 10000], "walk": "釜田站 1 號出口 3–4 分／飯店走 10–12 分", "hours": "常態約 07:00–19:00（週六 09:00 後水果攤最齊）", "desc": "釜山最大綜合傳統市場，有拱頂可避寒風。週六 09:00 後草莓與橘子貨最齊！先比 3 攤、檢查盒底、備現金小鈔，買完順路走回東橫INN 放房內冰箱保鮮（生鮮水果不可帶回台灣）。", "highlightType": "food", "highlight": "1 月正值韓國冬草莓、濟州橘子與漢拏峰盛產季，果粒飽滿香甜，價格比百貨便宜許多。"}]}, {"time": "11:15–12:25", "title": "先吃西面午餐（六選一・避開週六 12 點排隊潮）", "transit": "從飯店步行至西面站周邊用餐（距早餐逾 2.5 小時）；除 오보쌈 為 11:30 開門外，其餘 5 家 11:00 前皆已營業，剛好錯開尖峰！", "transitMaps": [{"label": "西面站 1 號出口", "kr": "서면역 1번출구"}, {"label": "西面站 9 號出口", "kr": "서면역 9번출구"}], "places": [], "foodGroup": {"id": "d3_lunch", "label": "西面午餐", "places": [{"name": "언양꼬리곰탕（彥陽牛尾湯）", "kr": "언양꼬리곰탕 서면", "igTag": "언양꼬리곰탕", "tag": "午餐 A・主推二選一", "tags": ["湯飯"], "priceText": "牛尾湯約 ₩25,000｜牛骨湯 ₩14,000", "krw": [25000, 14000], "walk": "西面站步行 4–5 分（서면로68번길 41）", "hours": "10:00–21:30（LO 21:00）", "desc": "西面湯飯巷周邊老字號滋補牛尾湯，冬日喝完元氣滿滿。", "highlightType": "food", "highlight": "大塊軟爛帶骨牛尾肉沾特製酸甜醬油，乳白清甜牛骨高湯灑滿蔥花，一碗超補。"}, {"name": "반들한식뷔페（韓食小菜吃到飽）", "kr": "반들한식뷔페 서면", "igTag": "반들한식뷔페", "tag": "午餐 B・主推（週日休）", "tags": ["吃到飽"], "priceText": "每人 ₩9,900", "krw": [9900], "walk": "西面站 1 號出口步行 6 分", "hours": "週六 10:30–16:00（週日公休，所以排今天）", "desc": "超高 CP 值在地韓式家常菜自助餐，約 11 道小菜與熱食無限享用。", "highlightType": "food", "highlight": "一格格擺滿拌飯配料、辣炒豬肉、煎餅與各式涼拌時蔬，配紫米飯與熱湯只要不到台幣 250 元。"}, {"name": "기장손칼국수（機張手工刀削麵）", "kr": "기장손칼국수 서면", "igTag": "기장손칼국수", "tag": "午餐 F・藍緞帶（已修正移入）", "tags": ["藍緞帶", "麵食"], "priceText": "手工刀削麵約 ₩7,000", "krw": [7000], "walk": "西面市場內（서면로 56，原誤植於 Day 4）", "hours": "09:00–21:00", "desc": "原行程誤寫在富平市場，實際位於西面市場內的藍緞帶超人氣老店！移來今天中午完全順路。", "highlightType": "food", "highlight": "門口現場桿麵手切，寬扁麵條 Q 彈滑溜，配清爽小魚乾高湯、茼蒿、海苔與微辣醬料平價又暖胃。"}, {"name": "급행장（急行場韓牛老店）", "kr": "급행장 서면", "igTag": "급행장", "tag": "午餐 E・藍緞帶 1950 老店", "tags": ["藍緞帶", "韓牛"], "priceText": "排骨湯 ₩15,000｜韓牛漢堡排定食 ₩19,000", "krw": [15000, 19000], "walk": "西面站 9 號出口附近（서면문화로 4）", "hours": "11:00–22:00（LO 20:50）", "desc": "1950 年開業、藍緞帶收錄的西面經典韓牛老店，午餐定食平價就能品嚐老店手藝。", "highlightType": "food", "highlight": "排骨湯清澈甘甜、牛排骨肉塊大又軟嫩；預算高也能直接點韓牛肋條炭火現烤。"}, {"name": "오봉집 서면전포점（五奉家西面田浦店）", "kr": "오봉집 서면전포점", "igTag": "오봉집", "tag": "午餐 C・菜包肉", "tags": ["菜包肉"], "priceText": "菜包肉定食約 ₩14,000（午間約 ₩12,000）", "krw": [14000, 12000], "walk": "田浦一帶步行可達（동성로 147）", "hours": "約 11:00 開（下午可能休息，出發前確認）", "desc": "與 Day 4 海雲台為不同分店，如果想提早吃直火章魚與菜包肉可在田浦享用。", "highlightType": "food", "highlight": "蒸籠保溫的溫熱五花菜包肉搭酸辣蕎麥涼麵與辣炒章魚，份量超澎湃。"}, {"name": "오보쌈（五菜包肉）", "kr": "오보쌈 전포", "igTag": "오보쌈", "tag": "午餐 D・韓方菜包肉", "tags": ["菜包肉"], "priceText": "小份(2人) ₩35,000｜中份(3人) ₩50,000", "krw": [35000, 50000], "walk": "田浦東側步行約 10 分（전포대로275번길 13）", "hours": "約 11:30–22:00（出發前 Naver Map 確認）", "desc": "以韓方藥材慢火滷製的菜包肉專賣店，肉質帶淡淡藥膳香氣。", "highlightType": "food", "highlight": "油脂入口即化的深色藥膳滷豬五花，配爽脆黃白菜心、醃蘿蔔與生蒜片超解膩。"}]}}, {"time": "12:30–13:55", "title": "田浦咖啡街（約 1.5 小時・已依開門時間排序，12:00 才開的店排在最後）", "transit": "吃完午餐往東散步進田浦咖啡街，此時全部 14 家（含 12:00 才開的 Treasures、GOOF、State）都已開門！喝完直接從田浦站搭 2 號線去 Centum，少搭 1 站零折返。", "transitMaps": [{"label": "田浦站 7 號出口", "kr": "전포역 7번출구"}, {"label": "田浦站 4 號出口", "kr": "전포역 4번출구"}], "places": [], "foodGroup": {"id": "d3_jeonpo", "label": "田浦咖啡・麵包", "isJeonpo": true, "places": [{"name": "희와제과（熙和製菓）", "kr": "희와제과", "igTag": "희와제과", "tag": "麵包 1・熱門早賣完", "tags": ["麵包", "甜點", "10點開"], "jeonpoCat": ["bakery", "open10"], "priceText": "栗子紅豆麵包 ₩5,200｜鹽麵包 ₩2,800", "krw": [5200, 2800], "walk": "田浦站周邊（外帶無座位）", "hours": "07:00–19:00（週二三休，熱門款下午常售完）", "desc": "田浦麵包朝聖第一名！外帶無座位，熱門款下午常售完，若怕買不到可在早上 10:35 釜田市場回飯店前先順路買完放房內。", "highlightType": "food", "highlight": "招牌栗子紅豆麵包（밤팥빵）薄皮塞滿不甜膩紅豆餡與大顆整粒栗子；紅豆奶油酥菠蘿咬下去超厚實。"}, {"name": "스트럿커피（Strut Coffee）", "kr": "스트럿커피", "igTag": "스트럿커피", "tag": "純咖啡 7・世界百大第 38", "tags": ["咖啡", "10點開"], "jeonpoCat": ["coffee", "open10"], "priceText": "單品手沖／義式約 ₩5,500–7,000", "krw": [6000], "walk": "田浦站 8 號出口步行 3 分", "hours": "平日 08:30–19:00｜週末 09:30–19:00（LO 18:30）", "desc": "曾入選世界百大咖啡館第 38 名的硬派烘豆店，認真品嚐單品豆必訪。", "highlightType": "food", "highlight": "極簡清水模工業空間配大型烘豆機，單品冰手沖乾淨細膩，可加點招牌布丁甜點。"}, {"name": "에프엠커피（FM Coffee）", "kr": "에프엠커피 전포", "igTag": "에프엠커피", "tag": "純咖啡 1・藍緞帶", "tags": ["咖啡", "藍緞帶", "10點開"], "jeonpoCat": ["coffee", "blue", "open10"], "priceText": "招牌 Tomorrow ₩6,500｜今日手沖 ₩5,500", "krw": [6500, 5500], "walk": "田浦站 7 號出口 2–3 分（전포대로199번길 26）", "hours": "約 10:00–21:00（LO 20:30）", "desc": "連年榮獲藍緞帶的田浦代表性自家烘豆名店，想認真喝一杯又不想走遠的首選。", "highlightType": "food", "highlight": "招牌「Tomorrow」是冰冷萃咖啡淋上綿密甜鮮奶霜，不攪拌直接對口喝，苦甜層次超迷人。"}, {"name": "다운트（DAUNT）", "kr": "다운트 전포", "igTag": "다운트커피", "tag": "純咖啡 4・大型座位多", "tags": ["咖啡", "10點開"], "jeonpoCat": ["coffee", "open10"], "priceText": "美式 ₩5,500｜澳白 ₩6,000｜拿鐵 ₩6,500", "krw": [5500, 6500], "walk": "田浦站 7 號出口 4 分（서전로38번길 43-6）", "hours": "約 10:00–21:50（LO 21:00）", "desc": "田浦少見的兩層樓玻璃鋼構大型烘豆空間，座位寬敞免搶位，冬天避風久坐最舒服。", "highlightType": "food", "highlight": "自家烘焙手沖與冰澳白風味穩定，挑高採光玻璃屋空間拍起來俐落又有都會感。"}, {"name": "베르크 로스터스（WERK Roasters）", "kr": "베르크 로스터스", "igTag": "베르크로스터스", "tag": "純咖啡 5・田浦站旁", "tags": ["咖啡", "10點開"], "jeonpoCat": ["coffee", "open10"], "priceText": "咖啡約 ₩5,500–6,000", "krw": [5500, 6000], "walk": "田浦站 4 號出口步行 1 分", "hours": "10:00–18:30（週日公休，週六有開）", "desc": "離地鐵站最近、視覺辨識度極高的潮牌級烘豆名店，適合當第一站。", "highlightType": "food", "highlight": "鮮紅色 ++++ WERK 招牌、工業風金屬吧台配登機牌風格小票，義式濃縮與拿鐵都很強。"}, {"name": "올드몬트베이글（Old Mont Bagel）", "kr": "올드몬트베이글", "igTag": "올드몬트베이글", "tag": "麵包 2・窯烤貝果", "tags": ["麵包", "10點開"], "jeonpoCat": ["bakery", "open10"], "priceText": "原味 ₩3,000 起｜蒜香奶油起司 ₩5,200", "krw": [3000, 5200], "walk": "田浦站周邊", "hours": "10:00–20:00", "desc": "田浦人氣蒙特婁風窯烤貝果專賣店，櫃檯擺滿各式鹹甜夾餡貝果。", "highlightType": "food", "highlight": "外皮帶淡淡炭烤焦香、咬勁紮實，推薦夾滿青蔥奶油乳酪或蒜香起司的鹹味款。"}, {"name": "바게트제작소（法棍製作所）", "kr": "바게트제작소", "igTag": "바게트제작소", "tag": "麵包 4・法棍專門", "tags": ["麵包", "10點開"], "jeonpoCat": ["bakery", "open10"], "priceText": "傳統法棍 ₩5,000｜鹽麵包／蛋塔 ₩3,000", "krw": [5000, 3000], "walk": "田浦站 7 號出口 2–3 分（전포대로199번길 19）", "hours": "10:00–21:00（週三休，約 11:00 出爐）", "desc": "紅磚外觀的歐式麵包專門店，離 FM Coffee 極近可以順路一起買。", "highlightType": "food", "highlight": "傳統法棍外殼酥脆、內裡孔洞濕潤帶麥香，平價鹽麵包與蛋塔也很適合當點心。"}, {"name": "먼스커피바（Month Coffee Bar）", "kr": "먼스커피바", "igTag": "먼스커피바", "tag": "純咖啡 3・藍緞帶 2 顆", "tags": ["咖啡", "藍緞帶"], "jeonpoCat": ["coffee", "blue"], "priceText": "杏桃拿鐵約 ₩7,000–8,000｜拿鐵 ₩6,000", "krw": [7500, 6000], "walk": "田浦老宅區（동성로87번길 5）", "hours": "週末 11:00–20:00（週二休）", "desc": "韓國第一位世界盃杯測冠軍主理、2026 藍緞帶 2 顆的老宅木質吧台咖啡店。", "highlightType": "food", "highlight": "招牌杏桃拿鐵（애프리콧라떼）上層微酸果香奶泡配絲滑拿鐵，坐吧台看師傅沖煮超療癒。"}, {"name": "퍼프베이커리（Puff Bakery）", "kr": "퍼프베이커리 전포", "igTag": "퍼프베이커리", "tag": "麵包 3・可頌專門", "tags": ["麵包", "甜點"], "jeonpoCat": ["bakery"], "priceText": "經典可頌 ₩5,000｜開心果可頌 ₩11,800", "krw": [5000, 11800], "walk": "田浦（동천로 56）", "hours": "11:00–21:00（熱門款下午易售完）", "desc": "專精法式千層酥皮與可頌的人氣烘焙名店，剛出爐香氣撲鼻。", "highlightType": "food", "highlight": "層次分明的經典奶油可頌、焦糖脆皮奎尼阿曼（퀸아망）與爆漿開心果奶油可頌都很浮誇。"}, {"name": "해피파이갤러리（Happy Pie Gallery）", "kr": "해피파이갤러리", "igTag": "해피파이갤러리", "tag": "甜點 5・派專門", "tags": ["甜點", "咖啡"], "jeonpoCat": ["bakery"], "priceText": "派 ₩7,900–9,500｜牛奶麻糬捲 ₩8,500", "krw": [8500], "walk": "田浦站 6 號出口 2 分（전포대로186번길 17）", "hours": "11:00–22:00", "desc": "夢幻白色系甜點派專門店，想找地方坐下來吃塊水果派選這家。", "highlightType": "food", "highlight": "冬季必點鮮紅草莓派、肉桂杏仁蘋果派，還有外皮軟 Q 內餡清爽的牛奶麻糬生乳捲。"}, {"name": "오프커스 베이커리 카페（Offcourse）", "kr": "오프커스 전포", "igTag": "오프커스", "tag": "麵包 6・大型座位多", "tags": ["麵包", "咖啡"], "jeonpoCat": ["bakery"], "priceText": "美式 ₩5,500｜蘋果火腿奶油三明治 ₩7,500", "krw": [5500, 7500], "walk": "田浦站 7 號出口 2 分（전포대로199번길 30）", "hours": "11:00–22:30（LO 22:00）", "desc": "田浦少見的大型烘焙咖啡空間，玻璃櫃裡麵包、三明治、蛋糕一整排，座位充裕免排隊。", "highlightType": "food", "highlight": "招牌蘋果火腿奶油法國麵包三明治（애플 잠봉뵈르）鹹甜脆口，配熱美式超搭。"}, {"name": "트레져스커피（Treasures Coffee）", "kr": "트레져스커피", "igTag": "트레져스커피", "tag": "純咖啡 2・藍緞帶・12:00開", "tags": ["咖啡", "藍緞帶", "12點開"], "jeonpoCat": ["coffee", "blue", "open12"], "priceText": "手沖咖啡 ₩6,000｜美式 ₩5,000｜拿鐵 ₩6,000", "krw": [6000, 5000], "walk": "田浦咖啡街內（전포대로216번길 28）", "hours": "週六約 12:00–20:00（中午才開）", "desc": "咖啡迷口碑極佳的藍緞帶手沖專門店，注意中午 12:00 才開門。", "highlightType": "food", "highlight": "招牌 Black Pearl／Ruby 濾泡手沖果香乾淨明亮，附風味介紹卡，窗邊座位質感滿分。"}, {"name": "구프（GOOF）", "kr": "구프 전포", "igTag": "구프부산", "tag": "純咖啡 6・黑膠潮店・12:00開", "tags": ["咖啡", "12點開"], "jeonpoCat": ["coffee", "open12"], "priceText": "羅勒奶昔 ₩6,500", "krw": [6500], "walk": "田浦咖啡街巷內", "hours": "12:00–22:00（中午才開）", "desc": "滿牆黑膠 LP 唱片的文青咖啡／酒吧，氛圍最潮、最好拍。", "highlightType": "food", "highlight": "特調羅勒奶昔與冰霜特調咖啡視覺吸睛，復古黑膠唱片牆與霓虹燈是人氣打卡點。"}, {"name": "스테이트 베이크샵（State）", "kr": "스테이트 베이크샵", "igTag": "스테이트베이크샵", "tag": "甜點 7・老宅蛋糕・12:00開", "tags": ["甜點", "咖啡", "12點開"], "jeonpoCat": ["bakery", "open12"], "priceText": "切片蛋糕約 ₩8,000–9,500（低消 1 人 1 飲）", "krw": [8500], "walk": "田浦老宅區（동성로71번길 28）", "hours": "12:00–21:50（中午才開，熱門口味下午易售完）", "desc": "老宅改造的質感蛋糕店，冰櫃裡十幾款手工切片蛋糕超誘人。", "highlightType": "food", "highlight": "招牌起司椰子蛋糕（치즈코코넛）與冬季草莓鮮奶油切片蛋糕人氣最高，司康口碑也好。"}]}}, {"time": "14:00–17:30", "title": "釜山電影殿堂＋新世界百貨 Centum City", "transit": "直接從田浦站搭 2 號線往萇山 12 站至 Centum City（約 22 分，3 日票），先逛電影殿堂約 1 小時，再逛新世界百貨與 B1 甜點。大採購放南浦或隔晚超市，或利用 Centum City／廣安站投幣寄物櫃。", "transitMaps": [{"label": "Centum City 站", "kr": "센텀시티역"}], "places": [{"name": "釜山電影殿堂（영화의전당）", "kr": "영화의전당", "igTag": "영화의전당", "tag": "建築地標・免費", "tags": ["景點"], "priceText": "免費（電影圖書館 10:00–19:00）", "walk": "Centum City 站步行 8–10 分（수영강변대로 120）", "hours": "戶外全天／圖書館週二至週日 10:00–19:00", "desc": "釜山國際影展（BIFF）開閉幕主場地，擁有金氏世界紀錄最大懸臂大屋頂，1/2 週六圖書館正常開館。", "highlightType": "scenic", "highlight": "超壯觀的巨型波浪懸臂屋頂與 4,000 席露天劇場，仰拍建築線條氣勢十足。"}, {"name": "新世界百貨 Centum City 店", "kr": "신세계백화점 센텀시티", "igTag": "신세계센텀시티", "tag": "世界最大百貨", "tags": ["購物"], "priceText": "免費辦會員卡・享退稅", "walk": "電影殿堂步行 8–10 分，與地鐵地下連通", "hours": "週末 10:30–20:30（1/2 新年特賣人多）", "desc": "金氏世界紀錄世界最大百貨，一線精品與潮流品牌齊全。先帶護照去 Centum City Mall 3F 外國人服務中心辦免費會員卡與查退稅（優先辦現場即時退稅）；大採購建議留至南浦或超市，若買戰利品可善用 Centum／廣安站投幣寄物櫃。", "highlightType": "scenic", "highlight": "挑高大廳氣派宏偉、室內溜冰場與冬季聖誕／新年裝置好逛又免吹海風，B1 美食街超強。"}], "foodGroup": {"id": "d3_centum_dessert", "label": "新世界 B1 甜點", "places": [{"name": "카페 레이어드（Cafe Layered Centum B1）", "kr": "카페레이어드 센텀", "igTag": "카페레이어드부산", "tag": "B1 甜點 1・內用", "tags": ["甜點", "咖啡"], "priceText": "司康 ₩4,700 起｜切片蛋糕約 ₩8,500", "krw": [4700, 8500], "walk": "新世界百貨 Centum City B1", "hours": "10:30–20:30", "desc": "英式鄉村風人氣司康名店，逛累了直接坐下來喝下午茶。", "highlightType": "food", "highlight": "一整排口味超豐富的厚實司康（青蔥奶油、伯爵茶、草莓果醬）與可愛小狗造型蛋糕，外酥內鬆。"}, {"name": "고디바 베이커리（Godiva Bakery Centum B1）", "kr": "고디바베이커리 센텀", "igTag": "고디바베이커리", "tag": "B1 甜點 2・外帶", "tags": ["麵包", "甜點"], "priceText": "巧克力海螺麵包約 ₩5,800｜可頌餅 ₩6,800", "krw": [5800, 6800], "walk": "新世界百貨 Centum City B1（無座位）", "hours": "10:30–20:30（週末易排隊）", "desc": "只做外帶的 Godiva 巧克力專門麵包坊，買了帶回去當宵夜或隔天早餐剛剛好。", "highlightType": "food", "highlight": "招牌海螺麵包塞滿濃郁 Godiva 巧克力卡士達與一整條苦甜巧克力棒，可頌餅（크루키）也很邪惡。"}]}}, {"time": "17:40–19:30", "title": "廣安里晚餐（七選一）", "transit": "Centum City 站搭 2 號線至廣安站或金蓮山站（約 10 分，3 日票）。下方可切換「21:00 晚場」或「19:00 早場」節奏！", "transitMaps": [{"label": "廣安站 3 號出口", "kr": "광안역 3번출구"}, {"label": "金蓮山站 3 號出口", "kr": "금련산역 3번출구"}], "isGwangalli": true, "places": [], "foodGroup": {"id": "d3_gw_dinner", "label": "廣安里晚餐", "places": [{"name": "수변최고돼지국밥 광안점（水邊最高・廣安店）", "kr": "수변최고돼지국밥 광안점", "igTag": "수변최고돼지국밥광안점", "tag": "晚餐 A・主推（已修正分店）", "tags": ["豬肉湯飯", "24H", "CatchTable"], "priceText": "豬肉湯飯約 ₩10,000 起｜白切肉定食約 ₩14,000", "krw": [10000, 14000], "walk": "廣安站 3 號出口走 9 分（광안로 63）", "hours": "24H 營業｜支援 CatchTable Global", "desc": "重要修正：民樂本店是用 Tabling，只有「廣安店」支援外國人好用的 CatchTable Global！且 24H 營業勿於 14:00 過早抽號，當天下午看 App 即時組數再送出。", "highlightType": "food", "highlight": "人氣爆棚的松阪豬肉湯飯（항정국밥）肉質脆彈無腥味，湯頭濃醇回甘，配辣韭菜超絕。"}, {"name": "광안리 언양불고기부산집（彥陽烤牛肉）", "kr": "언양불고기부산집", "igTag": "언양불고기부산집", "tag": "晚餐 B・藍緞帶 2 顆＋米其林", "tags": ["藍緞帶", "米其林", "韓牛", "烤肉"], "priceText": "彥陽韓牛烤牛肉 200g ₩39,000", "krw": [39000], "walk": "金蓮山站 3 號出口 6 分（남천바다로 32）", "hours": "週六 11:00–22:00（8 歲以上 1 人 1 份）", "desc": "1980 年代老店，雙重認證藍緞帶 2 顆與米其林入選，想吃好一點的頂級晚餐首選。", "highlightType": "food", "highlight": "切薄醃漬的韓牛在鐵網上烤到焦香多汁，包著清脆白泡菜吃，配一鍋小份泡菜鍋（₩10,000）超完美。"}, {"name": "융캉찌에 광안본점（永康街牛肉麵）", "kr": "융캉찌에 광안", "igTag": "융캉찌에", "tag": "晚餐 C・藍緞帶＋米其林", "tags": ["藍緞帶", "米其林", "麵食"], "priceText": "牛肉麵 ₩11,000｜擔擔麵 ₩10,000｜炸茄子 ₩7,500", "krw": [11000, 7500], "walk": "廣安沙灘步行 3 分（광안해변로277번길 10）", "hours": "11:00–21:30（15:00–16:00 休，LO 21:00）", "desc": "連年上榜藍緞帶與米其林的釜山人氣台灣味麵館，看秀前喝熱湯麵暖身超方便。", "highlightType": "food", "highlight": "紅燒牛肉麵湯濃肉嫩、脆皮酥炸茄子是每桌必點招牌，還有麻婆豆腐飯與香辣擔擔麵。"}, {"name": "안목（眼目豬肉湯飯）", "kr": "안목 광안리", "igTag": "안목국밥", "tag": "晚餐 D・藍緞帶＋米其林必比登", "tags": ["藍緞帶", "米其林", "豬肉湯飯"], "priceText": "豬肉湯飯 ₩10,000｜白切五花小份 ₩16,000", "krw": [10000, 16000], "walk": "南川／金蓮山站間（남천바다로 33）", "hours": "11:00–21:00（LO 20:30，賣完提早打烊）", "desc": "米其林必比登＋藍緞帶雙肯定，湯頭清澈鮮美完全無腥味，晚餐想吃建議早點到避免賣完。", "highlightType": "food", "highlight": "走日式拉麵般精緻路線的清爽豬肉湯飯，肉片軟嫩油花均勻，附紫菜與特色調味醬。"}, {"name": "바로해장（巴羅牛肉醒酒湯）", "kr": "바로해장 광안리", "igTag": "바로해장", "tag": "晚餐 E・藍緞帶", "tags": ["藍緞帶", "湯飯"], "priceText": "牛肉醒酒湯 ₩12,000｜整隻牛版 ₩15,000", "krw": [12000, 15000], "walk": "金蓮山站 1 號出口 6 分（광남로94번길 2）", "hours": "09:00–22:00（15:30–16:30 休，LO 21:00）", "desc": "在地人推薦吃膩豬肉湯飯時必訪的藍緞帶牛肉醒酒湯專門店（湯內含牛血與內臟）。", "highlightType": "food", "highlight": "深紅微辣的濃郁牛骨湯裡塞滿牛肉、牛血與脆口內臟，也有加了 Q 彈烏龍麵的版本超暖身。"}, {"name": "맛나감자탕 광안점（美味馬鈴薯排骨湯）", "kr": "맛나감자탕 광안점", "igTag": "맛나감자탕광안", "tag": "晚餐 F・豬頸骨土豆湯", "tags": ["湯鍋"], "priceText": "雙人鍋約 ₩28,000 起｜單人醒酒湯 ₩9,500", "krw": [28000, 9500], "walk": "廣安站 2 號出口 5–7 分（장대골로 27）", "hours": "11:00–22:00（週三休，週六有開）", "desc": "只用肉多又軟嫩的「豬頸骨（목뼈）」熬煮的馬鈴薯排骨湯名店。", "highlightType": "food", "highlight": "大鍋滾燙的紫蘇籽香辣排骨湯，筷子一撥骨肉分離，最後一定要加點拉麵或炒飯收尾。"}, {"name": "초필살돼지구이 광안직영점（超必殺烤豬皮）", "kr": "초필살돼지구이 광안", "igTag": "초필살돼지구이광안", "tag": "晚餐 G・開到 01:00", "tags": ["烤肉", "CatchTable"], "priceText": "蜂巢烤豬皮 ₩9,500｜鹽烤五花 ₩12,000", "krw": [9500, 12000], "walk": "金蓮山站 1 號出口 8 分（광남로108번길 9）", "hours": "17:00–01:00（LO 00:00，CatchTable 候位）", "desc": "七家裡開最晚的超人氣名店！如果改看 19:00 早場無人機秀，秀後再來慢慢吃剛剛好。", "highlightType": "food", "highlight": "店員代烤的招牌蜂巢格紋烤豬皮外脆內 Q 彈，沾滿香濃黃豆粉與辣醬吃完全停不下來。"}]}}, {"time": "19:30–22:15", "title": "室內取暖等秀＋廣安里 M 無人機雷射秀 → 返回西面", "transit": "晚餐後先到海濱室內取暖，開演前 30 分至沙灘中段卡位；散場從廣安站或金蓮山站搭 2 號線回西面（散場人多預留 20–30 分）。", "transitMaps": [{"label": "西面站 10 號出口（回程）", "kr": "서면역 10번출구"}], "places": [{"name": "Millac The Market（밀락더마켓）", "kr": "밀락더마켓", "igTag": "밀락더마켓", "tag": "取暖等秀 1", "tags": ["景點", "市集"], "priceText": "免費入場（各櫃位另計）", "walk": "廣安里東側海濱", "hours": "約 10:00–24:00（各櫃位不同）", "desc": "紅磚工業風海景複合文創市集，有超大雨遮與暖氣階梯看台，等無人機秀避寒絕佳地點。", "highlightType": "scenic", "highlight": "巨型落地窗正面框住廣安大橋夜景，階梯座位區可以買杯飲料坐著取暖拍網美照。"}, {"name": "올선데이 All Sunday 광안점", "kr": "올선데이 광안", "igTag": "올선데이광안", "tag": "取暖等秀 2・貝果咖啡", "tags": ["咖啡", "麵包"], "priceText": "貝果 ₩3,000 起", "krw": [3000], "walk": "廣安里海濱一帶", "hours": "約 08:00–22:00（LO 21:30）", "desc": "海邊超人氣貝果咖啡館，看秀前不想在沙灘吹冷風可以坐著喝熱飲等時間。", "highlightType": "food", "highlight": "櫥窗堆滿剛出爐的胖貝果，抹上厚厚奶油乳酪配熱拿鐵，環境明亮溫暖。"}, {"name": "廣安里 M 無人機秀（광안리 M 드론쇼）", "kr": "광안리해수욕장", "igTag": "광안리드론쇼", "tag": "21:00 晚場／19:00 早場", "tags": ["景點", "夜景"], "priceText": "免費觀賞｜約 12 分鐘", "walk": "沙灘中段「안녕, 광안리」造型字正面", "hours": "冬季每週六 19:00 / 21:00（出發前查 gwangallimdrone.co.kr）", "desc": "每週六常態升級為無人機 × 雷射特別演出！出發前請上官網 gwangallimdrone.co.kr 確認 2027/1 節目表與當天風速，強風或雨天可能停飛，散場進地鐵人多請預留 20–30 分。", "highlightType": "scenic", "highlight": "上千台無人機在發光的廣安大橋正上方變換動態巨型圖案與雷射光束，帶野餐墊穿最厚裝備就對了。"}]}]}, {"id": "day4", "short": "Day 4", "date": "1/3 (日)", "title": "40 階梯・歷史館・海雲台午餐海灘・海理團路・烤肉・光影節", "area": "中央・海雲台・門峴", "tabLabel": "1/3 歷史館/海雲台", "ticketBadge": "釜山地鐵 3 日票（Day 3 / 3・全程地鐵免刷公車）", "ticketType": "pass", "route": ["飯店早餐", "中央11號出口(40階梯→歷史館)", "轉2號線→海雲台", "海雲台午餐", "海灘散步", "海理團路", "烤肉＋光影節", "晚間預備：E-Mart門峴", "西面"], "alert": "上午改由中央站 11 號出口先拍 40 階梯再往南進歷史館（零折返），接著搭地鐵至海雲台吃午餐＋海灘＋海理團路，週日店家開門率高！回程順路列 E-Mart 門峴店（含 3F 大創）為晚間預備，累了可直接跳過回西面。", "blocks": [{"time": "09:30–11:30", "title": "40 階梯 → 釜山近現代歷史館（本館＋別館）", "transit": "西面搭 1 號線往多大浦方向至中央站（約 15–20 分，3 日票），由 11 號出口先逛 40 階梯，再往南步行約 5 分進歷史館本館（一路向南零折返）。", "transitMaps": [{"label": "中央站 11 號出口（40 階梯）", "kr": "중앙역 11번출구"}], "places": [{"name": "40 階梯＆釜山近現代歷史館 本館＆別館", "kr": "부산근현대역사관 본관", "igTag": "부산근현대역사관", "tag": "免費歷史館・本館為主", "tags": ["景點"], "priceText": "免費參觀", "walk": "中央站 11 號出口先拍 40 階梯→往南走 5 分至本館（대청로 112）", "hours": "09:00–18:00（入館至 17:00，週一休，週日正常開）", "desc": "改由中央站 11 號出口先逛 40 階梯文化街，再往南步行 5 分進歷史館一路零折返；主展覽與舊韓國銀行金庫體驗都在「本館」，旁邊「別館」為圖書複合空間。", "highlightType": "scenic", "highlight": "可走進真實厚重的舊銀行地下金庫看展，互動展廳呈現韓戰避難首都歷史；40 階梯沿街滿是復古銅雕好拍。"}]}, {"time": "11:30–13:35", "title": "前往海雲台 → 海雲台午餐（五選一）", "transit": "中央站搭 1 號線至西面轉 2 號線直達海雲台站（全程室內坐車約 45–50 分剛好歇腳，3 日票免費搭；C 近東柏站可少搭 1 站）。", "transitMaps": [{"label": "海雲台站", "kr": "해운대역 2호선"}, {"label": "東柏站 1 號出口（牛骨湯）", "kr": "동백역 1번출구"}], "places": [], "foodGroup": {"id": "d4_haeundae_lunch", "label": "海雲台午餐", "places": [{"name": "오봉집 해운대점（五奉家海雲台店）", "kr": "오봉집 해운대점", "igTag": "오봉집해운대", "tag": "午餐 A・主推", "tags": ["菜包肉"], "priceText": "菜包肉定食約 ₩14,000", "krw": [14000], "walk": "海雲台站步行 2–5 分（구남로12번길 13）", "hours": "11:30–22:20（電話 0507-1367-8295）", "desc": "11:30 開門準時到較免排隊，電話 0507-1367-8295。主打直火辣炒章魚與軟嫩菜包肉。", "highlightType": "food", "highlight": "霜降豬菜包肉（가브리살보쌈）切得厚實嫩口，配脆辣蘿蔔絲、泡菜與一大盤豐富小菜超滿足。"}, {"name": "오복돼지국밥（五福豬肉湯飯）", "kr": "오복돼지국밥 해운대", "igTag": "오복돼지국밥", "tag": "午餐 B・24H 穩妥", "tags": ["豬肉湯飯", "24H"], "priceText": "豬肉湯飯約 ₩10,000", "krw": [10000], "walk": "海雲台往海灘主街（구남로 15）", "hours": "常態 24H", "desc": "就在龜南路主街上，若主推店客滿時最穩妥快速的熱湯備案。", "highlightType": "food", "highlight": "高湯濃郁順口、份量實在，冬天逛完海灘進店喝一碗馬上回暖。"}, {"name": "거대곰탕 해운대점（巨大牛骨湯）", "kr": "거대곰탕 해운대점", "igTag": "거대곰탕", "tag": "午餐 C・藍緞帶", "tags": ["藍緞帶", "韓牛"], "priceText": "韓牛雪濃湯 ₩20,000｜濃厚版 ₩24,000", "krw": [20000, 24000], "walk": "東柏站 1 號出口 7 分（3 日票搭 1 站）", "hours": "07:00–21:00（LO 20:30）", "desc": "藍緞帶加持的頂級韓牛雪濃湯名店，位置在東柏站旁，搭地鐵 1 站就能輕鬆到達。", "highlightType": "food", "highlight": "招牌「濃厚牛骨湯」濃白得像法式奶油濃湯，膠質滿滿配軟嫩韓牛肉片與清爽蘿蔔泡菜。"}, {"name": "밀양순대돼지국밥 부산본점（密陽血腸豬肉湯飯）", "kr": "밀양순대돼지국밥 부산본점", "igTag": "밀양순대돼지국밥", "tag": "午餐 D・24H 人氣", "tags": ["豬肉湯飯", "24H"], "priceText": "豬肉湯飯 ₩11,500｜白切肉定食 ₩16,000", "krw": [11500, 16000], "walk": "海雲台站 5 號出口 4 分（구남로 28）", "hours": "24H（051-731-7005）", "desc": "海雲台超知名的大坪數 24H 湯飯店，翻桌快免久候。", "highlightType": "food", "highlight": "湯濃肉多、可選豬肉／血腸／內臟綜合，還能加點馬鈴薯排骨湯。"}, {"name": "상국이네（尚國家辣炒年糕）", "kr": "상국이네 해운대", "igTag": "상국이네", "tag": "午餐 E・市場小吃", "tags": ["小吃", "市場"], "priceText": "辣炒年糕 ₩6,000｜血腸 ₩6,000｜炸物 ₩1,500", "krw": [6000], "walk": "海雲台市場內（1 號出口 7 分）", "hours": "10:00–01:00（週三休，週日正常開）", "desc": "海雲台傳統市場內必吃老牌小吃店，適合想吃點輕食留胃給海理團路甜點時選擇。", "highlightType": "food", "highlight": "釜山特有粗長 Q 彈蘿蔔條年糕，淋上微甜紅辣醬，搭現炸魷魚酥、魚板湯超對味。"}]}}, {"time": "13:45–14:25", "title": "海雲台海灘短散步", "transit": "午後氣溫較高，午餐後沿龜南路往南步行至海灘看海鷗、吹海風拍海景。", "transitMaps": [], "places": [{"name": "海雲台海灘（해운대해수욕장）", "kr": "해운대해수욕장", "igTag": "해운대해수욕장", "tag": "戶外海景", "tags": ["景點"], "priceText": "免費", "walk": "海雲台站步行約 10 分", "hours": "24H 開放", "desc": "午後氣溫較高，午餐後沿龜南路散步到沙灘看海鷗拍海景，拍完即前往海理團路吹暖氣喝咖啡。", "highlightType": "scenic", "highlight": "冬季沙灘滿滿盤旋的海鷗，背景是 LCT 摩天大樓群與蔚藍海岸線，傍晚還會點亮光影節燈海。"}]}, {"time": "14:30–16:45", "title": "海理團路咖啡／麵包（六選一二）", "transit": "穿過舊海雲台站往北步行 5 分進海理團路，挑 1–2 家室內吹暖氣悠閒歇腳，時間充裕不趕場。", "transitMaps": [{"label": "海雲台站 4 號出口", "kr": "해운대역 4번출구"}], "places": [], "foodGroup": {"id": "d4_haeridan", "label": "海理團路咖啡・麵包", "places": [{"name": "듀플릿 부산 해운대 해리단길점（Duplit）", "kr": "듀플릿 해리단길", "igTag": "듀플릿해리단길", "tag": "海理團路 1・好拍甜點", "tags": ["咖啡", "甜點"], "priceText": "布朗尼 ₩5,800｜法式吐司 ₩11,000｜早午餐 ₩18,000", "krw": [5800, 11000], "walk": "해리단길（우동1로20번길 27-13）", "hours": "09:00–22:00（LO 21:20）", "desc": "海理團路高人氣童話美式風格甜點咖啡館，門外紅白陽傘與復古造景非常好拍。", "highlightType": "food", "highlight": "厚切季節水果鮮奶油蛋糕、濃郁布朗尼與法式吐司顏值高，室內木質暖色調很舒服。"}, {"name": "카페히토（Cafe Hito）", "kr": "카페히토 해운대", "igTag": "카페히토", "tag": "海理團路 2・日式老宅", "tags": ["咖啡", "甜點"], "priceText": "美式咖啡 ₩4,500", "krw": [4500], "walk": "해리단길（우동1로 21）", "hours": "週末 10:30–21:30（平日 11:30–20:30）", "desc": "日式老家屋改建、擁有庭院與榻榻米座位的質感咖啡店，價格親民且氛圍安靜。", "highlightType": "food", "highlight": "招牌奶霜拿鐵搭濃郁抹茶起司蛋糕、抹茶提拉米蘇或羊羹，坐在窗邊榻榻米超放鬆。"}, {"name": "프라한（Prahran）", "kr": "프라한 해운대", "igTag": "프라한", "tag": "海理團路 3・澳式早午餐", "tags": ["咖啡", "麵包"], "priceText": "早午餐約 ₩15,000", "krw": [15000], "walk": "해리단길（우동1로 42）", "hours": "約 08:00–17:00", "desc": "歐洲感十足的酸種麵包與澳式早午餐店，想吃鹹食墊胃時首選。", "highlightType": "food", "highlight": "天然酵母法棍夾火腿奶油或水波蛋酪梨盤，搭熱呼呼蘑菇濃湯很有飽足感。"}, {"name": "로우앤스윗 베이커리（Raw & Sweet）", "kr": "로우앤스윗 베이커리", "igTag": "로우앤스윗", "tag": "海理團路 4・烘焙咖啡", "tags": ["咖啡", "麵包", "甜點"], "priceText": "美式咖啡 ₩5,500", "krw": [5500], "walk": "해리단길（우동1로38번가길 1）", "hours": "約 08:00–19:00（LO 18:30）", "desc": "純白遮陽棚配小庭院的質感烘焙店，深焙咖啡與常溫點心口碑極佳。", "highlightType": "food", "highlight": "外酥內滑的法式蛋塔、鹽可頌、磅蛋糕與厚實巧克力豆軟餅乾，配深焙拿鐵剛好。"}, {"name": "고메빵집（Gourmet Bakery）", "kr": "고메빵집 해운대", "igTag": "고메빵집", "tag": "海理團路 5・平價麵包", "tags": ["麵包", "甜點"], "priceText": "餅乾 ₩4,700 起｜杜拜巧克力餅乾 ₩5,700", "krw": [4700, 5700], "walk": "해리단길（우동1로 66）", "hours": "約 08:00–21:30", "desc": "品項超豐富的人氣街邊麵包坊，拿鐵約 ₩4,000，適合外帶邊走邊吃或帶回飯店。", "highlightType": "food", "highlight": "開心果杜拜巧克力餅乾、可愛造型小熊餅乾、紅豆奶油麵包與蒜味長棍都很受歡迎。"}, {"name": "은쏨（Eunssom）", "kr": "은쏨 해운대", "igTag": "은쏨", "tag": "海理團路 6・蛋塔派外帶", "tags": ["甜點"], "priceText": "蛋塔 ₩3,500｜栗子派 ₩4,500｜蘋果派 ₩5,500", "krw": [3500, 4500], "walk": "해리단길（우동1로85번길 8）", "hours": "11:00–19:00（週二三可能休，1/3 週日正常開）", "desc": "藏在巷弄裡的千層酥蛋塔與法式派專門小店，以外帶為主。", "highlightType": "food", "highlight": "層層酥脆的港式／葡式感焦糖蛋塔，內餡滑嫩奶香濃，栗子派與蘋果派也不會死甜。"}]}}, {"time": "17:00–18:30", "title": "海雲台烤肉晚餐（五選一）", "transit": "A/B/C 在海雲台站步行 5 分內，D/E 在中洞可用 3 日票搭 2 號線 1 站；主推 17:00 準時吃味贊王。", "transitMaps": [{"label": "海雲台站 7 號出口", "kr": "해운대역 7번출구"}, {"label": "中洞站 7 號出口（韓牛／炭火豬排）", "kr": "중동역 7번출구"}], "places": [], "foodGroup": {"id": "d4_haeundae_dinner", "label": "海雲台烤肉晚餐", "places": [{"name": "맛찬들왕소금구이 해운대점（味贊王鹽烤肉）", "kr": "맛찬들왕소금구이 해운대점", "igTag": "맛찬들왕소금구이해운대", "tag": "晚餐 A・主推", "tags": ["烤肉"], "priceText": "14 天熟成五花／梅花 130g ₩15,000", "krw": [15000], "walk": "海雲台站 7 號出口 5 分（해운대로608번길 46）", "hours": "11:30–23:00（平日 15:00–17:00 休；週日 17:00 提早到店避開尖峰）", "desc": "釜山烤肉必吃清單常勝軍，全程店員精準代烤，17:00 晚餐開門準時到避開尖峰排隊。", "highlightType": "food", "highlight": "3.5 公分厚切 14 天熟成豬五花鎖住肉汁，搭配石鍋飯、大醬湯與酸香白泡菜、蝦醬一口入魂。"}, {"name": "갈비가맛있다（排骨真好吃）", "kr": "갈비가맛있다 해운대", "igTag": "갈비가맛있다", "tag": "晚餐 B・開到凌晨", "tags": ["烤肉"], "priceText": "豬王排／五花／梅花 ₩14,000", "krw": [14000], "walk": "海雲台站 3 號出口 2 分（구남로 17-2）", "hours": "約 11:00–06:00", "desc": "出站即達且營業至隔天清晨，味贊王排隊太長時的輕鬆備案。", "highlightType": "food", "highlight": "招牌帶骨醃製豬王排甜鹹入味，烤到焦糖微脆配生菜蒜片非常開胃。"}, {"name": "해운포갈비（海雲浦排骨）", "kr": "해운포갈비", "igTag": "해운포갈비", "tag": "晚餐 C・烤排骨", "tags": ["烤肉"], "priceText": "生豬排 ₩14,000｜醃豬排 ₩14,500｜牛排 ₩22,500", "krw": [14000, 14500], "walk": "海雲台站 7 號出口 4 分（구남로8번길 39）", "hours": "13:00–23:00（LO 22:30）", "desc": "海雲台在地人氣炭火烤排骨店，肉質厚實、環境寬敞。", "highlightType": "food", "highlight": "手工斷筋醃製豬排烤起來嫩而不柴，生豬排沾海鹽吃得出豬肉原香。"}, {"name": "해운대하선집 숯불돼지갈비（河善家炭火豬排）", "kr": "해운대하선집", "igTag": "해운대하선집", "tag": "晚餐 D・在地人氣", "tags": ["烤肉"], "priceText": "生／醃國產豬排 ₩22,000", "krw": [22000], "walk": "中洞（좌동순환로 395，搭 1 站或短程計程車）", "hours": "11:00–22:00（LO 21:00）", "desc": "韓國在地人評價極高的炭火豬排專門店，小菜以定食規格擺滿整桌。", "highlightType": "food", "highlight": "炭火炙烤國產排骨肉香迷人，配菜精緻豐盛，適合想避開觀光客主街時前往。"}, {"name": "해운대암소갈비집（海雲台母牛排骨家）", "kr": "해운대암소갈비집", "igTag": "해운대암소갈비집", "tag": "晚餐 E・1964 韓牛老店", "tags": ["烤肉", "韓牛"], "priceText": "醃韓牛排 ₩64,000｜生排骨 ₩68,000（200g）", "krw": [64000, 68000], "walk": "中洞站 7 號出口 8 分（해운대해변로 333）", "hours": "11:30–22:00（15:00–17:00 休，051-746-3333）", "desc": "釜山傳奇頂級韓牛老店，生排骨常限量售完，想犒賞自己吃頓大餐可先致電確認。", "highlightType": "food", "highlight": "獨門銅烤盤周邊凹槽同時煮馬鈴薯麵條，吸收滿滿韓牛肉汁與甜醬香，是招牌必點收尾。"}]}}, {"time": "18:35–19:45", "title": "第 13 屆海雲台光影節", "transit": "晚餐後沿龜南路走到海灘拍燈飾，拍完搭 2 號線往西面方向回程（約 30–35 分，3 日票最後一天）。", "transitMaps": [], "places": [{"name": "第 13 屆海雲台光影節（해운대 빛축제）", "kr": "해운대 빛축제", "igTag": "해운대빛축제", "tag": "冬季限定・免費", "tags": ["景點", "夜景"], "priceText": "免費參觀", "walk": "龜南路廣場延伸至海雲台沙灘", "hours": "2026/11/28–2027/1/10｜每日 18:00–23:00 點燈", "desc": "從海雲台站前廣場一路延伸至沙灘的巨型星河燈飾與光之隧道，海邊夜風刺骨務必穿最厚外套戴毛帽手套。", "highlightType": "scenic", "highlight": "沙灘上鋪滿藍紫色光海與大型星球、光影裝置藝術，走在龜南路燈光拱門下浪漫又好拍。"}]}, {"time": "20:15–21:30", "title": "【晚間預備】E-Mart 門峴店＋3F 大創 → 返回西面", "transit": "回程順路在「國際金融中心・釜山銀行站」1 號出口下車走 3–4 分逛超市與 3F 大創；累了可直接跳過回西面，逛完也只剩 2 站（約 4 分）即達西面站！", "transitMaps": [{"label": "國際金融中心・釜山銀行站 1 號出口", "kr": "국제금융센터부산은행역 1번출구"}, {"label": "西面站 10 號出口（回程）", "kr": "서면역 10번출구"}], "places": [{"name": "E-Mart 門峴店＋3F 大創（이마트 문현점）", "kr": "이마트 문현점", "igTag": "이마트문현점", "tag": "晚間預備・內含大創", "tags": ["購物", "超市", "大創"], "priceText": "伴手禮・零食・大創小物（帶護照退稅）", "walk": "國際金融中心・釜山銀行站 1 號出口走 3–4 分（전포대로91번길 47）", "hours": "10:00–23:00（每月第 2、4 週一休，1/3 週日正常開；3F 大創常態至 22:00–23:00）", "desc": "位在回西面必經順路上的市區大型賣場，1F 生鮮零食、3F 內設大創（다이소）與 TOPTEN10；列為晚間預備，逛累了可直接跳過不下車回西面。", "highlightType": "scenic", "highlight": "出站走 3–4 分免吹海風，買完大包小包再搭 2 號線只需 2 站（約 4 分）即達西面站，結帳記得帶護照退稅。"}]}]}, {"id": "day5", "short": "Day 5", "date": "1/4 (一)", "title": "輕鬆退房・西面早午餐外帶・返台", "area": "西面・金海機場", "ticketBadge": "刷 T-money（3 日票已到期）", "ticketType": "tmoney", "route": ["飯店早餐＋10:00 退房(拉行李)", "西面早午餐/外帶", "沙上轉輕軌", "金海機場", "桃園 T1"], "alert": "動線優化：10:00 前退房直接拉行李出門（不寄放再折返飯店），悠閒買完麵包或喝完咖啡後，11:00–11:15 再搭車去機場，約 12:00 抵達對 14:50 航班非常充裕！", "blocks": [{"time": "08:00–11:00", "title": "飯店早餐退房＋西面早午餐／外帶（五選一）", "transit": "10:00 前退房直接拉行李走往西面站，順路挑一家吃早午餐或外帶上機前點心。", "places": [], "transitMaps": [{"label": "西面站 7 號出口", "kr": "서면역 7번출구"}, {"label": "西面站 2 號出口", "kr": "서면역 2번출구"}], "foodGroup": {"id": "d5_brunch", "label": "西面早午餐・外帶", "places": [{"name": "빵장수단팥빵 서면점（麵包商人紅豆麵包）", "kr": "빵장수단팥빵 서면점", "igTag": "빵장수단팥빵", "tag": "早午餐 A・外帶首選", "tags": ["麵包", "甜點"], "priceText": "鮮奶油紅豆麵包約 ₩3,500", "krw": [3500], "walk": "西面站 7 號出口附近", "hours": "08:00–22:00", "desc": "離西面站超近免排隊，買了直接帶去機場候機當點心最省事。", "highlightType": "food", "highlight": "招牌鮮奶油紅豆麵包紅豆與輕盈鮮奶油約 2:8 黃金比例，一口咬下直接爆漿又不甜膩。"}, {"name": "블랙업커피 서면본점（Blackup Coffee）", "kr": "블랙업커피 서면본점", "igTag": "블랙업커피서면", "tag": "早午餐 B・海鹽咖啡名店", "tags": ["咖啡"], "priceText": "招牌海鹽咖啡 ₩7,000", "krw": [7000], "walk": "西面站 2 號出口步行 2 分", "hours": "約 09:00–22:00（週一營業複查）", "desc": "釜山在地超知名 4 層樓烘豆老店，退房後想找地方悠閒喝最後一杯釜山咖啡首選。", "highlightType": "food", "highlight": "鎮店之寶「해, 수염」海鹽咖啡：厚實微鹹甜海鹽奶霜蓋在冰冷萃上，不攪拌直接對杯飲超銷魂。"}, {"name": "해월당 서면점（海月堂西面店）", "kr": "해월당 서면점", "igTag": "해월당서면", "tag": "早午餐 C・08:00 開", "tags": ["麵包", "咖啡"], "priceText": "抹茶拿鐵 ₩5,500｜招牌海月麵包", "krw": [5500], "walk": "西面站步行可達（중앙대로 698-1）", "hours": "約 08:00–23:00（LO 21:30）", "desc": "座位寬敞明亮的大型麵包咖啡館，推行李進來坐著吃早餐也完全不擁擠。", "highlightType": "food", "highlight": "現烤招牌海月麵包、酥皮可頌與紅豆奶油麵包選擇超多，配熱拿鐵或抹茶剛剛好。"}, {"name": "조선돼지국밥 서면점（朝鮮豬肉湯飯）", "kr": "조선돼지국밥 서면점", "igTag": "조선돼지국밥", "tag": "早午餐 D・24H 熱湯", "tags": ["豬肉湯飯", "24H"], "priceText": "豬肉湯飯 ₩10,000｜松阪豬湯飯 ₩12,000", "krw": [10000, 12000], "walk": "西面湯飯巷（서면로68번길 43）", "hours": "24H 營業", "desc": "想在回台灣前再喝最後一碗熱呼呼釜山豬肉湯飯選這家，店面乾淨明亮。", "highlightType": "food", "highlight": "湯頭溫醇順口，也有白切肉嚐鮮小份（₩11,000），吃飽直接出發去機場。"}, {"name": "올선데이 All Sunday 서면점", "kr": "올선데이 서면점", "igTag": "올선데이서면", "tag": "早午餐 E・平價貝果外帶", "tags": ["麵包", "咖啡"], "priceText": "原味貝果 ₩3,000｜鹽味 ₩3,900｜美式 ₩1,500 起", "krw": [3000, 3900], "walk": "西面站周邊", "hours": "約 10:00–22:00（週一開門時間複查，趕不上即跳過）", "desc": "平價又好吃的連鎖貝果外帶店，買幾顆帶去機場當早午餐很方便。", "highlightType": "food", "highlight": "嚼勁十足的鹽味與原味貝果，美式咖啡只要 ₩1,500 起超划算。"}]}}, {"time": "11:00–16:30", "title": "前往金海機場・退稅託運・返台（KE2085）", "transit": "11:00–11:15 西面站搭 2 號線往梁山至沙上（約 15–20 分）→轉輕軌至金海機場（約 7 分），全程約 50–60 分；行李多直接搭計程車。", "places": [{"name": "金海國際機場國際航廈 → 桃園 T1", "kr": "김해국제공항 국제선", "igTag": "김해국제공항", "tag": "回程航班 KE2085", "tags": ["航班"], "priceText": "14:50 起飛 → 16:30 抵桃園 T1", "walk": "12:00 前後抵機場｜14:15 前抵登機門", "hours": "託運每人 23kg｜切記生鮮水果不可帶回台灣", "desc": "大韓航空櫃台託運後出境，先在海關退稅機台掃描單據，過關後領取退稅金與免稅品。記得把剩餘草莓橘子在登機前吃完，不可帶入境台灣！", "highlightType": "scenic", "highlight": "金海國際航廈規模精巧動線短，管制區內有免稅店與輕食咖啡，提早 2.5 小時抵達剛剛好。", "btnMode": "none"}], "transitMaps": [{"label": "金海機場輕軌站", "kr": "김해공항역"}]}], "tabLabel": "1/4 西面/機場"}]};
+const DEFAULT_RATE_PER_1000 = 25;
+const LEDGER_PASS_KEY = 'busan_ledger_pass';
+const LEDGER_ME_KEY = 'busan_ledger_me';
+const FX_CACHE_KEY = 'busan_live_fx_v1';
+const LEDGER_MEMBERS = ['全全', '明治'];
+const PRESET_VALUES = ['購物', '藍緞帶', '米其林', '24H', 'CatchTable', '豬肉湯飯', '烤肉', '咖啡', '麵包'];
+
+function isGasConfigured() {
+  return typeof GAS_API_URL === 'string' && GAS_API_URL.trim().startsWith('https://');
+}
+
+// 偵測專屬自動登入連結（?pass=...），存入 localStorage 並立刻清除網址列參數
+let openedViaMagicLink = false;
+(function handleAutoLoginParam() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const passFromUrl = params.get('pass');
+    if (passFromUrl && passFromUrl.trim()) {
+      localStorage.setItem(LEDGER_PASS_KEY, passFromUrl.trim());
+      params.delete('pass');
+      const remaining = params.toString();
+      const cleanUrl = window.location.pathname + (remaining ? '?' + remaining : '') + window.location.hash;
+      window.history.replaceState({}, document.title, cleanUrl);
+      openedViaMagicLink = true;
+    }
+  } catch (e) {}
+})();
+
+const savedTab = localStorage.getItem('busan_active_tab');
+const validDayIds = DATA.days.map(d => d.id);
+const savedMe = localStorage.getItem(LEDGER_ME_KEY);
+let cachedFx = null;
+try {
+  const rawFx = localStorage.getItem(FX_CACHE_KEY);
+  if (rawFx) cachedFx = JSON.parse(rawFx);
+} catch (e) {}
+
+let state = {
+  activeTab: validDayIds.includes(savedTab) ? savedTab : 'day1',
+  activeTool: openedViaMagicLink ? 'split' : '',
+  search: '',
+  jeonpoFilter: 'all',
+  droneMode: 'late',
+  openFoodGroups: {}
+};
+
+let fxState = {
+  ratePerKrw: (cachedFx && isFinite(cachedFx.ratePerKrw) && cachedFx.ratePerKrw > 0)
+    ? cachedFx.ratePerKrw
+    : (DEFAULT_RATE_PER_1000 / 1000),
+  updatedAt: (cachedFx && cachedFx.updatedAt) ? cachedFx.updatedAt : 0,
+  updatedLabel: (cachedFx && cachedFx.updatedLabel) ? cachedFx.updatedLabel : '',
+  source: (cachedFx && cachedFx.source) ? cachedFx.source : '預設估算',
+  loading: false,
+  error: '',
+  krw: ''
+};
+
+let ledger = {
+  pass: localStorage.getItem(LEDGER_PASS_KEY) || '',
+  authed: false,
+  verifying: false,
+  loading: false,
+  submitting: false,
+  deletingId: null,
+  items: [],
+  lastSync: '',
+  authError: '',
+  actionError: '',
+  showPassInput: false,
+  me: LEDGER_MEMBERS.includes(savedMe) ? savedMe : '',
+  showIdentityPicker: false,
+  draftPayer: LEDGER_MEMBERS.includes(savedMe) ? savedMe : '全全',
+  draftItem: '',
+  draftAmount: '',
+  openDates: {}
+};
+
+function syncTabsHeight() {
+  const bar = document.getElementById('tabsBar');
+  if (bar) {
+    document.documentElement.style.setProperty('--tabs-h', bar.offsetHeight + 'px');
+  }
+}
+
+window.addEventListener('resize', syncTabsHeight);
+
+function fmtTwd(krw) {
+  return Math.round((Number(krw) || 0) * fxState.ratePerKrw).toLocaleString('zh-TW');
+}
+
+function fxPer1000Label() {
+  return (fxState.ratePerKrw * 1000).toFixed(2);
+}
+
+function fmtKrw(num) {
+  return Math.round(Number(num) || 0).toLocaleString('zh-TW');
+}
+
+function formatPriceWithTwd(priceText, krwList) {
+  if (!priceText) return '';
+  if (!krwList || !krwList.length) return escapeHtml(priceText);
+  let approx = '';
+  if (krwList.length === 1) {
+    approx = `(約 NT$${fmtTwd(krwList[0])})`;
+  } else {
+    approx = `(約 NT$${fmtTwd(krwList[0])}–${fmtTwd(krwList[1])})`;
+  }
+  return `${escapeHtml(priceText)} <span class="twd-approx">${approx}</span>`;
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function naverUrl(kr) {
+  return `https://map.naver.com/p/search/${encodeURIComponent(kr || '')}`;
+}
+
+function buildLinks(kr, igTag) {
+  const cleanKr = kr || '';
+  const cleanIg = (igTag || cleanKr).replace(/\s+/g, '').replace(/[^0-9A-Za-z가-힣_]/g, '');
+  return {
+    google: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('부산 ' + cleanKr)}`,
+    ig: `https://www.instagram.com/explore/tags/${encodeURIComponent(cleanIg)}/`,
+    naver: naverUrl(cleanKr)
+  };
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+function copyKorean(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(`已複製：${text}`)).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(`已複製：${text}`); } catch (e) { showToast('複製失敗，請長按選取'); }
+  document.body.removeChild(ta);
+}
+
+function renderHotel() {
+  const h = DATA.hotel;
+  const links = buildLinks(h.kr, h.igTag);
+  document.getElementById('hotelCard').innerHTML = `
+    <div class="hotel-compact">
+      <div class="hotel-info">
+        <div class="hotel-title-line">
+          <span class="hotel-title">${escapeHtml(h.name)}</span>
+          <span class="hotel-kr">${escapeHtml(h.kr)}</span>
+        </div>
+        <div class="hotel-meta">西面站 10 號出口（手扶梯）／12 號出口（電梯）</div>
+      </div>
+      <div class="btn-row cols-2 hotel-btns">
+        <a class="act-btn act-google" href="${links.google}" target="_blank" rel="noopener">Gmap</a>
+        <a class="act-btn act-naver" href="${links.naver}" target="_blank" rel="noopener">Nmap</a>
+      </div>
+    </div>
+  `;
+}
+
+function scrollToItineraryTop() {
+  const anchor = document.getElementById('tabsAnchor');
+  if (!anchor) return;
+  const y = Math.max(0, Math.round(anchor.getBoundingClientRect().top + window.scrollY));
+  window.scrollTo(0, y);
+}
+
+function renderTabs() {
+  const container = document.getElementById('tabsScroll');
+  const tabs = DATA.days.map(d => ({
+    id: d.id,
+    label: d.tabLabel
+  }));
+
+  container.innerHTML = tabs.map(t => `
+    <button type="button" class="tab-btn ${state.activeTab === t.id && !state.search ? 'active' : ''}" data-tab="${t.id}">
+      ${escapeHtml(t.label)}
+    </button>
+  `).join('');
+
+  container.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.activeTab = btn.dataset.tab;
+      state.search = '';
+      state.activeTool = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchPreset').value = '';
+      document.getElementById('searchClear').style.display = 'none';
+      localStorage.setItem('busan_active_tab', state.activeTab);
+      renderToolButtons();
+      renderToolPanel();
+      renderTabs();
+      renderMain();
+      requestAnimationFrame(() => {
+        syncTabsHeight();
+        scrollToItineraryTop();
+      });
+    });
+  });
+
+  requestAnimationFrame(syncTabsHeight);
+}
+
+function renderToolButtons() {
+  document.querySelectorAll('#toolBtnRow .tool-btn').forEach(btn => {
+    btn.classList.toggle('active', state.activeTool === btn.dataset.tool);
+  });
+}
+
+// ===================== Tool 1: 拆 (雙人共同記帳) =====================
+function nowTimeLabel() {
+  const d = new Date();
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function nowClockOnly() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function parseKrwInput(raw) {
+  const digits = String(raw || '').replace(/[^0-9]/g, '');
+  if (!digits) return 0;
+  return parseInt(digits, 10) || 0;
+}
+
+function buildKrwPreviewText(raw) {
+  const val = parseKrwInput(raw);
+  if (!val) {
+    return '輸入韓幣數字，下方自動顯示千分位防止多打或少打 0';
+  }
+  const half = Math.round(val / 2);
+  return `金額確認：₩${fmtKrw(val)}（每人 ₩${fmtKrw(half)}）`;
+}
+
+function getMagicShareUrl() {
+  const base = window.location.href.split('?')[0].split('#')[0];
+  return `${base}?pass=${encodeURIComponent(ledger.pass)}`;
+}
+
+async function fetchLedgerFromServer(passToUse, isManualLogin) {
+  if (!isGasConfigured()) {
+    ledger.verifying = false;
+    ledger.loading = false;
+    ledger.authError = '尚未設定 Google Apps Script 網址，請先在 HTML 頂端填入 GAS_API_URL。';
+    renderToolPanel();
+    return false;
+  }
+  if (!passToUse) {
+    ledger.authed = false;
+    ledger.verifying = false;
+    ledger.loading = false;
+    renderToolPanel();
+    return false;
+  }
+
+  if (!ledger.authed) ledger.verifying = true;
+  else ledger.loading = true;
+  ledger.authError = '';
+  ledger.actionError = '';
+  renderToolPanel();
+
+  try {
+    const url = `${GAS_API_URL.trim()}?pass=${encodeURIComponent(passToUse)}&_t=${Date.now()}`;
+    const res = await fetch(url, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP_' + res.status);
+    const data = await res.json();
+
+    if (!data || !data.ok) {
+      if (data && data.error === 'UNAUTHORIZED') {
+        localStorage.removeItem(LEDGER_PASS_KEY);
+        ledger.pass = '';
+        ledger.authed = false;
+        ledger.items = [];
+        ledger.authError = isManualLogin
+          ? '密碼錯誤，請重新確認 12 碼以上長密碼。'
+          : '已儲存的密碼無效或後端已更換密碼，請重新登入。';
+      } else {
+        const msg = (data && data.message) ? data.message : '伺服器回應異常，請稍後再試。';
+        if (ledger.authed) ledger.actionError = msg;
+        else ledger.authError = msg;
+      }
+      ledger.verifying = false;
+      ledger.loading = false;
+      renderToolPanel();
+      return false;
+    }
+
+    ledger.pass = passToUse;
+    localStorage.setItem(LEDGER_PASS_KEY, passToUse);
+    ledger.authed = true;
+    ledger.items = Array.isArray(data.items) ? data.items : [];
+    ledger.lastSync = nowClockOnly();
+    ledger.verifying = false;
+    ledger.loading = false;
+    ledger.authError = '';
+    ledger.actionError = '';
+    renderToolPanel();
+    if (isManualLogin) showToast('驗證成功，已載入共同記帳');
+    return true;
+  } catch (err) {
+    ledger.verifying = false;
+    ledger.loading = false;
+    const netMsg = '無法連線至 Google 試算表，請確認手機網路或 GAS 部署權限設為「所有人」。';
+    if (ledger.authed) {
+      ledger.actionError = netMsg;
+      showToast('重新整理失敗，請檢查網路');
+    } else {
+      ledger.authError = netMsg;
+    }
+    renderToolPanel();
+    return false;
+  }
+}
+
+function ensureLedgerLoaded(forceRefresh) {
+  if (!ledger.pass) return;
+  if (ledger.verifying || ledger.loading) return;
+  if (!ledger.authed || forceRefresh) {
+    fetchLedgerFromServer(ledger.pass, false);
+  }
+}
+
+async function submitLedgerEntry() {
+  if (ledger.submitting) return;
+  const item = ledger.draftItem.trim();
+  const amount = parseKrwInput(ledger.draftAmount);
+  const payer = LEDGER_MEMBERS.includes(ledger.draftPayer) ? ledger.draftPayer : '全全';
+
+  if (!item) {
+    ledger.actionError = '請輸入商品或消費名稱（例如：豬肉湯飯、草莓）。';
+    renderToolPanel();
+    const inp = document.getElementById('ledgerItemInput');
+    if (inp) inp.focus();
+    return;
+  }
+  if (!amount || amount <= 0) {
+    ledger.actionError = '請輸入大於 0 的韓幣金額。';
+    renderToolPanel();
+    const inp = document.getElementById('ledgerAmountInput');
+    if (inp) inp.focus();
+    return;
+  }
+
+  ledger.submitting = true;
+  ledger.actionError = '';
+  renderToolPanel();
+
+  try {
+    const payload = {
+      pass: ledger.pass,
+      action: 'add',
+      item: item,
+      amount: amount,
+      payer: payer,
+      time: nowTimeLabel(),
+      createdAt: Date.now()
+    };
+    const res = await fetch(GAS_API_URL.trim(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    });
+    if (!res.ok) throw new Error('HTTP_' + res.status);
+    const data = await res.json();
+
+    if (!data || !data.ok) {
+      if (data && data.error === 'UNAUTHORIZED') {
+        localStorage.removeItem(LEDGER_PASS_KEY);
+        ledger.pass = '';
+        ledger.authed = false;
+        ledger.items = [];
+        ledger.submitting = false;
+        ledger.authError = '密碼驗證失效，請重新登入後再送出。';
+        renderToolPanel();
+        return;
+      }
+      throw new Error((data && data.message) || '寫入失敗');
+    }
+
+    ledger.items = Array.isArray(data.items) ? data.items : ledger.items;
+    ledger.lastSync = nowClockOnly();
+    ledger.draftItem = '';
+    ledger.draftAmount = '';
+    ledger.draftPayer = ledger.me || payer;
+    ledger.submitting = false;
+    ledger.actionError = '';
+    renderToolPanel();
+    showToast(`已記帳：${item} ₩${fmtKrw(amount)}`);
+  } catch (err) {
+    ledger.submitting = false;
+    ledger.actionError = '送出失敗（網路斷線或連線逾時），已保留你剛輸入的內容，請確認網路後再試一次。';
+    renderToolPanel();
+    showToast('網路連線失敗，內容已保留');
+  }
+}
+
+async function deleteLedgerEntry(id, itemName, amount) {
+  if (!id || ledger.deletingId) return;
+  const ok = window.confirm(`確定要刪除這筆消費嗎？\n\n品項：${itemName}\n金額：₩${fmtKrw(amount)}\n\n刪除後會同步從 Google 試算表移除。`);
+  if (!ok) return;
+
+  ledger.deletingId = id;
+  ledger.actionError = '';
+  renderToolPanel();
+
+  try {
+    const payload = { pass: ledger.pass, action: 'delete', id: id };
+    const res = await fetch(GAS_API_URL.trim(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    });
+    if (!res.ok) throw new Error('HTTP_' + res.status);
+    const data = await res.json();
+
+    if (!data || !data.ok) {
+      if (data && data.error === 'UNAUTHORIZED') {
+        localStorage.removeItem(LEDGER_PASS_KEY);
+        ledger.pass = '';
+        ledger.authed = false;
+        ledger.items = [];
+        ledger.deletingId = null;
+        ledger.authError = '密碼驗證失效，請重新登入。';
+        renderToolPanel();
+        return;
+      }
+      throw new Error((data && data.message) || '刪除失敗');
+    }
+
+    ledger.items = Array.isArray(data.items) ? data.items : ledger.items.filter(x => x.id !== id);
+    ledger.lastSync = nowClockOnly();
+    ledger.deletingId = null;
+    ledger.actionError = '';
+    renderToolPanel();
+    showToast(`已刪除：${itemName}`);
+  } catch (err) {
+    ledger.deletingId = null;
+    ledger.actionError = '刪除失敗，請檢查手機網路連線後再試一次。';
+    renderToolPanel();
+    showToast('刪除失敗，請檢查網路');
+  }
+}
+
+function renderSplitTool() {
+  const configured = isGasConfigured();
+  const closeHeader = `
+    <div class="tool-drawer-head">
+      <h2 class="tool-drawer-title">雙人共同記帳・拆帳</h2>
+      <button type="button" class="tool-close-btn" id="closeToolBtn">收合 ▲</button>
+    </div>
+  `;
+
+  if (ledger.verifying) {
+    return `
+      <div class="ledger-lock-card">
+        ${closeHeader}
+        <p class="ledger-lock-desc" style="margin-bottom:0;text-align:center;">正在向 Google 試算表驗證密碼並抓取最新消費明細，請稍候…</p>
+      </div>
+    `;
+  }
+
+  if (!ledger.authed) {
+    const hasSavedPass = !!ledger.pass;
+    return `
+      <div class="ledger-lock-card">
+        ${closeHeader}
+        <p class="ledger-lock-desc">與 Google 試算表即時同步（全全・明治 50/50 均分）。請輸入 12 碼以上長密碼，或直接點開旅伴傳來的專屬自動登入連結。</p>
+        ${!configured ? `
+          <div class="ledger-config-warn">
+            <strong>尚未設定試算表網址：</strong>完成 Google Apps Script 部署後，請將 <code>https://script.google.com/macros/s/.../exec</code> 網址貼入本檔案頂端的 <code>GAS_API_URL</code>。
+          </div>
+        ` : ''}
+        ${ledger.authError ? `<div class="ledger-error-box">${escapeHtml(ledger.authError)}</div>` : ''}
+        ${hasSavedPass && ledger.authError ? `
+          <button type="button" class="ledger-primary-btn" id="ledgerRetryBtn" style="margin-bottom:8px;">重新連線載入</button>
+          <button type="button" class="ledger-logout-btn" id="ledgerClearSavedBtn" style="width:100%;">清除已存密碼・改手動輸入</button>
+        ` : `
+          <form id="ledgerLoginForm" autocomplete="off">
+            <label class="ledger-label" for="ledgerPassInput">專屬長密碼</label>
+            <div class="ledger-pass-row">
+              <input
+                type="${ledger.showPassInput ? 'text' : 'password'}"
+                id="ledgerPassInput"
+                class="ledger-input"
+                placeholder="輸入 12 碼以上英數長密碼"
+                autocomplete="current-password"
+                required
+              >
+              <button type="button" class="ledger-eye-btn" id="ledgerTogglePassBtn">${ledger.showPassInput ? '隱藏' : '顯示'}</button>
+            </div>
+            <button type="submit" class="ledger-primary-btn" ${!configured ? 'disabled' : ''}>驗證並進入記帳</button>
+          </form>
+        `}
+      </div>
+    `;
+  }
+
+  let totalQQ = 0;
+  let totalMJ = 0;
+  ledger.items.forEach(tx => {
+    const amt = Number(tx.amount) || 0;
+    if (tx.payer === '全全') totalQQ += amt;
+    else if (tx.payer === '明治') totalMJ += amt;
+  });
+  const totalAll = totalQQ + totalMJ;
+  const rawDiff = (totalQQ - totalMJ) / 2;
+  const absDiff = Math.round(Math.abs(rawDiff));
+
+  let verdictHtml = '';
+  if (absDiff === 0) {
+    verdictHtml = '目前兩人已結平（₩0）';
+  } else if (rawDiff > 0) {
+    verdictHtml = `明治 需給 全全 ₩${fmtKrw(absDiff)}`;
+  } else {
+    verdictHtml = `全全 需給 明治 ₩${fmtKrw(absDiff)}`;
+  }
+
+  const parsedDraftAmt = parseKrwInput(ledger.draftAmount);
+  const needPickMe = !ledger.me || ledger.showIdentityPicker;
+
+  let listHtml = '';
+  if (!ledger.items.length) {
+    listHtml = `<div class="tx-empty">目前還沒有消費紀錄，就在上方記下第一筆釜山花費吧！</div>`;
+  } else {
+    const groups = [];
+    const groupMap = {};
+    ledger.items.forEach(tx => {
+      const rawTime = String(tx.time || '').trim();
+      const dateKey = rawTime ? rawTime.split(/\s+/)[0] : '其他日期';
+      if (!groupMap[dateKey]) {
+        groupMap[dateKey] = { date: dateKey, total: 0, items: [] };
+        groups.push(groupMap[dateKey]);
+      }
+      groupMap[dateKey].items.push(tx);
+      groupMap[dateKey].total += (Number(tx.amount) || 0);
+    });
+
+    listHtml = `<div class="tx-date-groups">
+      ${groups.map(g => {
+        const isOpen = !!ledger.openDates[g.date];
+        return `
+          <div class="tx-date-group">
+            <button type="button" class="tx-date-btn ${isOpen ? 'is-open' : ''}" data-tx-date="${escapeHtml(g.date)}" aria-expanded="${isOpen}">
+              <span class="tx-date-left">
+                <span class="tx-date-title">${escapeHtml(g.date)}</span>
+                <span class="tx-date-count">（${g.items.length} 筆）</span>
+              </span>
+              <span class="tx-date-right">
+                <span class="tx-date-sum">₩${fmtKrw(g.total)}</span>
+                <span class="tx-date-arrow">${isOpen ? '▲' : '▼'}</span>
+              </span>
+            </button>
+            ${isOpen ? `
+              <div class="tx-date-body">
+                <div class="tx-list">
+                  ${g.items.map(tx => {
+                    const isQQ = tx.payer === '全全';
+                    const isDel = ledger.deletingId === tx.id;
+                    return `
+                      <article class="tx-item">
+                        <div class="tx-left">
+                          <div class="tx-meta">
+                            <span class="payer-pill ${isQQ ? 'qq' : 'mj'}">${escapeHtml(tx.payer)} 付</span>
+                            <span class="tx-time">${escapeHtml(tx.time)}</span>
+                          </div>
+                          <div class="tx-name">${escapeHtml(tx.item)}</div>
+                        </div>
+                        <div class="tx-right">
+                          <div class="tx-krw">₩${fmtKrw(tx.amount)}</div>
+                          <button
+                            type="button"
+                            class="tx-del-btn"
+                            data-del-id="${escapeHtml(tx.id)}"
+                            data-del-name="${escapeHtml(tx.item)}"
+                            data-del-amt="${Number(tx.amount) || 0}"
+                            ${isDel ? 'disabled' : ''}
+                          >${isDel ? '刪除中…' : '刪除'}</button>
+                        </div>
+                      </article>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>`;
+  }
+
+  return `
+    <div class="balance-hero">
+      <div class="balance-eyebrow">
+        <span>雙人最終結算（50 / 50 均分）${ledger.lastSync ? `・同步 ${escapeHtml(ledger.lastSync)}` : ''}</span>
+        <button type="button" class="tool-close-btn" id="closeToolBtn" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.3);color:#fff;">收合 ▲</button>
+      </div>
+      <div class="balance-verdict">${verdictHtml}</div>
+      <div class="balance-stats">
+        <div class="stat-tile">
+          <div class="stat-label">共同總計</div>
+          <div class="stat-krw">₩${fmtKrw(totalAll)}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">全全已付</div>
+          <div class="stat-krw">₩${fmtKrw(totalQQ)}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">明治已付</div>
+          <div class="stat-krw">₩${fmtKrw(totalMJ)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ledger-panel-head">
+        <h3 class="ledger-panel-title">5 秒快速記帳</h3>
+        ${ledger.me ? `<button type="button" class="me-status-btn" id="ledgerSwitchMeBtn">我是：${escapeHtml(ledger.me)}（切換）</button>` : ''}
+      </div>
+
+      ${needPickMe ? `
+        <div class="identity-prompt">
+          <div class="identity-prompt-text">${ledger.me ? '切換預設身份：' : '初次使用請選身份（記在這支手機，預設付款人會是自己）：'}</div>
+          <div class="identity-btn-row">
+            <button type="button" class="identity-pick-btn" data-pick-me="全全">我是 全全</button>
+            <button type="button" class="identity-pick-btn meiji" data-pick-me="明治">我是 明治</button>
+          </div>
+        </div>
+      ` : ''}
+
+      ${ledger.actionError ? `<div class="ledger-error-box">${escapeHtml(ledger.actionError)}</div>` : ''}
+
+      <form id="ledgerAddForm" autocomplete="off">
+        <div class="ledger-field">
+          <span class="ledger-label">誰付的錢？（可一鍵切換代記）</span>
+          <div class="payer-segment">
+            <button type="button" class="payer-opt ${ledger.draftPayer === '全全' ? 'active-qq' : ''}" data-payer="全全">全全 付</button>
+            <button type="button" class="payer-opt ${ledger.draftPayer === '明治' ? 'active-mj' : ''}" data-payer="明治">明治 付</button>
+          </div>
+        </div>
+        <div class="ledger-field">
+          <label class="ledger-label" for="ledgerItemInput">商品名稱（必填）</label>
+          <input
+            type="text"
+            id="ledgerItemInput"
+            class="ledger-input"
+            placeholder="例：水營本家豬肉湯飯、釜田草莓…"
+            maxlength="80"
+            value="${escapeHtml(ledger.draftItem)}"
+            ${ledger.submitting ? 'disabled' : ''}
+          >
+        </div>
+        <div class="ledger-field">
+          <label class="ledger-label" for="ledgerAmountInput">韓幣金額 KRW（必填・純數字）</label>
+          <input
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            id="ledgerAmountInput"
+            class="ledger-input"
+            placeholder="例：24000"
+            value="${escapeHtml(ledger.draftAmount)}"
+            ${ledger.submitting ? 'disabled' : ''}
+          >
+          <div class="krw-preview ${parsedDraftAmt > 0 ? 'has-val' : ''}" id="ledgerPreview">${buildKrwPreviewText(ledger.draftAmount)}</div>
+        </div>
+        <button type="submit" class="ledger-primary-btn" id="ledgerSubmitBtn" ${ledger.submitting ? 'disabled' : ''}>
+          ${ledger.submitting ? '正在寫入 Google 試算表…' : `記一筆（${escapeHtml(ledger.draftPayer)} 付・均分）`}
+        </button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="ledger-panel-head">
+        <h3 class="ledger-panel-title">消費明細（共 ${ledger.items.length} 筆）</h3>
+        <button type="button" class="ledger-refresh-btn" id="ledgerRefreshBtn" ${ledger.loading ? 'disabled' : ''}>
+          ${ledger.loading ? '同步中…' : '重新整理'}
+        </button>
+      </div>
+      ${listHtml}
+    </div>
+
+    <div class="panel" style="margin-bottom:0;">
+      <div class="ledger-tools-row">
+        <button type="button" class="ledger-share-btn" id="ledgerCopyLinkBtn">複製專屬登入連結給旅伴</button>
+        <button type="button" class="ledger-logout-btn" id="ledgerLogoutBtn">登出／清除密碼</button>
+      </div>
+      <p class="ledger-tools-note">複製後貼到 LINE 給旅伴，點開會自動存密碼並立即清除網址參數，之後開乾淨網址即可自動登入。</p>
+    </div>
+  `;
+}
+
+// ===================== Tool 2: 匯率 (韓幣兌台幣・即時更新) =====================
+async function fetchLiveFxRate(showFeedback) {
+  if (fxState.loading) return;
+  fxState.loading = true;
+  fxState.error = '';
+  if (state.activeTool === 'fx') renderToolPanel();
+
+  const sources = [
+    {
+      name: 'ExchangeRate-API',
+      url: 'https://open.er-api.com/v6/latest/KRW',
+      extract: (d) => (d && d.rates && isFinite(d.rates.TWD)) ? Number(d.rates.TWD) : 0
+    },
+    {
+      name: 'Currency-API (jsDelivr)',
+      url: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/krw.json',
+      extract: (d) => (d && d.krw && isFinite(d.krw.twd)) ? Number(d.krw.twd) : 0
+    },
+    {
+      name: 'Currency-API (Cloudflare)',
+      url: 'https://latest.currency-api.pages.dev/v1/currencies/krw.json',
+      extract: (d) => (d && d.krw && isFinite(d.krw.twd)) ? Number(d.krw.twd) : 0
+    }
+  ];
+
+  let fetchedRate = 0;
+  let usedSource = '';
+  for (let i = 0; i < sources.length; i++) {
+    try {
+      const res = await fetch(sources[i].url, { cache: 'no-store' });
+      if (!res.ok) continue;
+      const json = await res.json();
+      const r = sources[i].extract(json);
+      if (isFinite(r) && r > 0.005 && r < 0.2) {
+        fetchedRate = r;
+        usedSource = sources[i].name;
+        break;
+      }
+    } catch (e) {}
+  }
+
+  fxState.loading = false;
+  if (fetchedRate > 0) {
+    const label = nowTimeLabel();
+    fxState.ratePerKrw = fetchedRate;
+    fxState.updatedAt = Date.now();
+    fxState.updatedLabel = label;
+    fxState.source = usedSource;
+    fxState.error = '';
+    try {
+      localStorage.setItem(FX_CACHE_KEY, JSON.stringify({
+        ratePerKrw: fetchedRate,
+        updatedAt: fxState.updatedAt,
+        updatedLabel: label,
+        source: usedSource
+      }));
+    } catch (e) {}
+    if (state.activeTool === 'fx') renderToolPanel();
+    renderMain();
+    if (showFeedback) showToast(`已更新即時匯率：₩1,000 ≈ NT$${fxPer1000Label()}`);
+  } else {
+    fxState.error = '目前無法抓取即時匯率，暫以上次快取或預設匯率換算。';
+    if (state.activeTool === 'fx') renderToolPanel();
+    if (showFeedback) showToast('匯率更新失敗，請檢查網路');
+  }
+}
+
+function ensureLiveFxFresh() {
+  const staleMs = 15 * 60 * 1000;
+  if (!fxState.updatedAt || (Date.now() - fxState.updatedAt > staleMs)) {
+    fetchLiveFxRate(false);
+  }
+}
+
+function buildFxResultText() {
+  const k = parseKrwInput(fxState.krw);
+  const twdVal = k ? Math.round(k * fxState.ratePerKrw) : 0;
+  return `NT ${fmtKrw(twdVal)}`;
+}
+
+function renderFxTool() {
+  const statusText = fxState.loading
+    ? '正在抓取即時匯率…'
+    : `即時匯率：₩1,000 ≈ NT$${fxPer1000Label()}${fxState.updatedLabel ? `（${escapeHtml(fxState.updatedLabel)} 更新）` : '（尚未連網更新，暫用預設）'}`;
+
+  return `
+    <div class="panel" style="margin-bottom:0;">
+      <div class="tool-drawer-head">
+        <h2 class="tool-drawer-title">韓幣兌台幣</h2>
+        <button type="button" class="tool-close-btn" id="closeToolBtn">收合 ▲</button>
+      </div>
+
+      ${fxState.error ? `<div class="ledger-error-box">${escapeHtml(fxState.error)}</div>` : ''}
+
+      <label class="ledger-label" for="fxKrwInput">輸入韓幣（KRW）</label>
+      <div class="fx-input-wrap">
+        <span class="fx-prefix">₩</span>
+        <input type="text" inputmode="numeric" pattern="[0-9]*" id="fxKrwInput" class="ledger-input fx-input" placeholder="0" value="${escapeHtml(fxState.krw)}">
+      </div>
+
+      <div class="fx-presets">
+        <button type="button" class="fx-chip clear-chip" id="fxClearBtn">清0</button>
+        <button type="button" class="fx-chip" data-fx-add="10000">+10000</button>
+        <button type="button" class="fx-chip" data-fx-add="1000">+1000</button>
+        <button type="button" class="fx-chip" data-fx-add="100">+100</button>
+      </div>
+
+      <div class="fx-result-box">
+        <div class="fx-result-main" id="fxResultMain">${buildFxResultText()}</div>
+      </div>
+
+      <div class="fx-rate-bar">
+        <span>${statusText}</span>
+        <button type="button" class="fx-refresh-btn" id="fxRefreshBtn" ${fxState.loading ? 'disabled' : ''}>${fxState.loading ? '更新中…' : '更新匯率'}</button>
+      </div>
+    </div>
+  `;
+}
+
+// ===================== Tool 3: 信 (信用卡／行動支付優惠) =====================
+function renderCardTool() {
+  return `
+    <div class="panel" style="margin-bottom:0;">
+      <div class="tool-drawer-head">
+        <h2 class="tool-drawer-title">韓國信用卡・行動支付優惠</h2>
+        <button type="button" class="tool-close-btn" id="closeToolBtn">收合 ▲</button>
+      </div>
+
+      <div class="promo-list">
+        <article class="promo-card">
+          <div class="promo-top">
+            <span class="promo-name">全支付（Zero Pay / HIVEX・非新戶）</span>
+            <span class="promo-badge">免 1.5% 手續費</span>
+          </div>
+          <ul class="promo-list-ul">
+            <li>基本筆筆 <strong>3.5% 全點</strong>，滿萬加碼最高 <strong>850 全點</strong>（與 3.5% 合併月上限 1,000 點，依當期官網為準）。</li>
+            <li><strong>連結國泰世華／將來銀行帳戶（至 2027/1/3）</strong>：週週加碼 <strong>5% 全點</strong>（每週上限 100 點，約刷 NT$2,000 封頂，限量贈完為止）。</li>
+            <li>務必在台灣先完成銀行帳戶連結與實名驗證；現場掃 Zero Pay／HIVEX QR Code 即可。</li>
+          </ul>
+        </article>
+
+        <article class="promo-card">
+          <div class="promo-top">
+            <span class="promo-name">富邦 J 卡（韓國實體刷卡）</span>
+            <span class="promo-badge warn">2026 Q4 至 12/31</span>
+          </div>
+          <ul class="promo-list-ul">
+            <li>日韓泰原權益最高 <strong>3% 無上限</strong>＋實體單筆滿 NT$1,000 登錄加碼 <strong>3%</strong>（上限 1,000 元／季），合計最高 <strong>6%</strong>。</li>
+            <li>12 月登錄：2026/12/20 16:00–12/31 23:59（限量 20,000 名）；亞洲精選滿 NT$6,000 登錄為 12/19 16:00 起。</li>
+          </ul>
+          <div class="promo-note">跨年提醒：2027/1/1–1/4 適用 2027 Q1 新權益與登錄辦法，12 月下旬出發前請至 Fubon+ App 確認。</div>
+        </article>
+
+        <article class="promo-card">
+          <div class="promo-top">
+            <span class="promo-name">國泰世華 CUBE 卡（切換【趣旅行】）</span>
+            <span class="promo-badge warn">2026 權益至 12/31</span>
+          </div>
+          <ul class="promo-list-ul">
+            <li>當日切換 <strong>【趣旅行】</strong>，韓國實體消費享 <strong>3% / LV3 最高 3.3% 小樹點無上限</strong>。</li>
+            <li>全支付綁 CUBE 卡（至 2026/12/31）：單筆滿 NT$1,000 享 <strong>5% 全點</strong>（上限 100 點／波）；領「韓國玩美」券單筆滿 NT$30,000 加碼 <strong>300 小樹點</strong>。</li>
+          </ul>
+          <div class="promo-note">跨年提醒：2027/1/1 起權益方案請於 CUBE App 確認是否延續，並記得每日切換【趣旅行】。</div>
+        </article>
+
+        <article class="promo-card">
+          <div class="promo-top">
+            <span class="promo-name">icash Pay（韓國 TWQR・非新戶）</span>
+            <span class="promo-badge">至 2027/1/31</span>
+          </div>
+          <ul class="promo-list-ul">
+            <li>活動期間 <strong>2026/12/1–2027/1/31</strong>（完整涵蓋跨年 5 天），免 1.5% 海外手續費。</li>
+            <li>韓國標示 TWQR 店家出示條碼付款（限 icash Pay 帳戶或連結指定銀行帳戶），筆筆享 <strong>5% OPENPOINT</strong>（每戶上限 200 點，總贈點上限 24 萬點）。</li>
+          </ul>
+        </article>
+
+        <article class="promo-card">
+          <div class="promo-top">
+            <span class="promo-name">現場刷卡防雷備忘</span>
+          </div>
+          <ul class="promo-list-ul">
+            <li>刷實體信用卡遇刷卡機問幣別時，<strong>一律選韓幣（KRW）</strong>，絕不選台幣（DCC 匯差極差）。</li>
+            <li>新世界百貨、SPAO、超市結帳記得帶護照，優先辦理<strong>現場即時退稅</strong>。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  `;
+}
+
+function renderToolPanel() {
+  const panel = document.getElementById('toolPanel');
+  if (!state.activeTool) {
+    panel.classList.remove('open');
+    panel.innerHTML = '';
+    return;
+  }
+  panel.classList.add('open');
+  if (state.activeTool === 'split') {
+    panel.innerHTML = renderSplitTool();
+    bindSplitEvents();
+  } else if (state.activeTool === 'fx') {
+    panel.innerHTML = renderFxTool();
+    bindFxEvents();
+  } else if (state.activeTool === 'card') {
+    panel.innerHTML = renderCardTool();
+  }
+
+  const closeBtn = document.getElementById('closeToolBtn');
+  if (closeBtn) {
+    closeBtn.onclick = () => {
+      state.activeTool = '';
+      renderToolButtons();
+      renderToolPanel();
+    };
+  }
+}
+
+function bindFxEvents() {
+  const krwInp = document.getElementById('fxKrwInput');
+  const mainEl = document.getElementById('fxResultMain');
+
+  const updateResult = () => {
+    if (mainEl) mainEl.textContent = buildFxResultText();
+  };
+
+  if (krwInp) {
+    krwInp.oninput = () => {
+      const clean = krwInp.value.replace(/[^0-9]/g, '');
+      if (krwInp.value !== clean) krwInp.value = clean;
+      fxState.krw = clean;
+      updateResult();
+    };
+  }
+
+  document.querySelectorAll('[data-fx-add]').forEach(btn => {
+    btn.onclick = () => {
+      const add = Number(btn.dataset.fxAdd) || 0;
+      const cur = parseKrwInput(fxState.krw);
+      const next = cur + add;
+      fxState.krw = String(next);
+      if (krwInp) krwInp.value = fxState.krw;
+      updateResult();
+    };
+  });
+
+  const clearBtn = document.getElementById('fxClearBtn');
+  if (clearBtn) {
+    clearBtn.onclick = () => {
+      fxState.krw = '';
+      if (krwInp) krwInp.value = '';
+      updateResult();
+    };
+  }
+
+  const refreshBtn = document.getElementById('fxRefreshBtn');
+  if (refreshBtn) {
+    refreshBtn.onclick = () => fetchLiveFxRate(true);
+  }
+}
+
+function bindSplitEvents() {
+  const loginForm = document.getElementById('ledgerLoginForm');
+  if (loginForm) {
+    loginForm.onsubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('ledgerPassInput');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) {
+        ledger.authError = '請輸入密碼。';
+        renderToolPanel();
+        return;
+      }
+      fetchLedgerFromServer(val, true);
+    };
+  }
+
+  const togglePassBtn = document.getElementById('ledgerTogglePassBtn');
+  if (togglePassBtn) {
+    togglePassBtn.onclick = () => {
+      const inp = document.getElementById('ledgerPassInput');
+      const curVal = inp ? inp.value : '';
+      ledger.showPassInput = !ledger.showPassInput;
+      renderToolPanel();
+      const nextInp = document.getElementById('ledgerPassInput');
+      if (nextInp) {
+        nextInp.value = curVal;
+        nextInp.focus();
+      }
+    };
+  }
+
+  const retryBtn = document.getElementById('ledgerRetryBtn');
+  if (retryBtn) retryBtn.onclick = () => fetchLedgerFromServer(ledger.pass, false);
+
+  const clearSavedBtn = document.getElementById('ledgerClearSavedBtn');
+  if (clearSavedBtn) {
+    clearSavedBtn.onclick = () => {
+      localStorage.removeItem(LEDGER_PASS_KEY);
+      ledger.pass = '';
+      ledger.authed = false;
+      ledger.authError = '';
+      renderToolPanel();
+    };
+  }
+
+  document.querySelectorAll('[data-pick-me]').forEach(btn => {
+    btn.onclick = () => {
+      const chosen = btn.dataset.pickMe;
+      ledger.me = chosen;
+      ledger.draftPayer = chosen;
+      ledger.showIdentityPicker = false;
+      localStorage.setItem(LEDGER_ME_KEY, chosen);
+      renderToolPanel();
+      showToast(`已記住身份：${chosen}`);
+    };
+  });
+
+  const switchMeBtn = document.getElementById('ledgerSwitchMeBtn');
+  if (switchMeBtn) {
+    switchMeBtn.onclick = () => {
+      ledger.showIdentityPicker = !ledger.showIdentityPicker;
+      renderToolPanel();
+    };
+  }
+
+  document.querySelectorAll('[data-payer]').forEach(btn => {
+    btn.onclick = () => {
+      const p = btn.dataset.payer;
+      ledger.draftPayer = p;
+      document.querySelectorAll('[data-payer]').forEach(b => {
+        b.classList.remove('active-qq', 'active-mj');
+        if (b.dataset.payer === p) b.classList.add(p === '全全' ? 'active-qq' : 'active-mj');
+      });
+      const subBtn = document.getElementById('ledgerSubmitBtn');
+      if (subBtn && !ledger.submitting) subBtn.textContent = `記一筆（${p} 付・均分）`;
+    };
+  });
+
+  const itemInput = document.getElementById('ledgerItemInput');
+  if (itemInput) itemInput.oninput = () => { ledger.draftItem = itemInput.value; };
+
+  const amtInput = document.getElementById('ledgerAmountInput');
+  if (amtInput) {
+    amtInput.oninput = () => {
+      const digitsOnly = amtInput.value.replace(/[^0-9]/g, '');
+      if (amtInput.value !== digitsOnly) amtInput.value = digitsOnly;
+      ledger.draftAmount = digitsOnly;
+      const prevEl = document.getElementById('ledgerPreview');
+      if (prevEl) {
+        prevEl.textContent = buildKrwPreviewText(digitsOnly);
+        prevEl.classList.toggle('has-val', parseKrwInput(digitsOnly) > 0);
+      }
+    };
+  }
+
+  const addForm = document.getElementById('ledgerAddForm');
+  if (addForm) {
+    addForm.onsubmit = (e) => {
+      e.preventDefault();
+      submitLedgerEntry();
+    };
+  }
+
+  const refreshBtn = document.getElementById('ledgerRefreshBtn');
+  if (refreshBtn) refreshBtn.onclick = () => fetchLedgerFromServer(ledger.pass, false);
+
+  document.querySelectorAll('[data-tx-date]').forEach(btn => {
+    btn.onclick = () => {
+      const dk = btn.dataset.txDate;
+      ledger.openDates[dk] = !ledger.openDates[dk];
+      renderToolPanel();
+    };
+  });
+
+  document.querySelectorAll('[data-del-id]').forEach(btn => {
+    btn.onclick = () => deleteLedgerEntry(btn.dataset.delId, btn.dataset.delName, Number(btn.dataset.delAmt) || 0);
+  });
+
+  const copyLinkBtn = document.getElementById('ledgerCopyLinkBtn');
+  if (copyLinkBtn) {
+    copyLinkBtn.onclick = () => {
+      const magicUrl = getMagicShareUrl();
+      const silentFallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = magicUrl;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('已複製專屬登入連結，可直接貼給旅伴'); }
+        catch (e) { showToast('複製失敗，請改用手動分享'); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(magicUrl)
+          .then(() => showToast('已複製專屬登入連結，可直接貼給旅伴'))
+          .catch(silentFallback);
+      } else {
+        silentFallback();
+      }
+    };
+  }
+
+  const logoutBtn = document.getElementById('ledgerLogoutBtn');
+  if (logoutBtn) {
+    logoutBtn.onclick = () => {
+      if (!window.confirm('確定要登出並清除這支手機記住的密碼嗎？')) return;
+      localStorage.removeItem(LEDGER_PASS_KEY);
+      ledger.pass = '';
+      ledger.authed = false;
+      ledger.items = [];
+      ledger.lastSync = '';
+      ledger.authError = '';
+      ledger.actionError = '';
+      renderToolPanel();
+      showToast('已登出並清除本機密碼');
+    };
+  }
+}
+
+// ===================== Itinerary Rendering =====================
+function renderPlaceCard(p, dayBadge) {
+  const links = buildLinks(p.kr, p.igTag);
+  const isMain = (p.tag || '').includes('主推') || (p.tag || '').includes('首選') || (p.tag || '').includes('先衝');
+  const hlClass = p.highlightType === 'food' ? 'hl-food' : 'hl-scenic';
+  const hlTitle = p.highlightType === 'food' ? '必點長相與特色' : '景色與必看重點';
+
+  const mode = p.btnMode || (p.simpleMapOnly ? 'maps' : 'full');
+  let buttonsHtml = '';
+  if (mode === 'maps') {
+    buttonsHtml = `
+      <div class="btn-row cols-2">
+        <a class="act-btn act-google" href="${links.google}" target="_blank" rel="noopener">Gmap</a>
+        <a class="act-btn act-naver" href="${links.naver}" target="_blank" rel="noopener">Nmap</a>
+      </div>
+    `;
+  } else if (mode === 'full') {
+    buttonsHtml = `
+      <div class="btn-row">
+        <a class="act-btn act-google" href="${links.google}" target="_blank" rel="noopener">Gmap</a>
+        <a class="act-btn act-naver" href="${links.naver}" target="_blank" rel="noopener">Nmap</a>
+        <a class="act-btn act-ig" href="${links.ig}" target="_blank" rel="noopener">IG</a>
+        <button type="button" class="act-btn act-copy" data-copy="${escapeHtml(p.kr)}">韓文</button>
+      </div>
+    `;
+  }
+
+  return `
+    <article class="card">
+      <div>
+        ${dayBadge ? `<span class="day-badge-inline">${escapeHtml(dayBadge)}</span>` : ''}
+        <div class="card-top">
+          <h4 class="card-name">${escapeHtml(p.name)}</h4>
+          <span class="card-tag ${isMain ? 'main' : ''}">${escapeHtml(p.tag)}</span>
+        </div>
+        <div class="card-kr">${escapeHtml(p.kr)}</div>
+        <ul class="meta-list">
+          ${p.priceText ? `<li class="price-line">${formatPriceWithTwd(p.priceText, p.krw)}</li>` : ''}
+          ${p.walk ? `<li>位置：${escapeHtml(p.walk)}</li>` : ''}
+          ${p.hours ? `<li>營業：${escapeHtml(p.hours)}</li>` : ''}
+        </ul>
+        <p class="card-desc">${escapeHtml(p.desc)}</p>
+        <div class="hl-box ${hlClass} ${mode === 'none' ? 'no-btn-mb' : ''}">
+          <span class="hl-label">${hlTitle}</span>
+          ${escapeHtml(p.highlight)}
+        </div>
+      </div>
+      ${buttonsHtml}
+    </article>
+  `;
+}
+
+function renderSearchResults() {
+  const q = state.search.trim().toLowerCase();
+  const matches = [];
+  DATA.days.forEach(d => {
+    d.blocks.forEach(b => {
+      const allPlaces = [...(b.places || []), ...(b.foodGroup ? b.foodGroup.places : [])];
+      allPlaces.forEach(p => {
+        const hay = [p.name, p.kr, p.tag, (p.tags || []).join(' '), p.desc, p.highlight, p.walk, d.short, d.area].join(' ').toLowerCase();
+        if (hay.includes(q)) {
+          matches.push({ place: p, label: `${d.short} ${d.date}｜${b.time}` });
+        }
+      });
+    });
+  });
+
+  if (!matches.length) {
+    return `
+      <div class="search-banner">
+        <span>搜尋「${escapeHtml(state.search)}」：找不到符合的地點</span>
+      </div>
+      <div class="panel" style="text-align:center;color:#475569;">
+        試試看其他關鍵字，例如：購物、藍緞帶、米其林、烤肉、豬肉湯飯、咖啡、麵包、CatchTable
+      </div>
+    `;
+  }
+
+  return `
+    <div class="search-banner">
+      <span>跨天搜尋「${escapeHtml(state.search)}」：共找到 ${matches.length} 個地點</span>
+    </div>
+    <div class="cards-grid">
+      ${matches.map(m => renderPlaceCard(m.place, m.label)).join('')}
+    </div>
+  `;
+}
+
+function renderFoodGroup(fg) {
+  const isOpen = !!state.openFoodGroups[fg.id];
+  const count = (fg.places || []).length;
+  let places = fg.places || [];
+  let jeonpoControls = '';
+
+  if (fg.isJeonpo && isOpen) {
+    const filters = [
+      { id: 'all', label: '全部 14 家' },
+      { id: 'coffee', label: '純咖啡 (7)' },
+      { id: 'bakery', label: '麵包甜點 (7)' },
+      { id: 'blue', label: '藍緞帶 (3)' },
+      { id: 'open10', label: '10 點前開 (7)' },
+      { id: 'open12', label: '12 點才開 (3)' }
+    ];
+    jeonpoControls = `
+      <div class="sub-controls" data-control="jeonpo">
+        ${filters.map(f => `<button type="button" class="sub-btn ${state.jeonpoFilter === f.id ? 'active' : ''}" data-jfilter="${f.id}">${f.label}</button>`).join('')}
+      </div>
+    `;
+    if (state.jeonpoFilter !== 'all') {
+      places = places.filter(p => (p.jeonpoCat || []).includes(state.jeonpoFilter));
+    }
+  }
+
+  return `
+    <div class="food-drawer" id="drawer_${fg.id}">
+      <button type="button" class="food-toggle-bar ${isOpen ? 'is-open' : ''}" data-ftoggle="${fg.id}" aria-expanded="${isOpen}">
+        <span class="food-toggle-text">${escapeHtml(fg.label)} <span class="food-toggle-hint">(${isOpen ? `收合 ${count} 家 ▲` : `展開 ${count} 家 ▼`})</span></span>
+      </button>
+      ${isOpen ? `
+        ${jeonpoControls}
+        <div class="cards-grid">
+          ${places.map(p => renderPlaceCard(p)).join('')}
+        </div>
+        <button type="button" class="food-bottom-close" data-ftoggle="${fg.id}">收合「${escapeHtml(fg.label)}」▲</button>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderDayTab(day) {
+  const ticketClass = day.ticketType === 'pass' ? 'ticket-pass' : (day.ticketType === 'tmoney' ? 'ticket-tmoney' : 'ticket-mixed');
+  const routeHtml = day.route.map((r, i) =>
+    `<span class="route-node">${escapeHtml(r)}</span>${i < day.route.length - 1 ? '<span class="route-arrow">→</span>' : ''}`
+  ).join('');
+
+  const blocksHtml = day.blocks.map((b, idx) => {
+    let extraControls = '';
+    if (b.isGwangalli) {
+      const droneNote = state.droneMode === 'late'
+        ? '<strong>21:00 晚場節奏（原規劃）：</strong>17:30 抵廣安里 → 18:00–19:30 吃晚餐 → 19:30–20:30 室內取暖 → 20:30 沙灘正面卡位 → 21:00 看秀 → 21:30 散場回西面。'
+        : '<strong>19:00 早場節奏（避人潮推薦）：</strong>17:30 抵廣安里先至 Millac The Market 取暖 → 18:30 沙灘卡位 → 19:00 看早場無人機秀 → 19:15 反向去吃晚餐（推超必殺烤豬皮或 24H 水邊最高廣安店）→ 21:00 悠閒回西面！';
+      extraControls = `
+        <div class="sub-controls" data-control="drone">
+          <button type="button" class="sub-btn ${state.droneMode === 'late' ? 'active' : ''}" data-dmode="late">21:00 晚場節奏</button>
+          <button type="button" class="sub-btn ${state.droneMode === 'early' ? 'active' : ''}" data-dmode="early">19:00 早場節奏</button>
+        </div>
+        <div class="drone-box">${droneNote}</div>
+      `;
+    }
+
+    const transitLinksHtml = (b.transitMaps && b.transitMaps.length)
+      ? `<div class="transit-map-row">
+          ${b.transitMaps.map(tm =>
+            `<a class="naver-station-btn" href="${naverUrl(tm.kr)}" target="_blank" rel="noopener">Nmap・${escapeHtml(tm.label)}</a>`
+          ).join('')}
+        </div>`
+      : '';
+
+    const visiblePlacesHtml = (b.places && b.places.length)
+      ? `<div class="cards-grid">${b.places.map(p => renderPlaceCard(p)).join('')}</div>`
+      : '';
+
+    const foodGroupHtml = b.foodGroup ? renderFoodGroup(b.foodGroup) : '';
+
+    return `
+      <section class="block" id="block_${day.id}_${idx}">
+        <div class="block-head">
+          <span class="time-pill">${escapeHtml(b.time)}</span>
+          <h3 class="block-title">${escapeHtml(b.title)}</h3>
+        </div>
+        <div class="block-transit">
+          <div>${escapeHtml(b.transit)}</div>
+          ${transitLinksHtml}
+        </div>
+        ${extraControls}
+        ${visiblePlacesHtml}
+        ${foodGroupHtml}
+      </section>
+    `;
+  }).join('');
+
+  return `
+    <section class="day-header">
+      <div class="day-title-row">
+        <h2 class="day-title">${escapeHtml(day.short)}・${escapeHtml(day.date)}｜${escapeHtml(day.title)}</h2>
+        <span class="ticket-badge ${ticketClass}">${escapeHtml(day.ticketBadge)}</span>
+      </div>
+      <div class="route-strip">${routeHtml}</div>
+      <div class="day-alert">${escapeHtml(day.alert)}</div>
+    </section>
+    ${blocksHtml}
+  `;
+}
+
+function renderMain() {
+  const main = document.getElementById('mainContent');
+  if (state.search.trim()) {
+    main.innerHTML = renderSearchResults();
+  } else {
+    const day = DATA.days.find(d => d.id === state.activeTab) || DATA.days[0];
+    main.innerHTML = renderDayTab(day);
+  }
+  bindDynamicEvents();
+}
+
+function bindDynamicEvents() {
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.onclick = () => copyKorean(btn.dataset.copy);
+  });
+  document.querySelectorAll('[data-ftoggle]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.ftoggle;
+      const wasOpen = !!state.openFoodGroups[id];
+      state.openFoodGroups[id] = !wasOpen;
+      renderMain();
+      if (wasOpen) {
+        requestAnimationFrame(() => {
+          const drawer = document.getElementById('drawer_' + id);
+          const tabsH = document.getElementById('tabsBar').offsetHeight || 48;
+          if (drawer) {
+            const rect = drawer.getBoundingClientRect();
+            if (rect.top < tabsH || rect.top > window.innerHeight * 0.7) {
+              const targetY = Math.max(0, Math.round(rect.top + window.scrollY - tabsH - 10));
+              window.scrollTo(0, targetY);
+            }
+          }
+        });
+      }
+    };
+  });
+  document.querySelectorAll('[data-jfilter]').forEach(btn => {
+    btn.onclick = () => {
+      state.jeonpoFilter = btn.dataset.jfilter;
+      renderMain();
+    };
+  });
+  document.querySelectorAll('[data-dmode]').forEach(btn => {
+    btn.onclick = () => {
+      state.droneMode = btn.dataset.dmode;
+      renderMain();
+    };
+  });
+}
+
+// Search Input & Preset Dropdown
+const searchInput = document.getElementById('searchInput');
+const searchPreset = document.getElementById('searchPreset');
+const searchClear = document.getElementById('searchClear');
+
+function applySearch(val, shouldScroll) {
+  state.search = val;
+  searchInput.value = val;
+  searchPreset.value = PRESET_VALUES.includes(val.trim()) ? val.trim() : '';
+  searchClear.style.display = val ? 'inline-block' : 'none';
+  if (val) {
+    state.activeTool = '';
+    renderToolButtons();
+    renderToolPanel();
+  }
+  renderTabs();
+  renderMain();
+  if (shouldScroll && val) {
+    requestAnimationFrame(() => {
+      syncTabsHeight();
+      scrollToItineraryTop();
+    });
+  }
+}
+
+searchInput.addEventListener('input', () => {
+  applySearch(searchInput.value, false);
+});
+
+searchPreset.addEventListener('change', () => {
+  applySearch(searchPreset.value, true);
+});
+
+searchClear.addEventListener('click', () => {
+  applySearch('', false);
+});
+
+// 3 Quick Tool Buttons (拆 / 匯 / 信)
+document.querySelectorAll('#toolBtnRow .tool-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.tool;
+    state.activeTool = (state.activeTool === t) ? '' : t;
+    renderToolButtons();
+    renderToolPanel();
+    if (state.activeTool === 'split') {
+      ensureLedgerLoaded(false);
+    } else if (state.activeTool === 'fx') {
+      ensureLiveFxFresh();
+    }
+  });
+});
+
+// Initial render
+renderHotel();
+renderToolButtons();
+renderToolPanel();
+renderTabs();
+renderMain();
+if (state.activeTool === 'split') {
+  ensureLedgerLoaded(false);
+}
+// 頁面開啟時背景自動抓取最新即時匯率
+ensureLiveFxFresh();
+</script>
+</body>
+</html>
