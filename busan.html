@@ -1583,10 +1583,10 @@ function parseKrwInput(raw) {
 function buildKrwPreviewText(raw) {
   const val = parseKrwInput(raw);
   if (!val) {
-    return '輸入韓幣數字，下方自動顯示千分位防止多打或少打 0';
+    return '輸入韓幣數字，下方自動顯示千分位與大約台幣';
   }
   const half = Math.round(val / 2);
-  return `金額確認：₩${fmtKrw(val)}（每人 ₩${fmtKrw(half)}）`;
+  return `總計 ₩${fmtKrw(val)}（約 NT$${fmtTwd(val)}）｜每人 ₩${fmtKrw(half)}（約 NT$${fmtTwd(half)}）`;
 }
 
 function getMagicShareUrl() {
@@ -1880,9 +1880,9 @@ function renderSplitTool() {
   if (absDiff === 0) {
     verdictHtml = '目前兩人已結平（₩0）';
   } else if (rawDiff > 0) {
-    verdictHtml = `明治 需給 全全 ₩${fmtKrw(absDiff)}`;
+    verdictHtml = `明治 需給 全全 ₩${fmtKrw(absDiff)} <span class="verdict-twd">（約 NT$${fmtTwd(absDiff)}）</span>`;
   } else {
-    verdictHtml = `全全 需給 明治 ₩${fmtKrw(absDiff)}`;
+    verdictHtml = `全全 需給 明治 ₩${fmtKrw(absDiff)} <span class="verdict-twd">（約 NT$${fmtTwd(absDiff)}）</span>`;
   }
 
   const parsedDraftAmt = parseKrwInput(ledger.draftAmount);
@@ -2117,6 +2117,10 @@ async function fetchLiveFxRate(showFeedback) {
       }));
     } catch (e) {}
     if (state.activeTool === 'fx') renderToolPanel();
+    else if (state.activeTool === 'split') {
+      const prevEl = document.getElementById('ledgerPreview');
+      if (prevEl) prevEl.textContent = buildKrwPreviewText(ledger.draftAmount);
+    }
     renderMain();
     if (showFeedback) showToast(`已更新即時匯率：₩1,000 ≈ NT$${fxPer1000Label()}`);
   } else {
