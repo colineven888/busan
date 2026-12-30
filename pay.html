@@ -370,6 +370,16 @@
       font-family: inherit;
     }
 
+    .select,
+    .select option,
+    .select optgroup {
+      font-size: 0.8rem;
+    }
+
+    .select {
+      padding: 0.42rem 0.6rem;
+    }
+
     .input:focus,
     .select:focus {
       outline: 2px solid var(--primary);
@@ -1299,7 +1309,7 @@
             { id: "cu", name: "CU 便利商店", channels: ["lp_eat", "twqr", "zeropay", "card"] },
             { id: "emart24", name: "emart24", channels: ["lp_eat", "twqr", "zeropay", "card"] },
             { id: "gs25", name: "GS25", channels: ["twqr", "zeropay", "card"], note: "注意：GS25 不在 LINE Pay 吃喝合作名單內，建議改用全支付（1/3前）或 icash Pay（免手續費 5%），或刷中信 uniopen（6%）。" },
-            { id: "lottemart", name: "樂天超市（LOTTE Mart）", channels: ["lp_shop", "kuma", "card"], note: "滿 ₩15,000 出示護照退稅；若辦理退稅勿刷王道 cama（視同退貨會扣回回饋），改刷 LINE Pay DAWAY、中信 uniopen 或永豐幣倍。" },
+            { id: "lottemart", name: "樂天超市", channels: ["lp_shop", "kuma", "card"], note: "滿 ₩15,000 出示護照退稅；若辦理退稅勿刷王道 cama（視同退貨會扣回回饋），改刷 LINE Pay DAWAY、中信 uniopen 或永豐幣倍。" },
             { id: "emart", name: "E-Mart 易買得／一般超市", channels: ["zeropay", "card"], note: "E-Mart 門峴店若不支援 Zero Pay，優先刷中信 uniopen（6%）；辦理退稅請勿刷王道 cama。" }
           ]
         },
@@ -1310,9 +1320,7 @@
             { id: "lottedept", name: "樂天百貨", channels: ["lp_shop", "kuma", "card"], note: "百貨內部分獨立餐飲或櫃位若請款名稱非樂天百貨，熊本熊 6% 可能不認列；辦理退稅請勿刷王道 cama。" },
             { id: "shinsegae", name: "新世界百貨（含 Centum City）", channels: ["lp_shop", "card"], note: "滿 ₩15,000 辦理退稅請勿刷王道 cama（會扣回回饋），優先刷 LINE Pay DAWAY 或中信 uniopen／永豐幣倍。" },
             { id: "hyundai", name: "現代百貨", channels: ["kuma", "card"], note: "辦理退稅請勿刷王道 cama，改刷中信 uniopen 或永豐幣倍。" },
-            { id: "shinsegaedf", name: "新世界免稅店", channels: ["lp_shop", "kuma", "twqr", "card"] },
-            { id: "lottedf", name: "樂天免稅店", channels: ["lp_shop", "twqr", "card"] },
-            { id: "shilladf", name: "新羅免稅店", channels: ["lp_shop", "card"], note: "中信 uniopen 事前註冊啟用 Mastercard Travel Rewards 韓國季度優惠，於新羅免稅店可疊加至最高 16%！" }
+            { id: "dutyfree", name: "免稅店（新世界／樂天／新羅）", channels: ["lp_shop", "kuma", "twqr", "card"], note: "三家皆適用 LINE Pay 購物（9.5%）與實體卡 6%；玉山熊本熊 6% 僅限「新世界免稅店」；icash Pay TWQR 5% 僅限「新世界／樂天免稅店」；中信 uniopen 事前註冊 Mastercard Travel Rewards 於「新羅免稅店」最高可疊加至 16%。" }
           ]
         },
         {
@@ -2341,6 +2349,9 @@
           }).join("");
           return '<optgroup label="' + escHtml(g.category) + '">' + opts + '</optgroup>';
         }).join("");
+        if (state.selectedStoreId === "shinsegaedf" || state.selectedStoreId === "lottedf" || state.selectedStoreId === "shilladf") {
+          state.selectedStoreId = "dutyfree";
+        }
         if (ALL_STORES.some(function (s) { return s.id === state.selectedStoreId; })) {
           sel.value = state.selectedStoreId;
         }
