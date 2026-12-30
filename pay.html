@@ -90,7 +90,6 @@
       white-space: nowrap;
     }
 
-    /* 嵌入模式 (?embed=1) */
     html.embed-mode .site-header {
       display: none;
     }
@@ -99,21 +98,19 @@
       padding: 0.35rem 0.4rem 0.9rem;
     }
 
-    /* 主容器 */
     .container {
       max-width: 960px;
       margin: 0 auto;
       padding: 0.75rem 0.7rem 2.2rem;
     }
 
-    /* 身份入口選擇卡（未選身份時顯示） */
+    /* 專屬密碼登入卡 */
     .gate-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.1rem 0.95rem;
+      padding: 1.05rem 0.95rem;
       margin-bottom: 0.8rem;
-      text-align: center;
     }
 
     .gate-title {
@@ -124,38 +121,70 @@
     }
 
     .gate-desc {
-      margin: 0 0 0.85rem;
+      margin: 0 0 0.8rem;
       font-size: 0.88rem;
       color: var(--text-sub);
+      line-height: 1.55;
     }
 
-    .gate-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
-      max-width: 440px;
-      margin: 0 auto;
+    .pass-row {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
     }
 
-    .gate-btn {
-      border: 2px solid var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-radius: 14px;
-      padding: 0.75rem 0.6rem;
-      font-size: 0.98rem;
+    .eye-btn {
+      flex: 0 0 auto;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-sub);
+      border-radius: 12px;
+      padding: 0 0.7rem;
+      font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
       font-family: inherit;
     }
 
-    .gate-btn.meiji {
-      border-color: var(--meiji);
-      background: var(--meiji-soft);
-      color: #92400e;
+    .error-banner {
+      background: var(--danger-bg);
+      border: 1px solid #f0c2c4;
+      border-left: 4px solid var(--danger-text);
+      color: var(--danger-text);
+      border-radius: 12px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+      line-height: 1.5;
     }
 
-    /* 身份切換條（進入後顯示於最上方） */
+    .status-banner {
+      background: var(--primary-soft);
+      border: 1px solid #c9dfec;
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 0.55rem 0.72rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      line-height: 1.48;
+    }
+
+    .status-banner.is-error {
+      background: var(--danger-bg);
+      border-color: #f0c2c4;
+      color: var(--danger-text);
+    }
+
+    .status-banner.is-ok {
+      background: var(--ok-bg);
+      border-color: #bfe4d3;
+      color: var(--ok-text);
+    }
+
+    /* 個人身份列（不可切換看對方，僅顯示本人與登出） */
     .user-bar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -180,7 +209,7 @@
     .user-bar-label {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.42rem;
       font-size: 0.88rem;
       font-weight: 800;
       color: var(--text);
@@ -188,7 +217,7 @@
 
     .user-badge {
       display: inline-block;
-      padding: 0.14rem 0.55rem;
+      padding: 0.14rem 0.58rem;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 800;
@@ -201,37 +230,6 @@
 
     .user-badge.mj {
       background: var(--meiji);
-    }
-
-    .user-switch-seg {
-      display: inline-flex;
-      background: var(--card-sub);
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 0.16rem;
-      gap: 0.16rem;
-    }
-
-    .user-switch-btn {
-      border: 0;
-      background: transparent;
-      color: var(--text-sub);
-      font-size: 0.84rem;
-      font-weight: 800;
-      padding: 0.3rem 0.65rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .user-switch-btn.active-qq {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .user-switch-btn.active-mj {
-      background: var(--meiji);
-      color: #ffffff;
     }
 
     /* 頂部主頁籤 + 同步狀態 */
@@ -419,7 +417,7 @@
     }
 
     .btn:disabled {
-      opacity: 0.45;
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
@@ -938,37 +936,60 @@
   <header class="site-header">
     <div class="header-inner">
       <div>
-        <h1 class="header-title">韓國付款 5%+ 速查・額度追蹤</h1>
-        <p class="header-sub">2027/01/01–01/04 釜山專用（全全／明治各自獨立紀錄・滿額自動跳檔）</p>
+        <h1 class="header-title">韓國付款 5%+ 速查・個人額度</h1>
+        <p class="header-sub">2027/01/01–01/04 釜山專用（專屬密碼隔離・互不見對方內容）</p>
       </div>
       <a class="back-btn" href="./busan.html">← 回行程</a>
     </div>
   </header>
 
   <main class="container">
-    <!-- 初次選擇身份（與行程頁共用同一支手機記憶） -->
-    <section id="identityGate" class="gate-card" style="display:none;">
-      <h2 class="gate-title">請先選擇你的身份</h2>
-      <p class="gate-desc">全全與明治各自獨立計算刷卡額度與消費明細，互不影響。</p>
-      <div class="gate-btn-row">
-        <button type="button" class="gate-btn" data-select-user="全全">我是 全全</button>
-        <button type="button" class="gate-btn meiji" data-select-user="明治">我是 明治</button>
+    <!-- 專屬個人密碼登入閘門（未驗證或登出時顯示） -->
+    <section id="loginGate" class="gate-card" style="display:none;">
+      <h2 class="gate-title">個人支付額度登入</h2>
+      <p class="gate-desc">
+        全全與明治各有獨立的 <strong>PAY 個人專屬密碼</strong>（與拆單共用密碼分開），登入後只會存取自己的工作表與刷卡額度，兩人完全無法互相看到內容。
+      </p>
+      <div id="loginErrorBox" class="error-banner" style="display:none;"></div>
+      <form id="loginForm" autocomplete="off">
+        <div class="form-row">
+          <label class="form-label" for="loginPassInput">PAY 個人專屬密碼</label>
+          <div class="pass-row">
+            <input
+              id="loginPassInput"
+              class="input"
+              type="password"
+              placeholder="輸入你的 12 碼 PAY 專屬密碼"
+              autocomplete="current-password"
+              required
+            />
+            <button id="toggleLoginPassBtn" class="eye-btn" type="button">顯示</button>
+          </div>
+        </div>
+        <button id="loginSubmitBtn" class="btn btn-primary" type="submit" style="width:100%;">驗證並進入我的額度</button>
+      </form>
+      <div style="margin-top:0.7rem;">
+        <button id="toggleGasUrlEditBtn" class="btn btn-outline" type="button" style="width:100%;">進階：檢查或修改 GAS 網址</button>
+        <div id="loginGasBox" style="display:none; margin-top:0.55rem;">
+          <label class="form-label" for="loginGasUrlInput">GAS Web App 網址</label>
+          <input id="loginGasUrlInput" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+        </div>
       </div>
     </section>
 
-    <!-- 選完身份後顯示的主內容 -->
+    <!-- 驗證後顯示的主內容（僅本人資料，無切換對方按鈕） -->
     <div id="appBody" style="display:none;">
-      <!-- 獨立身份顯示與一鍵切換列 -->
+      <!-- 本人身份條 -->
       <section id="userBar" class="user-bar">
         <div class="user-bar-label">
           <span id="userBadge" class="user-badge qq">全全</span>
-          <span>個人額度（獨立不互通）</span>
+          <span>個人專屬額度（彼此隔離）</span>
         </div>
-        <div class="user-switch-seg" role="group" aria-label="切換使用者">
-          <button type="button" class="user-switch-btn" data-switch-user="全全">全全</button>
-          <button type="button" class="user-switch-btn" data-switch-user="明治">明治</button>
-        </div>
+        <button id="logoutQuickBtn" class="btn btn-outline" type="button" style="padding:0.32rem 0.68rem;">登出</button>
       </section>
+
+      <!-- 同步異常即時提示（不用滑到底就能看到原因） -->
+      <div id="topErrorBanner" class="error-banner" style="display:none;"></div>
 
       <!-- 主導覽 + 雲端狀態 -->
       <div class="nav-bar">
@@ -976,15 +997,17 @@
           <button id="tabStore" class="tab-btn active" type="button">選商店算回饋</button>
           <button id="tabCards" class="tab-btn" type="button">支付與額度</button>
         </div>
-        <button id="syncToggleBtn" class="sync-pill" type="button">本機模式・設定</button>
+        <button id="syncToggleBtn" class="sync-pill" type="button">已同步</button>
       </div>
 
       <!-- 收合式設定與雲端同步抽屜 -->
       <section id="settingsDrawer" class="drawer" aria-label="設定與雲端同步">
         <div class="card-title">
-          <span>匯率與 Google Sheet（PayLogs）同步</span>
+          <span>個人設定與雲端同步</span>
           <button id="closeDrawerBtn" class="btn btn-outline" type="button" style="padding:0.24rem 0.6rem;">收合</button>
         </div>
+
+        <div id="syncStatusBox" class="status-banner"></div>
 
         <div class="form-row">
           <label class="form-label" for="rateInput">參考匯率（1 TWD = 多少 KRW）</label>
@@ -992,23 +1015,19 @@
         </div>
 
         <div class="form-row">
-          <label class="form-label" for="gasUrlInput">GAS Web App 網址（已自動帶入，與釜山拆單共用）</label>
+          <label class="form-label" for="gasUrlInput">GAS Web App 網址</label>
           <input id="gasUrlInput" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
         </div>
 
-        <div class="form-row">
-          <label class="form-label" for="gasPassInput">後端存取密碼（與行程拆單自動共用，僅存本機）</label>
-          <input id="gasPassInput" class="input" type="password" placeholder="輸入與 GAS 相同的 SECRET_PASS" autocomplete="off" />
-        </div>
-
         <div class="btn-row">
-          <button id="saveSettingsBtn" class="btn btn-primary" type="button">儲存設定並拉回同步</button>
+          <button id="saveSettingsBtn" class="btn btn-primary" type="button">儲存設定並同步</button>
           <button id="pullCloudBtn" class="btn btn-soft" type="button">從雲端拉回</button>
           <button id="retryPendingBtn" class="btn btn-outline" type="button">補傳待同步</button>
-          <button id="copyTsvBtn" class="btn btn-outline" type="button">複製 TSV 貼入 Sheet</button>
-          <button id="clearAllBtn" class="btn btn-danger" type="button">歸零目前身份全部紀錄</button>
+          <button id="copyMagicLinkBtn" class="btn btn-soft" type="button">複製我的免密連結</button>
+          <button id="copyTsvBtn" class="btn btn-outline" type="button">複製 TSV</button>
+          <button id="clearAllBtn" class="btn btn-danger" type="button">歸零我的全部紀錄</button>
+          <button id="logoutDrawerBtn" class="btn btn-outline" type="button">登出並清除密碼</button>
         </div>
-        <div id="syncMsg" class="sub-note" style="margin-top:0.5rem;"></div>
       </section>
 
       <div class="global-tip">
@@ -1023,13 +1042,11 @@
             <button id="modeCustomBtn" class="seg-btn" type="button">自行輸入店家</button>
           </div>
 
-          <!-- 分類下拉 -->
           <div id="presetStoreArea">
             <label class="form-label" for="storeSelect">選擇商店（6 大分類）</label>
             <select id="storeSelect" class="select"></select>
           </div>
 
-          <!-- 自訂輸入 -->
           <div id="customStoreArea" style="display:none;">
             <label class="form-label" for="customStoreInput">輸入店家名稱</label>
             <input id="customStoreInput" class="input" type="text" placeholder="例如：味贊王鹽烤肉、廣安里咖啡廳" />
@@ -1037,7 +1054,6 @@
             <div id="customChannelChips" class="channel-chips"></div>
           </div>
 
-          <!-- 選填本筆金額試算超額 -->
           <div class="inline-2col">
             <input id="estKrwInput" class="input" type="number" min="0" step="100" inputmode="numeric" placeholder="選填：預計消費韓幣 ₩（自動檢查是否超額）" />
             <button id="clearEstBtn" class="btn btn-outline" type="button">清除</button>
@@ -1088,10 +1104,8 @@
             </div>
           </div>
 
-          <!-- 特定卡片專屬控制（中信 uniopen 改上限 / 全支付 1/4 續辦開關） -->
           <div id="detailSpecialBar" class="special-bar" style="display:none;"></div>
 
-          <!-- 記帳輸入表單 -->
           <div style="border-top:1px solid var(--border); padding-top:0.68rem; margin-top:0.58rem;">
             <div id="addLogHeading" class="form-label">新增消費紀錄（自動累計並背景同步）</div>
             <div class="amount-row">
@@ -1117,7 +1131,6 @@
           </div>
         </div>
 
-        <!-- 消費明細 -->
         <div class="card">
           <div class="card-title">
             <span id="detailLogHeading">此支付方式消費明細</span>
@@ -1126,7 +1139,6 @@
           <ul id="detailLogList" class="log-list"></ul>
         </div>
 
-        <!-- 合作店家清單（反向查詢） -->
         <div class="card">
           <div class="card-title">
             <span>適用／合作店家清單</span>
@@ -1135,7 +1147,6 @@
           <div id="detailPartnerStores"></div>
         </div>
 
-        <!-- 回饋階梯與防雷 -->
         <div class="card">
           <div class="card-title">
             <span>回饋階梯與防雷條款</span>
@@ -1145,7 +1156,7 @@
       </section>
 
       <p class="footer-meta">
-        2027 Q1 舊戶基準｜全全與明治資料獨立分開儲存，連網自動同步至 Google Sheet（PayLogs）
+        2027 Q1 舊戶基準｜個人專屬密碼隔離，各自獨立同步至 Google Sheet
       </p>
     </div>
   </main>
@@ -1155,45 +1166,34 @@
   <script>
     (function () {
       // ============================================================
-      // 共用常數（與 busan.html 同步密碼、身份與預設 GAS 網址）
+      // 常數設定（PAY 密碼獨立存放，與 busan.html 拆單密碼完全分離）
       // ============================================================
       const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxnsKpDWHeII6uEX8janWAr5uMJXDPLpj-8uxXPPVNVnfBZiTPkt-jlnrpiGZjc1pRdfg/exec";
-      const LEDGER_PASS_KEY = "busan_ledger_pass";
-      const LEDGER_ME_KEY = "busan_ledger_me";
       const FX_CACHE_KEY = "busan_live_fx_v1";
-      const STATE_KEY_PREFIX = "busan_pay_2027_state_v2_";
-      const GAS_KEY = "busan_pay_2027_gas_v1";
-      const MEMBERS = ["全全", "明治"];
+      const PAY_PASS_KEY = "busan_pay_private_pass_v3";
+      const PAY_OWNER_KEY = "busan_pay_private_owner_v3";
+      const PAY_URL_KEY = "busan_pay_private_url_v3";
+      const STATE_KEY_PREFIX = "busan_pay_private_state_v3_";
       const DEFAULT_RATE = 40.4;
 
-      // ============================================================
-      // 網址參數處理（?embed=1、?pass=...、?user=全全|明治）
-      // ============================================================
       const urlParams = new URLSearchParams(window.location.search);
       const IS_EMBED = urlParams.get("embed") === "1";
       if (IS_EMBED) {
         document.documentElement.classList.add("embed-mode");
       }
 
-      // 若透過 ?pass=... 開啟，立即存入共用密碼並從網址列清除
-      (function handleMagicParams() {
-        let dirty = false;
-        const passFromUrl = (urlParams.get("pass") || "").trim();
-        if (passFromUrl) {
-          try { localStorage.setItem(LEDGER_PASS_KEY, passFromUrl); } catch (e) {}
-          urlParams.delete("pass");
-          dirty = true;
-        }
-        const userFromUrl = (urlParams.get("user") || "").trim();
-        if (MEMBERS.indexOf(userFromUrl) !== -1) {
-          try { localStorage.setItem(LEDGER_ME_KEY, userFromUrl); } catch (e) {}
-          urlParams.delete("user");
-          dirty = true;
-        }
-        if (dirty) {
+      // 支援個人專屬免密連結 (?paypass=你的個人密碼)，立即存入本機並清除網址列參數
+      (function handleMagicPayPass() {
+        const p = (urlParams.get("paypass") || "").trim();
+        if (p) {
           try {
-            const remaining = urlParams.toString();
-            const cleanUrl = window.location.pathname + (remaining ? "?" + remaining : "") + window.location.hash;
+            localStorage.setItem(PAY_PASS_KEY, p);
+            localStorage.removeItem(PAY_OWNER_KEY);
+          } catch (e) {}
+          urlParams.delete("paypass");
+          try {
+            const rem = urlParams.toString();
+            const cleanUrl = window.location.pathname + (rem ? "?" + rem : "") + window.location.hash;
             window.history.replaceState({}, document.title, cleanUrl);
           } catch (e) {}
         }
@@ -1220,22 +1220,8 @@
         return DEFAULT_RATE;
       }
 
-      function getOwnerPrefix(user) {
-        return user === "明治" ? "pay_mj_" : "pay_qq_";
-      }
-
-      function inferOwnerFromRow(r) {
-        const explicit = String((r && (r.owner || r.user)) || "").trim();
-        if (MEMBERS.indexOf(explicit) !== -1) return explicit;
-        const id = String((r && r.id) || "");
-        if (id.indexOf("pay_qq_") === 0) return "全全";
-        if (id.indexOf("pay_mj_") === 0) return "明治";
-        return "";
-      }
-
       // ============================================================
-      // 6 大分類商店清冊（合併超商超市、合併大創百貨免稅）
-      // channels: lp_eat | lp_shop | kuma | zeropay | twqr | card
+      // 6 大分類商店清冊
       // ============================================================
       const STORE_GROUPS = [
         {
@@ -1322,7 +1308,7 @@
       ];
 
       // ============================================================
-      // 8 條 5% 以上主力工具定義（嚴格不含低於 5% 卡片）
+      // 8 條 5% 以上主力工具定義
       // ============================================================
       const METHODS = [
         {
@@ -1446,53 +1432,44 @@
       }
 
       // ============================================================
-      // 身份與狀態載入／儲存（全全與明治完全隔離）
+      // 認證與本機快取（完全依本人帳號隔離）
       // ============================================================
-      function loadGasConfig() {
-        let saved = { url: "", pass: "" };
+      function loadGasUrl() {
         try {
-          const raw = localStorage.getItem(GAS_KEY);
-          if (raw) {
-            const obj = JSON.parse(raw);
-            saved.url = String(obj.url || "").trim();
-            saved.pass = String(obj.pass || "").trim();
-          }
-        } catch (e) {}
-
-        let sharedPass = "";
-        try {
-          sharedPass = String(localStorage.getItem(LEDGER_PASS_KEY) || "").trim();
-        } catch (e) {}
-
-        return {
-          url: saved.url || DEFAULT_GAS_URL,
-          pass: saved.pass || sharedPass
-        };
+          const u = String(localStorage.getItem(PAY_URL_KEY) || "").trim();
+          return u || DEFAULT_GAS_URL;
+        } catch (e) {
+          return DEFAULT_GAS_URL;
+        }
       }
 
-      function saveGasConfig(cfg) {
+      function saveGasUrl(url) {
         try {
-          localStorage.setItem(GAS_KEY, JSON.stringify(cfg));
-          if (cfg.pass) {
-            localStorage.setItem(LEDGER_PASS_KEY, cfg.pass);
-          }
+          localStorage.setItem(PAY_URL_KEY, url || DEFAULT_GAS_URL);
         } catch (e) {}
       }
 
-      function getSavedUser() {
+      function loadSavedPass() {
         try {
-          const u = String(localStorage.getItem(LEDGER_ME_KEY) || "").trim();
-          return MEMBERS.indexOf(u) !== -1 ? u : "";
+          return String(localStorage.getItem(PAY_PASS_KEY) || "").trim();
         } catch (e) {
           return "";
         }
       }
 
-      function stateKeyFor(user) {
-        return STATE_KEY_PREFIX + user;
+      function loadSavedOwner() {
+        try {
+          return String(localStorage.getItem(PAY_OWNER_KEY) || "").trim();
+        } catch (e) {
+          return "";
+        }
       }
 
-      function loadStateForUser(user) {
+      function stateKeyFor(owner) {
+        return STATE_KEY_PREFIX + owner;
+      }
+
+      function loadStateForOwner(owner) {
         const defaultRate = getSharedLiveRate();
         const fallback = {
           rate: defaultRate,
@@ -1505,9 +1482,9 @@
           customChannels: ["card"],
           logUnit: "KRW"
         };
-        if (!user) return fallback;
+        if (!owner) return fallback;
         try {
-          const raw = localStorage.getItem(stateKeyFor(user));
+          const raw = localStorage.getItem(stateKeyFor(owner));
           if (!raw) return fallback;
           const p = JSON.parse(raw);
           return {
@@ -1527,24 +1504,26 @@
       }
 
       function saveState() {
-        if (!currentUser) return;
+        if (!currentOwner) return;
         try {
-          localStorage.setItem(stateKeyFor(currentUser), JSON.stringify(state));
+          localStorage.setItem(stateKeyFor(currentOwner), JSON.stringify(state));
         } catch (e) {}
       }
 
-      let gasConfig = loadGasConfig();
-      let currentUser = getSavedUser();
-      let state = loadStateForUser(currentUser);
-      let currentView = "store"; // 'store' | 'cards' | 'detail'
+      let gasUrl = loadGasUrl();
+      let payPass = loadSavedPass();
+      let currentOwner = loadSavedOwner();
+      let isAuthed = Boolean(payPass && currentOwner);
+      let state = loadStateForOwner(currentOwner);
+      let currentView = "store";
       let prevTab = "store";
       let activeDetailId = null;
-      let syncStatus = "local"; // 'local' | 'syncing' | 'synced' | 'pending' | 'error'
+      let syncStatus = "synced"; // 'syncing' | 'synced' | 'pending' | 'error'
       let lastSyncNote = "";
-      let serverSupportsOwner = false;
+      let lastSyncError = "";
 
       // ============================================================
-      // 通用格式化與工具函式
+      // 通用格式化工具
       // ============================================================
       function escHtml(str) {
         return String(str || "")
@@ -1603,75 +1582,66 @@
         }, 2300);
       }
 
-      // ============================================================
-      // 身份切換控制（各看各的，完全獨立）
-      // ============================================================
-      function updateUserUI() {
-        const gateEl = document.getElementById("identityGate");
-        const bodyEl = document.getElementById("appBody");
+      function showLoginError(msg) {
+        const box = document.getElementById("loginErrorBox");
+        if (!msg) {
+          box.style.display = "none";
+          box.textContent = "";
+          return;
+        }
+        box.textContent = msg;
+        box.style.display = "block";
+      }
 
-        if (!currentUser) {
-          gateEl.style.display = "block";
-          bodyEl.style.display = "none";
+      function logoutAndClear(reasonMsg) {
+        const prevOwner = currentOwner;
+        try {
+          localStorage.removeItem(PAY_PASS_KEY);
+          localStorage.removeItem(PAY_OWNER_KEY);
+          if (prevOwner) localStorage.removeItem(stateKeyFor(prevOwner));
+        } catch (e) {}
+        payPass = "";
+        currentOwner = "";
+        isAuthed = false;
+        state = loadStateForOwner("");
+        lastSyncNote = "";
+        lastSyncError = "";
+        document.getElementById("settingsDrawer").classList.remove("open");
+        document.getElementById("loginPassInput").value = "";
+        showLoginError(reasonMsg || "");
+        updateAuthScreen();
+      }
+
+      function updateAuthScreen() {
+        const gate = document.getElementById("loginGate");
+        const body = document.getElementById("appBody");
+
+        if (!isAuthed || !currentOwner) {
+          gate.style.display = "block";
+          body.style.display = "none";
+          document.getElementById("loginGasUrlInput").value = gasUrl;
           postEmbedHeight();
           return;
         }
 
-        gateEl.style.display = "none";
-        bodyEl.style.display = "block";
+        gate.style.display = "none";
+        body.style.display = "block";
 
-        const isQQ = currentUser === "全全";
+        const isQQ = currentOwner === "全全";
         const bar = document.getElementById("userBar");
         bar.className = "user-bar " + (isQQ ? "is-qq" : "is-mj");
 
         const badge = document.getElementById("userBadge");
-        badge.textContent = currentUser;
+        badge.textContent = currentOwner;
         badge.className = "user-badge " + (isQQ ? "qq" : "mj");
 
-        document.querySelectorAll("[data-switch-user]").forEach(function (btn) {
-          const u = btn.getAttribute("data-switch-user");
-          btn.classList.remove("active-qq", "active-mj");
-          if (u === currentUser) {
-            btn.classList.add(u === "全全" ? "active-qq" : "active-mj");
-          }
-        });
-
-        document.getElementById("cardsOverviewTitle").textContent = currentUser + " 的 5%+ 支付與剩餘額度";
-        document.getElementById("clearAllBtn").textContent = "歸零「" + currentUser + "」全部紀錄";
-      }
-
-      function selectUser(user, silent) {
-        if (MEMBERS.indexOf(user) === -1) return;
-        const changed = currentUser !== user;
-        currentUser = user;
-        try { localStorage.setItem(LEDGER_ME_KEY, user); } catch (e) {}
-
-        state = loadStateForUser(currentUser);
+        document.getElementById("cardsOverviewTitle").textContent = currentOwner + " 的 5%+ 支付與剩餘額度";
+        document.getElementById("clearAllBtn").textContent = "歸零「" + currentOwner + "」全部紀錄";
         document.getElementById("rateInput").value = state.rate;
-        initStoreDropdown();
-        updateUserUI();
+        document.getElementById("gasUrlInput").value = gasUrl;
 
-        if (changed && currentView === "detail") {
-          currentView = prevTab || "store";
-          document.getElementById("viewStore").classList.toggle("active", currentView === "store");
-          document.getElementById("viewCards").classList.toggle("active", currentView === "cards");
-          document.getElementById("viewDetail").classList.remove("active");
-          document.getElementById("tabStore").classList.toggle("active", currentView === "store");
-          document.getElementById("tabCards").classList.toggle("active", currentView === "cards");
-        }
-
-        lastSyncNote = "";
-        syncStatus = hasGasConfig() ? (getPendingLogs().length > 0 ? "pending" : "synced") : "local";
         updateSyncBadge();
         renderCurrentView();
-
-        if (!silent) {
-          showToast("已切換為「" + currentUser + "」的獨立額度");
-        }
-
-        if (hasGasConfig()) {
-          pullFromCloud(true);
-        }
       }
 
       // ============================================================
@@ -1700,7 +1670,6 @@
         const remain = Math.max(0, cap - used);
         const pctUsed = cap > 0 ? Math.min(100, Math.round((used / cap) * 100)) : 100;
 
-        // 計算該使用者本人的 LINE Pay 吃喝共用池（DAWAY + 賴點共用 LP 5% + Visa 10%，上限 NT$2,000）
         const sharedEatUsed = getUsedTwd("lp_daway_eat") + getUsedTwd("lp_linepoint_eat");
         const sharedEatRemain = Math.max(0, 2000 - sharedEatUsed);
 
@@ -1875,89 +1844,101 @@
       }
 
       // ============================================================
-      // Google Apps Script (PayLogs) 背景同步邏輯（嚴格依身份隔離）
+      // GAS 後端同步（嚴格由後端依個人密碼隔離工作表）
       // ============================================================
-      function hasGasConfig() {
-        return Boolean(gasConfig.url && gasConfig.pass);
-      }
-
       function getPendingLogs() {
         return state.logs.filter(function (l) { return l._sync === "pending"; });
       }
 
+      function translateServerError(data, fallbackMsg) {
+        if (!data) return fallbackMsg || "伺服器未回傳有效 JSON";
+        if (data.error === "WRONG_PASS_TYPE") {
+          return data.message || "這是拆單共用密碼，請改輸入你自己的 PAY 個人專屬密碼。";
+        }
+        if (data.error === "UNAUTHORIZED") {
+          return data.message || "PAY 個人專屬密碼錯誤，請重新確認。";
+        }
+        if (data.error === "UNKNOWN_ACTION") {
+          return "Google Apps Script 還是舊版程式碼（尚未支援 PAY 隔離功能）。請更新 Code.gs 並「管理部署作業 → 編輯 → 新版本」。";
+        }
+        return data.message || fallbackMsg || "同步失敗";
+      }
+
       function updateSyncBadge() {
         const btn = document.getElementById("syncToggleBtn");
-        const msgEl = document.getElementById("syncMsg");
+        const topErr = document.getElementById("topErrorBanner");
+        const box = document.getElementById("syncStatusBox");
         const pendingCnt = getPendingLogs().length;
 
         btn.classList.remove("synced", "pending", "error");
-
-        if (!hasGasConfig()) {
-          btn.textContent = "本機模式・設定";
-          msgEl.textContent = "尚未填寫密碼（或尚未於行程拆單登入），目前以純本機模式獨立運作。";
-          return;
-        }
+        box.classList.remove("is-ok", "is-error");
 
         if (syncStatus === "syncing") {
           btn.textContent = "同步中…";
           btn.classList.add("pending");
-        } else if (pendingCnt > 0) {
-          btn.textContent = "待補傳 (" + pendingCnt + ")";
-          btn.classList.add("pending");
+          box.textContent = "正在與你的專屬工作表同步…";
         } else if (syncStatus === "error") {
           btn.textContent = "同步異常・設定";
           btn.classList.add("error");
+          box.classList.add("is-error");
+          box.textContent = lastSyncError || "同步異常，請檢查網路或 GAS 部署版本。";
+        } else if (pendingCnt > 0) {
+          btn.textContent = "待補傳 (" + pendingCnt + ")";
+          btn.classList.add("pending");
+          box.textContent = "尚有 " + pendingCnt + " 筆離線紀錄待補傳至雲端。";
         } else {
-          btn.textContent = "已同步 Sheet";
+          btn.textContent = "已同步・設定";
           btn.classList.add("synced");
+          box.classList.add("is-ok");
+          box.textContent = lastSyncNote || ("已連線至「" + currentOwner + "」專屬分頁（共 " + state.logs.length + " 筆）。");
         }
 
-        msgEl.textContent = lastSyncNote || ("目前同步「" + currentUser + "」的專屬紀錄，待補傳：" + pendingCnt + " 筆。");
+        if (lastSyncError && syncStatus === "error") {
+          topErr.textContent = "同步異常：" + lastSyncError;
+          topErr.style.display = "block";
+        } else {
+          topErr.style.display = "none";
+          topErr.textContent = "";
+        }
       }
 
-      async function gasPost(payload) {
-        if (!hasGasConfig()) {
-          return { ok: false, error: "NO_CONFIG", message: "尚未設定 GAS" };
-        }
-        const body = Object.assign({ pass: gasConfig.pass }, payload);
-        const res = await fetch(gasConfig.url, {
+      async function gasPost(payload, overridePass) {
+        const body = Object.assign({ pass: overridePass != null ? overridePass : payPass }, payload);
+        const res = await fetch(gasUrl.trim(), {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(body),
           redirect: "follow"
         });
         if (!res.ok) {
-          throw new Error("HTTP " + res.status);
+          throw new Error("HTTP_" + res.status);
         }
-        return await res.json();
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (e) {
+          throw new Error("GAS 回傳非 JSON（請確認部署權限為「所有人」且已發布新版本）");
+        }
       }
 
-      function mergeServerLogs(serverLogs, targetUser) {
-        // 避免非同步回來時使用者已切換身份，寫錯人
-        if (targetUser !== currentUser) return;
-
+      function mergeServerLogs(serverLogs) {
         const serverIds = new Set();
-        const syncedList = (Array.isArray(serverLogs) ? serverLogs : [])
-          .filter(function (r) {
-            return inferOwnerFromRow(r) === targetUser;
-          })
-          .map(function (r) {
-            serverIds.add(String(r.id));
-            return {
-              id: String(r.id),
-              owner: targetUser,
-              timestamp: String(r.timestamp || ""),
-              store: String(r.store || ""),
-              methodId: String(r.methodId || ""),
-              methodName: String(r.methodName || ""),
-              rawAmount: Number(r.rawAmount) || 0,
-              currency: String(r.currency || "KRW"),
-              rate: Number(r.rate) || state.rate,
-              twd: Number(r.twd) || 0,
-              note: String(r.note || ""),
-              _sync: "synced"
-            };
-          });
+        const syncedList = (Array.isArray(serverLogs) ? serverLogs : []).map(function (r) {
+          serverIds.add(String(r.id));
+          return {
+            id: String(r.id),
+            timestamp: String(r.timestamp || ""),
+            store: String(r.store || ""),
+            methodId: String(r.methodId || ""),
+            methodName: String(r.methodName || ""),
+            rawAmount: Number(r.rawAmount) || 0,
+            currency: String(r.currency || "KRW"),
+            rate: Number(r.rate) || state.rate,
+            twd: Number(r.twd) || 0,
+            note: String(r.note || ""),
+            _sync: "synced"
+          };
+        });
 
         const keptPending = state.logs.filter(function (l) {
           return l._sync === "pending" && !serverIds.has(l.id);
@@ -1967,47 +1948,108 @@
         saveState();
       }
 
-      async function pullFromCloud(silent) {
-        if (!currentUser) return;
-        if (!hasGasConfig()) {
-          if (!silent) showToast("請先輸入後端密碼（或於行程頁拆單登入一次）");
-          updateSyncBadge();
-          return;
+      async function loginWithPassword(candidatePass, isAuto) {
+        const submitBtn = document.getElementById("loginSubmitBtn");
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "驗證中…";
         }
-        const targetUser = currentUser;
-        syncStatus = "syncing";
-        updateSyncBadge();
+        showLoginError("");
+
         try {
-          const data = await gasPost({ action: "pay_list", owner: targetUser });
+          const data = await gasPost({ action: "pay_list" }, candidatePass);
           if (!data || !data.ok) {
-            throw new Error((data && data.message) || "同步失敗");
+            const errMsg = translateServerError(data, "驗證失敗");
+            if (data && (data.error === "UNAUTHORIZED" || data.error === "WRONG_PASS_TYPE")) {
+              try {
+                localStorage.removeItem(PAY_PASS_KEY);
+                localStorage.removeItem(PAY_OWNER_KEY);
+              } catch (e) {}
+              payPass = "";
+              currentOwner = "";
+              isAuthed = false;
+            }
+            showLoginError(errMsg);
+            return false;
           }
-          if (data.supportsOwner) serverSupportsOwner = true;
-          if (targetUser !== currentUser) return;
-          mergeServerLogs(data.logs, targetUser);
+
+          if (!data.owner) {
+            showLoginError("後端尚未更新為「個人密碼隔離版」Code.gs，請先更新並重新部署新版本。");
+            return false;
+          }
+
+          payPass = candidatePass;
+          currentOwner = String(data.owner);
+          isAuthed = true;
+          try {
+            localStorage.setItem(PAY_PASS_KEY, payPass);
+            localStorage.setItem(PAY_OWNER_KEY, currentOwner);
+          } catch (e) {}
+
+          state = loadStateForOwner(currentOwner);
+          mergeServerLogs(data.logs);
           syncStatus = getPendingLogs().length > 0 ? "pending" : "synced";
-          lastSyncNote = "已同步「" + targetUser + "」紀錄：" + formatNowTimestamp() + "（共 " + state.logs.length + " 筆）";
-          renderCurrentView();
-          updateSyncBadge();
-          if (!silent) showToast("已同步「" + targetUser + "」的最新紀錄");
+          lastSyncError = "";
+          lastSyncNote = "已同步「" + currentOwner + "」專屬分頁：" + formatNowTimestamp() + "（共 " + state.logs.length + " 筆）";
+
+          initStoreDropdown();
+          updateAuthScreen();
+          if (!isAuto) showToast("歡迎「" + currentOwner + "」，已載入個人額度");
+          return true;
         } catch (err) {
-          if (targetUser !== currentUser) return;
-          syncStatus = "error";
-          lastSyncNote = "拉回失敗：" + (err && err.message ? err.message : "網路異常");
-          updateSyncBadge();
-          if (!silent) showToast("雲端同步失敗：" + lastSyncNote);
+          const msg = (err && err.message) ? err.message : "無法連線至 Google 試算表，請檢查網路。";
+          showLoginError("連線失敗：" + msg);
+          return false;
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "驗證並進入我的額度";
+          }
         }
       }
 
-      async function pushSingleLog(entry, targetUser) {
-        if (!hasGasConfig()) return;
+      async function pullFromCloud(silent) {
+        if (!payPass) return;
         syncStatus = "syncing";
+        lastSyncError = "";
+        updateSyncBadge();
+        try {
+          const data = await gasPost({ action: "pay_list" });
+          if (!data || !data.ok) {
+            const msg = translateServerError(data, "同步失敗");
+            if (data && (data.error === "UNAUTHORIZED" || data.error === "WRONG_PASS_TYPE")) {
+              logoutAndClear(msg);
+              return;
+            }
+            throw new Error(msg);
+          }
+          if (data.owner && data.owner !== currentOwner) {
+            currentOwner = String(data.owner);
+            try { localStorage.setItem(PAY_OWNER_KEY, currentOwner); } catch (e) {}
+            state = loadStateForOwner(currentOwner);
+          }
+          mergeServerLogs(data.logs);
+          syncStatus = getPendingLogs().length > 0 ? "pending" : "synced";
+          lastSyncError = "";
+          lastSyncNote = "最後同步：" + formatNowTimestamp() + "（共 " + state.logs.length + " 筆）";
+          updateAuthScreen();
+          if (!silent) showToast("已同步「" + currentOwner + "」最新紀錄");
+        } catch (err) {
+          syncStatus = "error";
+          lastSyncError = (err && err.message) ? err.message : "網路異常";
+          updateSyncBadge();
+          if (!silent) showToast("雲端同步失敗");
+        }
+      }
+
+      async function pushSingleLog(entry) {
+        syncStatus = "syncing";
+        lastSyncError = "";
         updateSyncBadge();
         try {
           const data = await gasPost({
             action: "pay_add",
             id: entry.id,
-            owner: targetUser,
             timestamp: entry.timestamp,
             store: entry.store,
             methodId: entry.methodId,
@@ -2019,35 +2061,30 @@
             note: entry.note
           });
           if (!data || !data.ok) {
-            throw new Error((data && data.message) || "寫入失敗");
+            const msg = translateServerError(data, "寫入失敗");
+            if (data && (data.error === "UNAUTHORIZED" || data.error === "WRONG_PASS_TYPE")) {
+              logoutAndClear(msg);
+              return;
+            }
+            throw new Error(msg);
           }
-          if (data.supportsOwner) serverSupportsOwner = true;
-          if (targetUser !== currentUser) return;
           const localItem = state.logs.find(function (l) { return l.id === entry.id; });
           if (localItem) localItem._sync = "synced";
-          if (Array.isArray(data.logs)) {
-            mergeServerLogs(data.logs, targetUser);
-          } else {
-            saveState();
-          }
+          if (Array.isArray(data.logs)) mergeServerLogs(data.logs);
+          else saveState();
           syncStatus = getPendingLogs().length > 0 ? "pending" : "synced";
-          lastSyncNote = "已寫入「" + targetUser + "」的 PayLogs：" + formatNowTimestamp();
+          lastSyncError = "";
+          lastSyncNote = "已寫入專屬分頁：" + formatNowTimestamp();
           renderCurrentView();
           updateSyncBadge();
         } catch (err) {
-          if (targetUser !== currentUser) return;
-          syncStatus = "pending";
-          lastSyncNote = "本機已存，背景上傳失敗（可稍後按「補傳待同步」）";
+          syncStatus = "error";
+          lastSyncError = "本機已存，但背景上傳失敗：" + ((err && err.message) || "網路異常");
           updateSyncBadge();
         }
       }
 
       async function retryPendingUploads() {
-        if (!hasGasConfig()) {
-          showToast("請先設定 GAS 網址與密碼");
-          return;
-        }
-        const targetUser = currentUser;
         const pending = getPendingLogs();
         if (pending.length === 0) {
           showToast("目前沒有待補傳紀錄");
@@ -2055,47 +2092,37 @@
         }
         showToast("正在補傳 " + pending.length + " 筆紀錄…");
         for (let i = 0; i < pending.length; i++) {
-          if (targetUser !== currentUser) return;
-          await pushSingleLog(pending[i], targetUser);
+          await pushSingleLog(pending[i]);
         }
         const remain = getPendingLogs().length;
         showToast(remain === 0 ? "全部補傳完成！" : "尚有 " + remain + " 筆未上傳");
       }
 
       async function deleteLogEntry(logId) {
-        const targetUser = currentUser;
         state.logs = state.logs.filter(function (l) { return l.id !== logId; });
         saveState();
         renderCurrentView();
         showToast("已刪除該筆紀錄");
 
-        if (!hasGasConfig()) return;
         syncStatus = "syncing";
         updateSyncBadge();
         try {
-          const data = await gasPost({ action: "pay_delete", id: logId, owner: targetUser });
-          if (!data || !data.ok) throw new Error((data && data.message) || "刪除失敗");
-          if (data.supportsOwner) serverSupportsOwner = true;
-          if (targetUser !== currentUser) return;
-          if (Array.isArray(data.logs)) mergeServerLogs(data.logs, targetUser);
+          const data = await gasPost({ action: "pay_delete", id: logId });
+          if (!data || !data.ok) throw new Error(translateServerError(data, "刪除失敗"));
+          if (Array.isArray(data.logs)) mergeServerLogs(data.logs);
           syncStatus = getPendingLogs().length > 0 ? "pending" : "synced";
+          lastSyncError = "";
           lastSyncNote = "雲端已同步刪除：" + formatNowTimestamp();
           renderCurrentView();
           updateSyncBadge();
         } catch (err) {
-          if (targetUser !== currentUser) return;
           syncStatus = "error";
-          lastSyncNote = "本機已刪，但雲端刪除失敗（請連網後檢查 Sheet）";
+          lastSyncError = "本機已刪，但雲端刪除失敗：" + ((err && err.message) || "網路異常");
           updateSyncBadge();
         }
       }
 
       async function clearLogsByScope(methodId) {
-        const targetUser = currentUser;
-        const idsToDelete = state.logs
-          .filter(function (l) { return !methodId || l.methodId === methodId; })
-          .map(function (l) { return l.id; });
-
         if (methodId) {
           state.logs = state.logs.filter(function (l) { return l.methodId !== methodId; });
         } else {
@@ -2103,35 +2130,23 @@
         }
         saveState();
         renderCurrentView();
-        showToast(methodId ? "已歸零「" + targetUser + "」此卡紀錄" : "已清空「" + targetUser + "」全部紀錄");
+        showToast(methodId ? "已歸零此卡紀錄" : "已清空「" + currentOwner + "」全部紀錄");
 
-        if (!hasGasConfig() || idsToDelete.length === 0) return;
         syncStatus = "syncing";
         updateSyncBadge();
         try {
-          if (serverSupportsOwner) {
-            const payload = methodId
-              ? { action: "pay_clear", owner: targetUser, methodId: methodId }
-              : { action: "pay_clear", owner: targetUser };
-            const data = await gasPost(payload);
-            if (!data || !data.ok) throw new Error((data && data.message) || "清空失敗");
-            if (targetUser !== currentUser) return;
-            if (Array.isArray(data.logs)) mergeServerLogs(data.logs, targetUser);
-          } else {
-            // 安全防護：若後端尚未更新支援 owner 欄位，僅逐筆刪除本人 ID，絕不影響另一人資料
-            for (let i = 0; i < idsToDelete.length; i++) {
-              await gasPost({ action: "pay_delete", id: idsToDelete[i], owner: targetUser });
-            }
-          }
-          if (targetUser !== currentUser) return;
+          const payload = methodId ? { action: "pay_clear", methodId: methodId } : { action: "pay_clear" };
+          const data = await gasPost(payload);
+          if (!data || !data.ok) throw new Error(translateServerError(data, "清空失敗"));
+          if (Array.isArray(data.logs)) mergeServerLogs(data.logs);
           syncStatus = "synced";
-          lastSyncNote = "雲端已同步清空「" + targetUser + "」紀錄：" + formatNowTimestamp();
+          lastSyncError = "";
+          lastSyncNote = "雲端已同步清空：" + formatNowTimestamp();
           renderCurrentView();
           updateSyncBadge();
         } catch (err) {
-          if (targetUser !== currentUser) return;
           syncStatus = "error";
-          lastSyncNote = "本機已清空，但雲端清空失敗";
+          lastSyncError = "本機已清空，但雲端清空失敗：" + ((err && err.message) || "網路異常");
           updateSyncBadge();
         }
       }
@@ -2243,7 +2258,7 @@
       }
 
       function renderStoreView() {
-        if (!currentUser) return;
+        if (!isAuthed) return;
         const isCustom = state.storeMode === "custom";
         document.getElementById("modePresetBtn").classList.toggle("active", !isCustom);
         document.getElementById("modeCustomBtn").classList.toggle("active", isCustom);
@@ -2289,7 +2304,7 @@
       // 渲染：視角 2（支付與額度總覽）
       // ============================================================
       function renderCardsOverview() {
-        if (!currentUser) return;
+        if (!isAuthed) return;
         const evaluated = sortEvaluated(METHODS.map(evaluateMethod));
         const listEl = document.getElementById("cardsOverviewList");
         listEl.innerHTML = evaluated.map(function (ev, idx) {
@@ -2317,15 +2332,15 @@
       }
 
       function renderDetailView() {
-        if (!currentUser) return;
+        if (!isAuthed) return;
         const method = getMethodById(activeDetailId);
         if (!method) return;
         const ev = evaluateMethod(method);
 
         document.getElementById("detailName").textContent = method.name;
         document.getElementById("detailSub").textContent = method.shortSub + "｜" + ev.nextTierHint;
-        document.getElementById("addLogHeading").textContent = "新增「" + currentUser + "」的消費紀錄（自動累計並背景同步）";
-        document.getElementById("detailLogHeading").textContent = currentUser + " 的此卡消費明細";
+        document.getElementById("addLogHeading").textContent = "新增「" + currentOwner + "」的消費紀錄（自動累計並同步）";
+        document.getElementById("detailLogHeading").textContent = currentOwner + " 的此卡消費明細";
 
         const tierTag = document.getElementById("detailTierTag");
         tierTag.textContent = (method.fee === 0 ? fmtPct(ev.nominal) + " 免手續費" : fmtPct(ev.nominal) + "（淨 " + fmtPct(ev.net) + "）");
@@ -2379,11 +2394,9 @@
           logListEl.innerHTML = '<li style="font-size:0.86rem; color:var(--muted); text-align:center; padding:0.45rem 0;">尚無消費紀錄</li>';
         } else {
           logListEl.innerHTML = logs.map(function (l) {
-            const syncTag = !hasGasConfig()
-              ? ""
-              : (l._sync === "pending"
-                ? ' <span class="tag tag-warn">待補傳</span>'
-                : ' <span class="tag tag-ok">已同步</span>');
+            const syncTag = l._sync === "pending"
+              ? ' <span class="tag tag-warn">待補傳</span>'
+              : ' <span class="tag tag-ok">已同步</span>';
             const rawStr = l.currency === "KRW" ? ("₩" + fmtInt(l.rawAmount)) : ("NT$" + fmtInt(l.rawAmount));
             const subStr = l.currency === "KRW" ? ("約 NT$" + fmtInt(l.twd)) : ("約 " + twdToKrwDisplay(l.twd));
             const notePart = l.note ? ("｜" + escHtml(l.note)) : "";
@@ -2448,7 +2461,7 @@
       }
 
       function renderCurrentView() {
-        if (!currentUser) return;
+        if (!isAuthed) return;
         if (currentView === "store") renderStoreView();
         else if (currentView === "cards") renderCardsOverview();
         else if (currentView === "detail") renderDetailView();
@@ -2468,65 +2481,85 @@
         switchView("detail");
       }
 
-      // ============================================================
-      // 複製 TSV（僅匯出目前身份紀錄）
-      // ============================================================
+      function copyTextHelper(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMsg);
+          }).catch(function () {
+            window.prompt("請複製以下內容：", text);
+          });
+        } else {
+          window.prompt("請複製以下內容：", text);
+        }
+      }
+
       function copyLogsAsTsv() {
         if (state.logs.length === 0) {
           showToast("目前沒有消費紀錄可複製");
           return;
         }
-        const headers = ["id", "owner", "timestamp", "store", "methodId", "methodName", "rawAmount", "currency", "rate", "twd", "note"];
+        const headers = ["id", "timestamp", "store", "methodId", "methodName", "rawAmount", "currency", "rate", "twd", "note"];
         const lines = [headers.join("\t")];
         state.logs.slice().reverse().forEach(function (l) {
           const row = [
-            l.id, l.owner || currentUser, l.timestamp, l.store, l.methodId, l.methodName,
+            l.id, l.timestamp, l.store, l.methodId, l.methodName,
             l.rawAmount, l.currency, l.rate, l.twd, l.note
           ].map(function (v) {
             return String(v == null ? "" : v).replace(/\t|\r|\n/g, " ");
           });
           lines.push(row.join("\t"));
         });
-        const tsv = lines.join("\n");
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(tsv).then(function () {
-            showToast("已複製「" + currentUser + "」" + state.logs.length + " 筆 TSV");
-          }).catch(function () {
-            window.prompt("請全選複製以下 TSV：", tsv);
-          });
-        } else {
-          window.prompt("請全選複製以下 TSV：", tsv);
-        }
+        copyTextHelper(lines.join("\n"), "已複製「" + currentOwner + "」" + state.logs.length + " 筆 TSV");
       }
 
       // ============================================================
       // 事件綁定
       // ============================================================
-      document.querySelectorAll("[data-select-user]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          selectUser(btn.getAttribute("data-select-user"), false);
-        });
+      document.getElementById("toggleLoginPassBtn").addEventListener("click", function () {
+        const inp = document.getElementById("loginPassInput");
+        const showing = inp.type === "text";
+        inp.type = showing ? "password" : "text";
+        this.textContent = showing ? "顯示" : "隱藏";
       });
 
-      document.querySelectorAll("[data-switch-user]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const nextUser = btn.getAttribute("data-switch-user");
-          if (nextUser === currentUser) return;
-          selectUser(nextUser, false);
-        });
+      document.getElementById("toggleGasUrlEditBtn").addEventListener("click", function () {
+        const box = document.getElementById("loginGasBox");
+        box.style.display = box.style.display === "none" ? "block" : "none";
       });
 
-      document.getElementById("tabStore").addEventListener("click", function () {
-        switchView("store");
+      document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const urlVal = document.getElementById("loginGasUrlInput").value.trim();
+        if (urlVal) {
+          gasUrl = urlVal;
+          saveGasUrl(gasUrl);
+        }
+        const candidate = document.getElementById("loginPassInput").value.trim();
+        if (!candidate) {
+          showLoginError("請輸入你的 PAY 個人專屬密碼。");
+          return;
+        }
+        loginWithPassword(candidate, false);
       });
 
-      document.getElementById("tabCards").addEventListener("click", function () {
-        switchView("cards");
+      function confirmLogout() {
+        if (!window.confirm("確定要登出並清除這支手機記住的 PAY 密碼與暫存嗎？")) return;
+        logoutAndClear("");
+        showToast("已登出並清除本機暫存");
+      }
+
+      document.getElementById("logoutQuickBtn").addEventListener("click", confirmLogout);
+      document.getElementById("logoutDrawerBtn").addEventListener("click", confirmLogout);
+
+      document.getElementById("copyMagicLinkBtn").addEventListener("click", function () {
+        const base = window.location.href.split("?")[0].split("#")[0];
+        const link = base + "?paypass=" + encodeURIComponent(payPass);
+        copyTextHelper(link, "已複製「" + currentOwner + "」的專屬免密連結（請僅存於個人備忘錄）");
       });
 
-      document.getElementById("detailBackBtn").addEventListener("click", function () {
-        switchView(prevTab);
-      });
+      document.getElementById("tabStore").addEventListener("click", function () { switchView("store"); });
+      document.getElementById("tabCards").addEventListener("click", function () { switchView("cards"); });
+      document.getElementById("detailBackBtn").addEventListener("click", function () { switchView(prevTab); });
 
       const drawerEl = document.getElementById("settingsDrawer");
       document.getElementById("syncToggleBtn").addEventListener("click", function () {
@@ -2544,32 +2577,19 @@
           state.rate = Math.round(rateVal * 10) / 10;
           saveState();
         }
-        gasConfig = {
-          url: document.getElementById("gasUrlInput").value.trim() || DEFAULT_GAS_URL,
-          pass: document.getElementById("gasPassInput").value.trim()
-        };
-        saveGasConfig(gasConfig);
-        updateSyncBadge();
+        const nextUrl = document.getElementById("gasUrlInput").value.trim() || DEFAULT_GAS_URL;
+        gasUrl = nextUrl;
+        saveGasUrl(gasUrl);
         renderCurrentView();
-        if (hasGasConfig()) {
-          pullFromCloud(false);
-        } else {
-          showToast("已儲存匯率設定（純本機模式）");
-        }
-      });
-
-      document.getElementById("pullCloudBtn").addEventListener("click", function () {
         pullFromCloud(false);
       });
 
-      document.getElementById("retryPendingBtn").addEventListener("click", function () {
-        retryPendingUploads();
-      });
-
+      document.getElementById("pullCloudBtn").addEventListener("click", function () { pullFromCloud(false); });
+      document.getElementById("retryPendingBtn").addEventListener("click", function () { retryPendingUploads(); });
       document.getElementById("copyTsvBtn").addEventListener("click", copyLogsAsTsv);
 
       document.getElementById("clearAllBtn").addEventListener("click", function () {
-        if (!window.confirm("確定要清空「" + currentUser + "」所有卡片的累積紀錄嗎？（不會影響另一人的紀錄）")) return;
+        if (!window.confirm("確定要清空「" + currentOwner + "」所有卡片的累積紀錄嗎？（絕不影響另一人）")) return;
         clearLogsByScope(null);
       });
 
@@ -2607,10 +2627,7 @@
         renderStoreView();
       });
 
-      document.getElementById("estKrwInput").addEventListener("input", function () {
-        renderStoreView();
-      });
-
+      document.getElementById("estKrwInput").addEventListener("input", function () { renderStoreView(); });
       document.getElementById("clearEstBtn").addEventListener("click", function () {
         document.getElementById("estKrwInput").value = "";
         renderStoreView();
@@ -2646,7 +2663,7 @@
       document.getElementById("logAmtInput").addEventListener("input", updateLogConvPreview);
 
       function submitNewLog() {
-        if (!currentUser) return;
+        if (!isAuthed) return;
         const method = getMethodById(activeDetailId);
         if (!method) return;
         const amtInput = document.getElementById("logAmtInput");
@@ -2660,10 +2677,8 @@
           ? Math.round((rawVal / state.rate) * 10) / 10
           : Math.round(rawVal * 10) / 10;
 
-        const targetUser = currentUser;
         const entry = {
-          id: getOwnerPrefix(targetUser) + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
-          owner: targetUser,
+          id: "pay_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
           timestamp: formatNowTimestamp(),
           store: document.getElementById("logStoreInput").value.trim(),
           methodId: method.id,
@@ -2673,7 +2688,7 @@
           rate: state.rate,
           twd: twd,
           note: document.getElementById("logNoteInput").value.trim(),
-          _sync: hasGasConfig() ? "pending" : "local"
+          _sync: "pending"
         };
 
         state.logs.unshift(entry);
@@ -2682,11 +2697,9 @@
         document.getElementById("logNoteInput").value = "";
         document.getElementById("estKrwInput").value = "";
         renderDetailView();
-        showToast("已記在「" + targetUser + "」名下 NT$" + fmtInt(twd) + (hasGasConfig() ? "，同步中…" : ""));
+        showToast("已記在「" + currentOwner + "」名下 NT$" + fmtInt(twd) + "，同步中…");
 
-        if (hasGasConfig()) {
-          pushSingleLog(entry, targetUser);
-        }
+        pushSingleLog(entry);
       }
 
       document.getElementById("addLogBtn").addEventListener("click", submitNewLog);
@@ -2697,7 +2710,7 @@
       document.getElementById("clearMethodBtn").addEventListener("click", function () {
         const m = getMethodById(activeDetailId);
         if (!m) return;
-        if (!window.confirm("確定要歸零「" + currentUser + "」的「" + m.name + "」累積紀錄嗎？")) return;
+        if (!window.confirm("確定要歸零「" + currentOwner + "」的「" + m.name + "」累積紀錄嗎？")) return;
         clearLogsByScope(m.id);
       });
 
@@ -2733,27 +2746,12 @@
           state.customCaps[m.id] = Math.round(num);
           saveState();
           renderDetailView();
-          showToast("已更新「" + currentUser + "」上限為 NT$" + fmtInt(num));
+          showToast("已更新上限為 NT$" + fmtInt(num));
         } else if (e.target.id === "togglePxpayBtn") {
           state.pxpayForceActive = !state.pxpayForceActive;
           saveState();
           renderDetailView();
           showToast(state.pxpayForceActive ? "已手動開啟全支付 5%" : "已恢復依日期判斷");
-        }
-      });
-
-      window.addEventListener("message", function (e) {
-        if (!e.data || typeof e.data !== "object") return;
-        if (e.data.type === "PAY_SET_CONFIG" && e.data.url && e.data.pass) {
-          gasConfig = {
-            url: String(e.data.url).trim(),
-            pass: String(e.data.pass).trim()
-          };
-          saveGasConfig(gasConfig);
-          document.getElementById("gasUrlInput").value = gasConfig.url;
-          document.getElementById("gasPassInput").value = gasConfig.pass;
-          updateSyncBadge();
-          if (currentUser) pullFromCloud(true);
         }
       });
 
@@ -2765,19 +2763,18 @@
       // ============================================================
       // 初始化啟動
       // ============================================================
-      document.getElementById("rateInput").value = state.rate;
-      document.getElementById("gasUrlInput").value = gasConfig.url;
-      document.getElementById("gasPassInput").value = gasConfig.pass;
-
       initStoreDropdown();
-      updateUserUI();
-      updateSyncBadge();
 
-      if (currentUser) {
-        renderStoreView();
-        if (hasGasConfig()) {
-          pullFromCloud(true);
-        }
+      if (payPass && currentOwner) {
+        // 已登入過：先顯示本機快取（離線也能看），背景靜默拉雲端最新
+        updateAuthScreen();
+        pullFromCloud(true);
+      } else if (payPass && !currentOwner) {
+        // 剛透過 ?paypass=... 進入：自動驗證並取得本人身份
+        updateAuthScreen();
+        loginWithPassword(payPass, true);
+      } else {
+        updateAuthScreen();
       }
     })();
   </script>

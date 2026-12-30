@@ -2299,7 +2299,6 @@ function bindSplitEvents() {
       ledger.draftPayer = chosen;
       ledger.showIdentityPicker = false;
       localStorage.setItem(LEDGER_ME_KEY, chosen);
-      syncPayPageHref();
       renderToolPanel();
       showToast(`已記住身份：${chosen}`);
     };
@@ -2690,12 +2689,6 @@ searchClear.addEventListener('click', () => {
 });
 
 // Quick Tool Buttons (拆單 / 匯率; 支付優惠直接跳轉 ./pay.html)
-function syncPayPageHref() {
-  const link = document.getElementById('payPageBtn');
-  if (!link) return;
-  link.href = ledger.me ? `./pay.html?user=${encodeURIComponent(ledger.me)}` : './pay.html';
-}
-syncPayPageHref();
 
 document.querySelectorAll('#toolBtnRow .tool-btn[data-tool]').forEach(btn => {
   btn.addEventListener('click', () => {
