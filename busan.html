@@ -231,6 +231,11 @@
     color: #fff;
     box-shadow: 0 2px 8px rgba(27, 73, 101, 0.22);
   }
+  .tool-btn-link {
+    background: var(--brand-soft);
+    border-color: #b6d3e4;
+    color: var(--brand);
+  }
 
   /* Expandable Tool Drawer */
   .tool-panel {
@@ -1229,65 +1234,6 @@
   }
   .fx-refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-  /* === Tool 3: 信 (信用卡／行動支付優惠) === */
-  .promo-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .promo-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px 13px;
-  }
-  .promo-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 5px;
-  }
-  .promo-name {
-    font-size: 0.96rem;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .promo-badge {
-    font-size: 0.86rem;
-    font-weight: 800;
-    padding: 2px 9px;
-    border-radius: 999px;
-    background: var(--pass-bg);
-    color: var(--pass-ink);
-    white-space: nowrap;
-  }
-  .promo-badge.warn {
-    background: #fef3c7;
-    color: #92400e;
-  }
-  .promo-list-ul {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 0.92rem;
-    color: var(--ink-soft);
-    line-height: 1.55;
-  }
-  .promo-list-ul li {
-    margin-bottom: 3px;
-  }
-  .promo-note {
-    margin-top: 6px;
-    font-size: 0.88rem;
-    color: #92400e;
-    background: var(--warm-bg);
-    border-left: 3px solid #d97706;
-    padding: 6px 9px;
-    border-radius: 7px;
-    line-height: 1.48;
-  }
-
   /* Toast */
   .toast {
     position: fixed;
@@ -1362,7 +1308,7 @@
     </div>
     <div class="tool-btn-row" id="toolBtnRow">
       <button type="button" class="tool-btn" data-tool="split">拆單</button>
-      <button type="button" class="tool-btn" data-tool="card">支付優惠</button>
+      <a class="tool-btn tool-btn-link" id="payPageBtn" href="./pay.html">支付優惠 ↗</a>
       <button type="button" class="tool-btn" data-tool="fx">匯率</button>
     </div>
   </section>
@@ -1612,7 +1558,7 @@ function renderTabs() {
 }
 
 function renderToolButtons() {
-  document.querySelectorAll('#toolBtnRow .tool-btn').forEach(btn => {
+  document.querySelectorAll('#toolBtnRow .tool-btn[data-tool]').forEach(btn => {
     btn.classList.toggle('active', state.activeTool === btn.dataset.tool);
   });
 }
@@ -2232,77 +2178,6 @@ function renderFxTool() {
   `;
 }
 
-// ===================== Tool 3: 信 (信用卡／行動支付優惠) =====================
-function renderCardTool() {
-  return `
-    <div class="panel" style="margin-bottom:0;">
-      <div class="tool-drawer-head">
-        <h2 class="tool-drawer-title">韓國信用卡・行動支付優惠</h2>
-        <button type="button" class="tool-close-btn" id="closeToolBtn">收合 ▲</button>
-      </div>
-
-      <div class="promo-list">
-        <article class="promo-card">
-          <div class="promo-top">
-            <span class="promo-name">全支付（Zero Pay / HIVEX・非新戶）</span>
-            <span class="promo-badge">免 1.5% 手續費</span>
-          </div>
-          <ul class="promo-list-ul">
-            <li>基本筆筆 <strong>3.5% 全點</strong>，滿萬加碼最高 <strong>850 全點</strong>（與 3.5% 合併月上限 1,000 點，依當期官網為準）。</li>
-            <li><strong>連結國泰世華／將來銀行帳戶（至 2027/1/3）</strong>：週週加碼 <strong>5% 全點</strong>（每週上限 100 點，約刷 NT$2,000 封頂，限量贈完為止）。</li>
-            <li>務必在台灣先完成銀行帳戶連結與實名驗證；現場掃 Zero Pay／HIVEX QR Code 即可。</li>
-          </ul>
-        </article>
-
-        <article class="promo-card">
-          <div class="promo-top">
-            <span class="promo-name">富邦 J 卡（韓國實體刷卡）</span>
-            <span class="promo-badge warn">2026 Q4 至 12/31</span>
-          </div>
-          <ul class="promo-list-ul">
-            <li>日韓泰原權益最高 <strong>3% 無上限</strong>＋實體單筆滿 NT$1,000 登錄加碼 <strong>3%</strong>（上限 1,000 元／季），合計最高 <strong>6%</strong>。</li>
-            <li>12 月登錄：2026/12/20 16:00–12/31 23:59（限量 20,000 名）；亞洲精選滿 NT$6,000 登錄為 12/19 16:00 起。</li>
-          </ul>
-          <div class="promo-note">跨年提醒：2027/1/1–1/4 適用 2027 Q1 新權益與登錄辦法，12 月下旬出發前請至 Fubon+ App 確認。</div>
-        </article>
-
-        <article class="promo-card">
-          <div class="promo-top">
-            <span class="promo-name">國泰世華 CUBE 卡（切換【趣旅行】）</span>
-            <span class="promo-badge warn">2026 權益至 12/31</span>
-          </div>
-          <ul class="promo-list-ul">
-            <li>當日切換 <strong>【趣旅行】</strong>，韓國實體消費享 <strong>3% / LV3 最高 3.3% 小樹點無上限</strong>。</li>
-            <li>全支付綁 CUBE 卡（至 2026/12/31）：單筆滿 NT$1,000 享 <strong>5% 全點</strong>（上限 100 點／波）；領「韓國玩美」券單筆滿 NT$30,000 加碼 <strong>300 小樹點</strong>。</li>
-          </ul>
-          <div class="promo-note">跨年提醒：2027/1/1 起權益方案請於 CUBE App 確認是否延續，並記得每日切換【趣旅行】。</div>
-        </article>
-
-        <article class="promo-card">
-          <div class="promo-top">
-            <span class="promo-name">icash Pay（韓國 TWQR・非新戶）</span>
-            <span class="promo-badge">至 2027/1/31</span>
-          </div>
-          <ul class="promo-list-ul">
-            <li>活動期間 <strong>2026/12/1–2027/1/31</strong>（完整涵蓋跨年 5 天），免 1.5% 海外手續費。</li>
-            <li>韓國標示 TWQR 店家出示條碼付款（限 icash Pay 帳戶或連結指定銀行帳戶），筆筆享 <strong>5% OPENPOINT</strong>（每戶上限 200 點，總贈點上限 24 萬點）。</li>
-          </ul>
-        </article>
-
-        <article class="promo-card">
-          <div class="promo-top">
-            <span class="promo-name">現場刷卡防雷備忘</span>
-          </div>
-          <ul class="promo-list-ul">
-            <li>刷實體信用卡遇刷卡機問幣別時，<strong>一律選韓幣（KRW）</strong>，絕不選台幣（DCC 匯差極差）。</li>
-            <li>新世界百貨、SPAO、超市結帳記得帶護照，優先辦理<strong>現場即時退稅</strong>。</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  `;
-}
-
 function renderToolPanel() {
   const panel = document.getElementById('toolPanel');
   if (!state.activeTool) {
@@ -2317,8 +2192,6 @@ function renderToolPanel() {
   } else if (state.activeTool === 'fx') {
     panel.innerHTML = renderFxTool();
     bindFxEvents();
-  } else if (state.activeTool === 'card') {
-    panel.innerHTML = renderCardTool();
   }
 
   const closeBtn = document.getElementById('closeToolBtn');
@@ -2426,6 +2299,7 @@ function bindSplitEvents() {
       ledger.draftPayer = chosen;
       ledger.showIdentityPicker = false;
       localStorage.setItem(LEDGER_ME_KEY, chosen);
+      syncPayPageHref();
       renderToolPanel();
       showToast(`已記住身份：${chosen}`);
     };
@@ -2815,8 +2689,15 @@ searchClear.addEventListener('click', () => {
   applySearch('', false);
 });
 
-// 3 Quick Tool Buttons (拆 / 匯 / 信)
-document.querySelectorAll('#toolBtnRow .tool-btn').forEach(btn => {
+// Quick Tool Buttons (拆單 / 匯率; 支付優惠直接跳轉 ./pay.html)
+function syncPayPageHref() {
+  const link = document.getElementById('payPageBtn');
+  if (!link) return;
+  link.href = ledger.me ? `./pay.html?user=${encodeURIComponent(ledger.me)}` : './pay.html';
+}
+syncPayPageHref();
+
+document.querySelectorAll('#toolBtnRow .tool-btn[data-tool]').forEach(btn => {
   btn.addEventListener('click', () => {
     const t = btn.dataset.tool;
     state.activeTool = (state.activeTool === t) ? '' : t;
