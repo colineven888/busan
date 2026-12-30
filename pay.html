@@ -1318,9 +1318,10 @@
         {
           category: "美妝／藥妝",
           stores: [
-            { id: "oliveyoung", name: "OLIVE YOUNG（獨立門市）", channels: ["lp_shop", "kuma", "zeropay", "card"], note: "請優先於街邊獨立門市結帳（百貨／車站分店可能無法觸發熊本熊 6%）；單筆滿 ₩15,000 現場退稅時勿刷王道 cama，改刷 DAWAY／中信 uniopen／永豐幣倍。" },
+            { id: "oliveyoung", name: "OLIVE YOUNG（獨立門市）", channels: ["kuma", "zeropay", "card"], note: "在 OLIVE YOUNG 用 LINE Pay 僅有基本 4%（無 9.5%，2027 Q1 旅遊購物名單不含 OLIVE YOUNG 實體門市），改優先刷中信 uniopen／永豐幣倍／熊本熊獨立門市 6%（百貨／車站分店可能無法觸發熊本熊；單筆滿 ₩15,000 辦退稅避開王道 cama）；若想抽 LINE Pay 888 點骰骰樂再拆小額消費。" },
             { id: "innisfree", name: "INNISFREE", channels: ["lp_shop", "card"] },
-            { id: "sulwhasoo", name: "雪花秀（Sulwhasoo）", channels: ["lp_shop", "card"] }
+            { id: "sulwhasoo", name: "雪花秀（Sulwhasoo）", channels: ["lp_shop", "card"] },
+            { id: "amorestore", name: "AMORE STORE", channels: ["lp_shop", "card"] }
           ]
         },
         {
@@ -1394,13 +1395,13 @@
         {
           id: "lp_daway_eat",
           name: "LINE Pay × 永豐 DAWAY（吃喝）",
-          shortSub: "吃喝補給首選・含 DAWAY GO 1.5%",
+          shortSub: "吃喝補給首選・DAWAY GO 1.5% 吃喝＋購物共用 2 萬",
           channel: "lp_eat",
           defaultCapTwd: 2000,
           fee: 1.5,
           rules: {
-            breakdown: "LINE Pay 5%（上限 100 點）＋ Visa 10%（上限 200 點）＋ DAWAY 韓國加碼 7.5% ＋ DAWAY GO 1.5%（每帳單期上限 300 點，可刷 NT$20,000）＋ 國外基本 2.5% 無上限 ＝ 26.5%；刷滿 NT$2,000 後降為 4.0%（DAWAY GO 1.5%＋基本 2.5%）。",
-            fee: "收 1.5% 海外手續費（額度內淨賺 25.0%，滿額後淨賺 2.5%）。",
+            breakdown: "LINE Pay 5%（上限 100 點）＋ Visa 10%（上限 200 點）＋ DAWAY 韓國加碼 7.5% ＋ DAWAY GO 1.5%（吃喝＋購物共用 NT$20,000，上限 300 點）＋ 國外基本 2.5% 無上限 ＝ 26.5%；吃喝刷滿 NT$2,000 降為 4.0%（淨 2.5%），當吃喝＋購物合計達 NT$20,000 時自動扣除 GO 1.5%，降為 2.5%（淨 1.0%）。",
+            fee: "收 1.5% 海外手續費（額度內淨賺 25.0%，滿吃喝後淨 2.5%，GO 滿 2 萬後淨 1.0%）。",
             req: "2027/1/1–3/31（韓國時間 1/1 00:00 啟用）。須於 LINE Pay 開啟「同意行銷資訊提供政策」，並維持 DAWAY GO 條件。",
             exclude: "與聯邦賴點卡共用同一 LINE Pay 帳號的吃喝共用池（LP 5%＋Visa 10%，上限 NT$2,000），建議優先刷滿這張再切賴點卡。"
           }
@@ -1422,30 +1423,31 @@
         {
           id: "lp_daway_shop",
           name: "LINE Pay × 永豐 DAWAY（旅遊購物）",
-          shortSub: "旅遊購物合作店・DAISO／藥妝／服飾",
+          shortSub: "旅遊購物合作店・DAWAY GO 1.5% 吃喝＋購物共用 2 萬",
           channel: "lp_shop",
           defaultCapTwd: 5000,
           fee: 1.5,
           rules: {
-            breakdown: "Visa 3%（上限 150 點）＋ DAWAY 韓國加碼 2.5% ＋ DAWAY GO 1.5% ＋ 國外基本 2.5% 無上限 ＝ 9.5%；刷滿 NT$5,000 後降為 4.0%（DAWAY GO 1.5%＋基本 2.5%）。",
-            fee: "收 1.5% 海外手續費（額度內淨賺 8.0%，滿額後淨賺 2.5%）。",
+            breakdown: "Visa 3%（上限 150 點）＋ DAWAY 韓國加碼 2.5% ＋ DAWAY GO 1.5%（吃喝＋購物共用 NT$20,000，上限 300 點）＋ 國外基本 2.5% 無上限 ＝ 9.5%；購物刷滿 NT$5,000 降為 4.0%（淨 2.5%），當吃喝＋購物合計達 NT$20,000 時自動扣除 GO 1.5%，降為 2.5%（淨 1.0%）。",
+            fee: "收 1.5% 海外手續費（額度內淨賺 8.0%，滿購物後淨 2.5%，GO 滿 2 萬後淨 1.0%）。",
             req: "2027/1/1–3/31。須開啟 LINE Pay「同意行銷資訊提供政策」；限旅遊購物合作清單店家。",
-            exclude: "僅限 LINE Pay 韓國旅遊購物合作店家（如 OLIVE YOUNG、DAISO、SPAO、樂天超市／百貨、新世界百貨、免稅店等）。"
+            exclude: "僅限 LINE Pay 韓國旅遊購物合作店家（如 INNISFREE、雪花秀、AMORE STORE、DAISO、SPAO、樂天超市／百貨、新世界百貨、免稅店等；不含 OLIVE YOUNG 韓國實體門市）。"
           }
         },
         {
           id: "pxpay_zeropay",
           name: "全支付（Zero Pay 銀行帳戶）",
-          shortSub: "免 1.5% 手續費・僅至 1/3（日）止",
+          shortSub: "僅限國泰／將來帳戶（免手續費・至 1/3）｜將來每週總量僅 2,000 點極易滿",
           channel: "zeropay",
           defaultCapTwd: 2000,
           fee: 0,
           hasDateToggle: true,
+          cardWarn: "必看防雷：限「國泰世華」或「將來銀行」帳戶（至 1/3、週上限 100 全點）｜將來銀行每週全站總量僅 2,000 全點極易額滿，建議優先用國泰帳戶並先看 App 小鈴鐺活動通知｜綁國泰世華信用卡屬另一檔活動（至 1/3、單筆須滿 NT$1,000 才享 5%）。",
           rules: {
-            breakdown: "連結國泰世華／將來／王道銀行帳戶掃 Zero Pay，享每週加碼 5% 全點（上限 100 點）＋免 1.5% 海外手續費；滿額或 1/4 起降為 0%（免手續費）。",
+            breakdown: "連結「國泰世華銀行帳戶」或「將來銀行帳戶」掃 Zero Pay，享每週加碼 5% 全點（每週上限 100 全點）＋免 1.5% 海外手續費；滿額或 1/4 起降為 0%（免手續費）。",
             fee: "免收 1.5% 海外手續費（額度內實拿淨賺 5.0%）。",
-            req: "限直接連結指定銀行帳戶扣款（不可綁信用卡）；本週期統計至 2027/01/03（消費優先順序，贈完為止）。",
-            exclude: "1/4（一）起活動待公告，系統於 1/4 自動降檔；若當天官方公告續辦，可於上方手動開啟續辦開關。"
+            req: "僅限直接連結「國泰世華銀行帳戶」或「將來銀行帳戶」扣款（至 2027/01/03，消費優先順序，贈完為止）；建議優先用國泰帳戶，結帳前先看全支付 App 小鈴鐺活動通知。",
+            exclude: "1) 將來銀行每週全站總量僅 2,000 全點，極易額滿。2) 綁「國泰世華信用卡」為另一檔活動（至 1/3、單筆須滿 NT$1,000 才享 5%），與銀行帳戶不限金額 5% 分開計算。3) 1/4（一）起系統自動降檔，若官方公告續辦可於上方手動開啟。"
           }
         },
         {
@@ -1508,13 +1510,13 @@
         {
           id: "esun_kuma",
           name: "玉山熊本熊卡（指定韓店・實體 #4）",
-          shortSub: "僅計指定店 6%（不含滿 6,666 之 2.5%）",
+          shortSub: "僅計指定店 6%（不含滿 6,666 之 2.5%・滿額降 0%）",
           channel: "kuma",
           defaultCapTwd: 6667,
           fee: 1.5,
           rules: {
-            breakdown: "僅計算指定韓國商店加碼 6.0%（每期上限 NT$400，與台／日指定店共用上限），不計入須累積滿 NT$6,666 才觸發的 2.5%；刷滿 NT$6,667 後降為 1.0%（若真的刷滿 NT$6,666 且另有完成 2.5% 登錄才會額外解鎖）。",
-            fee: "收 1.5% 海外手續費（額度內淨賺 4.5%，滿額後淨 -0.5% 倒虧）。",
+            breakdown: "僅計算指定韓國商店加碼 6.0%（每期上限 NT$400，與台灣／日本指定商店共用上限）；2027 年無海外一般消費 1%，在未計入 2.5% 條件下，刷滿 NT$6,667 後降檔為 0.0%（淨 -1.5%）。備註：若韓國實體累積達 NT$6,666 且另有完成 2.5% 登錄，才會額外解鎖 2.5% 無上限（淨 1.0%）。",
+            fee: "收 1.5% 海外手續費（額度內淨賺 4.5%，滿額後降為 0.0%、淨 -1.5% 倒虧）。",
             req: "2027/1/1–3/31；須登錄指定商店活動，限韓元實體刷「一般卡」（非日圓雙幣卡）。",
             exclude: "僅限 OLIVE YOUNG、樂天百貨／樂天超市、現代百貨、新世界免稅店、T-money 等指定店；百貨／車站／美食街內櫃位請款名稱若無法辨識，可能不計入 6%，故排在所有 6% 實體卡最後。"
           }
@@ -1766,6 +1768,9 @@
 
         const sharedEatUsed = getUsedTwd("lp_daway_eat") + getUsedTwd("lp_linepoint_eat");
         const sharedEatRemain = Math.max(0, 2000 - sharedEatUsed);
+        const dawayGoUsed = getUsedTwd("lp_daway_eat") + getUsedTwd("lp_daway_shop");
+        const dawayGoActive = dawayGoUsed < 20000;
+        const dawayGoBonus = dawayGoActive ? 1.5 : 0;
 
         let nominal = 0;
         let net = 0;
@@ -1776,22 +1781,24 @@
 
         if (method.id === "lp_daway_eat") {
           if (used < cap && sharedEatUsed < 2000) {
-            nominal = 26.5;
-            net = 25.0;
-            tierLabel = "第 1 階・吃喝滿血";
-            nextTierHint = "刷滿後降 4.0%（淨 2.5%）";
+            nominal = 25.0 + dawayGoBonus;
+            net = nominal - 1.5;
+            tierLabel = dawayGoActive ? "第 1 階・吃喝滿血" : "第 1 階・吃喝加碼（DAWAY GO 1.5% 已滿 2 萬）";
+            nextTierHint = dawayGoActive ? "刷滿後降 4.0%（淨 2.5%）；GO 滿 2 萬降 2.5%" : "刷滿後降 2.5%（淨 1.0%）";
             activeRemain = Math.min(remain, sharedEatRemain);
           } else if (used < cap) {
-            nominal = 11.5;
-            net = 10.0;
-            tierLabel = "共用池滿・銀行加碼";
-            nextTierHint = "刷滿後降 4.0%（淨 2.5%）";
+            nominal = 10.0 + dawayGoBonus;
+            net = nominal - 1.5;
+            tierLabel = dawayGoActive ? "共用池滿・銀行加碼" : "共用池滿・銀行加碼（DAWAY GO 1.5% 已滿 2 萬）";
+            nextTierHint = dawayGoActive ? "刷滿後降 4.0%（淨 2.5%）；GO 滿 2 萬降 2.5%" : "刷滿後降 2.5%（淨 1.0%）";
             activeRemain = remain;
           } else {
-            nominal = 4.0;
-            net = 2.5;
-            tierLabel = "已滿額・降檔";
-            nextTierHint = "已達加碼上限";
+            nominal = 2.5 + dawayGoBonus;
+            net = nominal - 1.5;
+            tierLabel = dawayGoActive ? "已滿額・降檔 4.0%" : "已滿額且 GO 滿 2 萬・降檔 2.5%";
+            nextTierHint = dawayGoActive
+              ? "DAWAY GO 累計 NT$" + fmtInt(dawayGoUsed) + " / 20,000（滿後降 2.5%・淨 1.0%）"
+              : "已達吃喝與 DAWAY GO 2 萬雙上限（剩基本 2.5%・淨 1.0%）";
             isDowngraded = true;
             activeRemain = 0;
           }
@@ -1818,15 +1825,17 @@
           }
         } else if (method.id === "lp_daway_shop") {
           if (used < cap) {
-            nominal = 9.5;
-            net = 8.0;
-            tierLabel = "第 1 階・購物加碼";
-            nextTierHint = "刷滿後降 4.0%（淨 2.5%）";
+            nominal = 8.0 + dawayGoBonus;
+            net = nominal - 1.5;
+            tierLabel = dawayGoActive ? "第 1 階・購物加碼" : "第 1 階・購物加碼（DAWAY GO 1.5% 已滿 2 萬）";
+            nextTierHint = dawayGoActive ? "刷滿後降 4.0%（淨 2.5%）；GO 滿 2 萬降 2.5%" : "刷滿後降 2.5%（淨 1.0%）";
           } else {
-            nominal = 4.0;
-            net = 2.5;
-            tierLabel = "已滿額・降檔";
-            nextTierHint = "已達加碼上限";
+            nominal = 2.5 + dawayGoBonus;
+            net = nominal - 1.5;
+            tierLabel = dawayGoActive ? "已滿額・降檔 4.0%" : "已滿額且 GO 滿 2 萬・降檔 2.5%";
+            nextTierHint = dawayGoActive
+              ? "DAWAY GO 累計 NT$" + fmtInt(dawayGoUsed) + " / 20,000（滿後降 2.5%・淨 1.0%）"
+              : "已達購物與 DAWAY GO 2 萬雙上限（剩基本 2.5%・淨 1.0%）";
             isDowngraded = true;
             activeRemain = 0;
           }
@@ -1913,12 +1922,12 @@
             nominal = 6.0;
             net = 4.5;
             tierLabel = "實體第 4 順位・僅計指定韓店 6%";
-            nextTierHint = "刷滿後降 1.0%（淨 -0.5%，滿 6,666 另有登錄才解鎖 2.5%）";
+            nextTierHint = "刷滿後降 0.0%（淨 -1.5% 倒虧）";
           } else {
-            nominal = 1.0;
-            net = -0.5;
-            tierLabel = "已達 6% 上限・降檔";
-            nextTierHint = "若刷滿 NT$6,666 且另有 2.5% 登錄才會額外解鎖";
+            nominal = 0.0;
+            net = -1.5;
+            tierLabel = "已達 6% 上限・降檔 0%（倒虧）";
+            nextTierHint = "若韓國實體滿 NT$6,666 且另有登錄才解鎖 2.5%（淨 1.0%）";
             isDowngraded = true;
             activeRemain = 0;
           }
@@ -2505,7 +2514,20 @@
             '<span>' + (expired ? "今日已達 1/4，預設降 0%：" : "全支付 5% 效期至 1/3（日）：") + '</span>' +
             '<button id="togglePxpayBtn" class="btn ' + (state.pxpayForceActive ? 'btn-primary' : 'btn-outline') + '" type="button" style="padding:0.32rem 0.65rem;">' +
               (state.pxpayForceActive ? "已手動開啟 1/4 續辦 5%" : "1/4 若續辦點此手動開啟") +
-            '</button>';
+            '</button>' +
+            (method.cardWarn ? '<div class="card-warn-note" style="flex-basis:100%; margin-top:0.35rem;">' + escHtml(method.cardWarn) + '</div>' : '');
+        } else if (method.id === "lp_daway_eat" || method.id === "lp_daway_shop") {
+          const dawayGoUsedNow = getUsedTwd("lp_daway_eat") + getUsedTwd("lp_daway_shop");
+          const dawayGoRemNow = Math.max(0, 20000 - dawayGoUsedNow);
+          specialBar.style.display = "flex";
+          if (dawayGoUsedNow >= 20000) {
+            specialBar.style.background = "var(--warn-bg)";
+            specialBar.style.borderColor = "var(--warn-border)";
+            specialBar.style.color = "#92400e";
+            specialBar.innerHTML = '<span>DAWAY GO 1.5% 共用額度（吃喝＋購物）已刷 <strong>NT$' + fmtInt(dawayGoUsedNow) + ' / 20,000</strong>，已自動扣除 1.5%（剩基本 2.5%・淨 1.0%）。</span>';
+          } else {
+            specialBar.innerHTML = '<span>DAWAY GO 1.5% 共用額度（吃喝＋購物自動加總）：已刷 <strong>NT$' + fmtInt(dawayGoUsedNow) + ' / 20,000</strong>，剩 NT$' + fmtInt(dawayGoRemNow) + '。</span>';
+          }
         } else if (method.cardWarn) {
           specialBar.style.display = "flex";
           specialBar.style.background = "var(--warn-bg)";
