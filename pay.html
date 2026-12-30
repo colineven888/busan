@@ -505,12 +505,68 @@
       color: var(--primary);
     }
 
-    .inline-2col {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0.45rem;
+    .est-row {
+      display: flex;
       align-items: center;
+      gap: 0.45rem;
       margin-top: 0.55rem;
+      flex-wrap: nowrap;
+    }
+
+    .est-krw-wrap {
+      position: relative;
+      flex: 0 1 9.5rem;
+      min-width: 6.4rem;
+    }
+
+    .est-krw-prefix {
+      position: absolute;
+      left: 0.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .est-krw-input {
+      padding-left: 1.55rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .est-twd-pill {
+      flex: 0 1 auto;
+      min-width: 5.8rem;
+      padding: 0.5rem 0.68rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-sub);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    .est-twd-pill.has-val {
+      background: var(--primary-soft);
+      border-color: #b6d3e4;
+      color: var(--primary);
+    }
+
+    .card-warn-note {
+      margin-top: 0.42rem;
+      padding: 0.38rem 0.58rem;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.45;
     }
 
     /* 排行榜與總覽卡片 */
@@ -929,6 +985,14 @@
       .kpi-grid {
         grid-template-columns: 1fr;
       }
+      .est-krw-wrap {
+        flex: 1 1 auto;
+      }
+      .est-twd-pill {
+        min-width: 5.2rem;
+        padding: 0.5rem 0.52rem;
+        font-size: 0.84rem;
+      }
     }
   </style>
 </head>
@@ -1031,7 +1095,7 @@
       </section>
 
       <div class="global-tip">
-        <strong>防雷：</strong>實體刷卡一律選 <strong>韓幣（KRW）</strong>避開 DCC｜滿 <strong>₩15,000</strong> 記得退稅｜熊本熊須雙登錄、LINE Pay 須開同意行銷｜全支付 5% 僅至 <strong>1/3</strong>。
+        <strong>防雷：</strong>實體刷卡一律選 <strong>韓幣（KRW）</strong>避開 DCC｜滿 <strong>₩15,000</strong> 退稅（<strong>辦退稅勿刷王道 cama</strong>，改刷中信 uniopen／永豐幣倍）｜王道 <strong>1/5 14:00</strong> 搶登錄、LINE Pay 須開同意行銷、熊本熊須登錄｜全支付 5% 至 <strong>1/3</strong>。
       </div>
 
       <!-- ==================== 視角 1：選商店算回饋 ==================== -->
@@ -1054,8 +1118,12 @@
             <div id="customChannelChips" class="channel-chips"></div>
           </div>
 
-          <div class="inline-2col">
-            <input id="estKrwInput" class="input" type="number" min="0" step="100" inputmode="numeric" placeholder="選填：預計消費韓幣 ₩（自動檢查是否超額）" />
+          <div class="est-row">
+            <div class="est-krw-wrap">
+              <span class="est-krw-prefix">₩</span>
+              <input id="estKrwInput" class="input est-krw-input" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="預計韓幣" aria-label="預計消費韓幣" />
+            </div>
+            <div id="estTwdPreview" class="est-twd-pill" aria-live="polite">≈ NT$0</div>
             <button id="clearEstBtn" class="btn btn-outline" type="button">清除</button>
           </div>
 
@@ -1230,27 +1298,27 @@
             { id: "711", name: "7-Eleven", channels: ["lp_eat", "twqr", "zeropay", "card"] },
             { id: "cu", name: "CU 便利商店", channels: ["lp_eat", "twqr", "zeropay", "card"] },
             { id: "emart24", name: "emart24", channels: ["lp_eat", "twqr", "zeropay", "card"] },
-            { id: "gs25", name: "GS25", channels: ["twqr", "zeropay", "card"], note: "注意：GS25 不在 LINE Pay 吃喝合作名單內，建議改用全支付（1/3前）或 icash Pay（免手續費 5%）。" },
-            { id: "lottemart", name: "樂天超市（LOTTE Mart）", channels: ["lp_shop", "kuma", "card"], note: "滿 ₩15,000 記得出示護照現場或機場退稅，可與刷卡回饋疊加。" },
-            { id: "emart", name: "E-Mart 易買得／一般超市", channels: ["zeropay", "card"], note: "E-Mart 門峴店現場掃碼若不支援 Zero Pay，直接刷永豐幣倍卡（6%）。" }
+            { id: "gs25", name: "GS25", channels: ["twqr", "zeropay", "card"], note: "注意：GS25 不在 LINE Pay 吃喝合作名單內，建議改用全支付（1/3前）或 icash Pay（免手續費 5%），或刷中信 uniopen（6%）。" },
+            { id: "lottemart", name: "樂天超市（LOTTE Mart）", channels: ["lp_shop", "kuma", "card"], note: "滿 ₩15,000 出示護照退稅；若辦理退稅勿刷王道 cama（視同退貨會扣回回饋），改刷 LINE Pay DAWAY、中信 uniopen 或永豐幣倍。" },
+            { id: "emart", name: "E-Mart 易買得／一般超市", channels: ["zeropay", "card"], note: "E-Mart 門峴店若不支援 Zero Pay，優先刷中信 uniopen（6%）；辦理退稅請勿刷王道 cama。" }
           ]
         },
         {
           category: "大創／百貨／免稅店",
           stores: [
-            { id: "daiso", name: "DAISO 大創", channels: ["lp_shop", "twqr", "card"], note: "2027 Q1 大創已納入 LINE Pay 旅遊購物（DAWAY 9.5%）；刷滿後改用 icash Pay TWQR 免手續費 5%。" },
-            { id: "lottedept", name: "樂天百貨", channels: ["lp_shop", "kuma", "card"], note: "百貨內部分獨立餐飲或櫃位若請款名稱非樂天百貨，熊本熊 6% 可能不認列。" },
-            { id: "shinsegae", name: "新世界百貨（含 Centum City）", channels: ["lp_shop", "card"] },
-            { id: "hyundai", name: "現代百貨", channels: ["kuma", "card"] },
+            { id: "daiso", name: "DAISO 大創", channels: ["lp_shop", "twqr", "card"], note: "2027 Q1 大創已納入 LINE Pay 旅遊購物（DAWAY 9.5%）；刷滿後改用 icash Pay TWQR 免手續費 5% 或中信 uniopen（6%）。" },
+            { id: "lottedept", name: "樂天百貨", channels: ["lp_shop", "kuma", "card"], note: "百貨內部分獨立餐飲或櫃位若請款名稱非樂天百貨，熊本熊 6% 可能不認列；辦理退稅請勿刷王道 cama。" },
+            { id: "shinsegae", name: "新世界百貨（含 Centum City）", channels: ["lp_shop", "card"], note: "滿 ₩15,000 辦理退稅請勿刷王道 cama（會扣回回饋），優先刷 LINE Pay DAWAY 或中信 uniopen／永豐幣倍。" },
+            { id: "hyundai", name: "現代百貨", channels: ["kuma", "card"], note: "辦理退稅請勿刷王道 cama，改刷中信 uniopen 或永豐幣倍。" },
             { id: "shinsegaedf", name: "新世界免稅店", channels: ["lp_shop", "kuma", "twqr", "card"] },
             { id: "lottedf", name: "樂天免稅店", channels: ["lp_shop", "twqr", "card"] },
-            { id: "shilladf", name: "新羅免稅店", channels: ["lp_shop", "card"] }
+            { id: "shilladf", name: "新羅免稅店", channels: ["lp_shop", "card"], note: "中信 uniopen 事前註冊啟用 Mastercard Travel Rewards 韓國季度優惠，於新羅免稅店可疊加至最高 16%！" }
           ]
         },
         {
           category: "美妝／藥妝",
           stores: [
-            { id: "oliveyoung", name: "OLIVE YOUNG（獨立門市）", channels: ["lp_shop", "kuma", "zeropay", "card"], note: "請優先於街邊獨立門市結帳（百貨／車站內分店可能無法觸發熊本熊 6%）；單筆滿 ₩15,000 記得出示護照即場退稅。" },
+            { id: "oliveyoung", name: "OLIVE YOUNG（獨立門市）", channels: ["lp_shop", "kuma", "zeropay", "card"], note: "請優先於街邊獨立門市結帳（百貨／車站分店可能無法觸發熊本熊 6%）；單筆滿 ₩15,000 現場退稅時勿刷王道 cama，改刷 DAWAY／中信 uniopen／永豐幣倍。" },
             { id: "innisfree", name: "INNISFREE", channels: ["lp_shop", "card"] },
             { id: "sulwhasoo", name: "雪花秀（Sulwhasoo）", channels: ["lp_shop", "card"] }
           ]
@@ -1258,7 +1326,7 @@
         {
           category: "服飾／鞋包",
           stores: [
-            { id: "spao", name: "SPAO", channels: ["lp_shop", "card"] },
+            { id: "spao", name: "SPAO", channels: ["lp_shop", "card"], note: "單筆滿 ₩15,000 辦理現場即時退稅時勿刷王道 cama（會扣回回饋），優先刷 LINE Pay DAWAY 或中信 uniopen／永豐幣倍。" },
             { id: "abcmart", name: "ABC-Mart", channels: ["lp_shop", "card"] },
             { id: "mixxo", name: "MIXXO", channels: ["lp_shop", "card"] },
             { id: "whoau", name: "WHO.A.U", channels: ["lp_shop", "card"] },
@@ -1277,16 +1345,16 @@
             { id: "casabusano", name: "CASA BUSANO", channels: ["lp_eat", "card"] },
             { id: "parkcafe", name: "P.ARK 咖啡廳（影島）", channels: ["lp_eat", "card"] },
             { id: "osulloc", name: "OSULLOC 茶館", channels: ["lp_eat", "card"] },
-            { id: "other_cafe", name: "其他咖啡廳／甜點店（如 Momos Coffee）", channels: ["zeropay", "card"], note: "先看櫃檯有無 Zero Pay 貼紙（全支付 1/3 前 5% 免費）；無則刷永豐幣倍卡 6%。" }
+            { id: "other_cafe", name: "其他咖啡廳／甜點店（如 Momos Coffee）", channels: ["zeropay", "card"], note: "先看櫃檯有無 Zero Pay 貼紙（全支付 1/3 前免手續費 5%）；無則依序刷中信 uniopen → 王道 cama → 永豐幣倍（皆 6%）。" }
           ]
         },
         {
           category: "餐廳／小吃／景點",
           stores: [
-            { id: "general_food", name: "一般韓國餐廳（烤肉／豬腳／密麵等）", channels: ["zeropay", "card"], note: "櫃檯有貼 Zero Pay 可先刷全支付（1/3 前 5% 免費）；其餘直接刷永豐幣倍卡（6%）或中信 uniopen（6%）。" },
+            { id: "general_food", name: "一般韓國餐廳（烤肉／豬腳／密麵等）", channels: ["zeropay", "card"], note: "櫃檯有貼 Zero Pay 可先刷全支付（1/3 前免手續費 5%）；其餘依序刷中信 uniopen → 王道 cama → 永豐幣倍（皆 6%）。" },
             { id: "market", name: "傳統市場／路邊小吃（如釜田・東萊市場）", channels: ["zeropay"], note: "現金優先提醒：市場與路邊攤多數收韓幣現金，部分攤位支援 Zero Pay（全支付）。" },
             { id: "busan_attr", name: "釜山合作體驗（Skyline Luge／Yacht Holic）", channels: ["lp_shop", "card"] },
-            { id: "tmoney", name: "T-money 儲值", channels: ["kuma"], note: "現金優先提醒：地鐵儲值機與多數超商皆收韓幣現金；僅限可刷卡之指定通路才適用玉山熊本熊 8.5%。" }
+            { id: "tmoney", name: "T-money 儲值", channels: ["kuma"], note: "現金優先提醒：地鐵儲值機與多數超商皆收韓幣現金；僅限可刷卡之指定通路才適用玉山熊本熊 6%（淨 4.5%）。" }
           ]
         }
       ];
@@ -1308,8 +1376,20 @@
       ];
 
       // ============================================================
-      // 8 條 5% 以上主力工具定義
+      // 9 條 5%+ 主力工具定義（7 張信用卡／簽帳卡 ＋ 2 種免手續費行動支付）
       // ============================================================
+      const PRIORITY_ORDER = {
+        lp_daway_eat: 1,
+        lp_linepoint_eat: 2,
+        lp_daway_shop: 3,
+        pxpay_zeropay: 4,
+        icash_twqr: 5,
+        ctbc_uniopen: 6,
+        obank_cama: 7,
+        sinopac_currency: 8,
+        esun_kuma: 9
+      };
+
       const METHODS = [
         {
           id: "lp_daway_eat",
@@ -1319,10 +1399,10 @@
           defaultCapTwd: 2000,
           fee: 1.5,
           rules: {
-            breakdown: "LINE Pay 5%（上限100點）＋ Visa 10%（上限200點）＋ DAWAY 韓國加碼 7.5% ＋ DAWAY GO 1.5% ＋ 國外基本 2.5% ＝ 26.5%；刷滿 NT$2,000 後降為 4.0%（GO 1.5%＋基本 2.5%）。",
+            breakdown: "LINE Pay 5%（上限 100 點）＋ Visa 10%（上限 200 點）＋ DAWAY 韓國加碼 7.5% ＋ DAWAY GO 1.5%（每帳單期上限 300 點，可刷 NT$20,000）＋ 國外基本 2.5% 無上限 ＝ 26.5%；刷滿 NT$2,000 後降為 4.0%（DAWAY GO 1.5%＋基本 2.5%）。",
             fee: "收 1.5% 海外手續費（額度內淨賺 25.0%，滿額後淨賺 2.5%）。",
             req: "2027/1/1–3/31（韓國時間 1/1 00:00 啟用）。須於 LINE Pay 開啟「同意行銷資訊提供政策」，並維持 DAWAY GO 條件。",
-            exclude: "與聯邦賴點卡共用同一 LINE Pay 帳號之平台 5%＋Visa 10% 額度，建議優先刷滿這張再切賴點卡。"
+            exclude: "與聯邦賴點卡共用同一 LINE Pay 帳號的吃喝共用池（LP 5%＋Visa 10%，上限 NT$2,000），建議優先刷滿這張再切賴點卡。"
           }
         },
         {
@@ -1333,38 +1413,24 @@
           defaultCapTwd: 2000,
           fee: 1.5,
           rules: {
-            breakdown: "單獨刷滿共用池時為 25%（LP 5%＋Visa 10%＋聯邦 7%＋基本 3%）；若已由 DAWAY 吃滿共用池，接棒仍享聯邦 7%（上限140點，總額5萬點）＋基本 3% ＝ 10.0%。刷滿 NT$2,000 後降為 3.0%。",
-            fee: "收 1.5% 海外手續費（接棒 10% 時淨賺 8.5%，滿額後淨賺 1.5%）。",
-            req: "2027/1/1–3/31。須開啟 LINE Pay 同意行銷資訊提供政策。",
-            exclude: "聯邦 7% 加碼設有每月全體 5 萬點總額上限，若額滿則只剩基本 3%。"
+            breakdown: "共用池未滿時單刷基準為 25.0%（LP 5%＋Visa 10%＋聯邦 7%＋基本 3%，優先先刷 DAWAY）；DAWAY 吃滿共用池 NT$2,000 後接棒享聯邦加碼 7%（上限 140 點，每月全體總額 5 萬點）＋國外基本 3% ＝ 10.0%。刷滿 NT$2,000 後降為 3.0%。",
+            fee: "收 1.5% 海外手續費（接棒 10.0% 淨賺 8.5%，滿額後淨賺 1.5%）。",
+            req: "2027/1/1–3/31。須開啟 LINE Pay「同意行銷資訊提供政策」。",
+            exclude: "若聯邦每月 5 萬點總額提前用完，亦降至 3.0%（淨 1.5%）。賴點卡購物第 2 棒僅 5%（淨 3.5%）低於實體 6%，故不列。"
           }
         },
         {
           id: "lp_daway_shop",
-          name: "LINE Pay × 永豐 DAWAY（購物）",
+          name: "LINE Pay × 永豐 DAWAY（旅遊購物）",
           shortSub: "旅遊購物合作店・DAISO／藥妝／服飾",
           channel: "lp_shop",
           defaultCapTwd: 5000,
           fee: 1.5,
           rules: {
-            breakdown: "Visa 3%（上限150點）＋ DAWAY 韓國加碼 2.5% ＋ DAWAY GO 1.5% ＋ 國外基本 2.5% ＝ 9.5%；刷滿 NT$5,000 後降為 4.0%（GO 1.5%＋基本 2.5%）。",
+            breakdown: "Visa 3%（上限 150 點）＋ DAWAY 韓國加碼 2.5% ＋ DAWAY GO 1.5% ＋ 國外基本 2.5% 無上限 ＝ 9.5%；刷滿 NT$5,000 後降為 4.0%（DAWAY GO 1.5%＋基本 2.5%）。",
             fee: "收 1.5% 海外手續費（額度內淨賺 8.0%，滿額後淨賺 2.5%）。",
-            req: "2027/1/1–3/31。須開啟 LINE Pay 同意行銷資訊提供政策。",
-            exclude: "僅限 LINE Pay 韓國旅遊購物合作清單店家（如 OLIVE YOUNG、DAISO、SPAO、樂天超市／百貨、新世界百貨等）。"
-          }
-        },
-        {
-          id: "esun_kuma",
-          name: "玉山熊本熊卡（韓國指定店）",
-          shortSub: "OLIVE YOUNG／樂天／現代／新世界免稅",
-          channel: "kuma",
-          defaultCapTwd: 6666,
-          fee: 1.5,
-          rules: {
-            breakdown: "韓國實體累積滿 NT$6,666 享 2.5% 無上限（1%+1.5%）＋ 指定韓店加碼 6%（上限400元）＝ 最高 8.5%；刷滿 NT$6,666 後降為 2.5%。",
-            fee: "收 1.5% 海外手續費（額度內淨賺 7.0%，滿額後淨賺 1.0%）。",
-            req: "2027/1/1–3/31。須完成「韓國實體 2.5%」與「指定韓店 6%」兩次登錄；限韓元實體刷一般卡（非日圓雙幣卡）。",
-            exclude: "設於百貨、車站或美食街內導致請款名稱無法辨識之櫃位，可能不計入 6% 加碼。"
+            req: "2027/1/1–3/31。須開啟 LINE Pay「同意行銷資訊提供政策」；限旅遊購物合作清單店家。",
+            exclude: "僅限 LINE Pay 韓國旅遊購物合作店家（如 OLIVE YOUNG、DAISO、SPAO、樂天超市／百貨、新世界百貨、免稅店等）。"
           }
         },
         {
@@ -1376,7 +1442,7 @@
           fee: 0,
           hasDateToggle: true,
           rules: {
-            breakdown: "連結國泰世華／將來／王道銀行帳戶掃 Zero Pay，享每週加碼 5% 全點（上限100點）＋免 1.5% 海外手續費；滿額或 1/4 起降為 0%（免手續費）。",
+            breakdown: "連結國泰世華／將來／王道銀行帳戶掃 Zero Pay，享每週加碼 5% 全點（上限 100 點）＋免 1.5% 海外手續費；滿額或 1/4 起降為 0%（免手續費）。",
             fee: "免收 1.5% 海外手續費（額度內實拿淨賺 5.0%）。",
             req: "限直接連結指定銀行帳戶扣款（不可綁信用卡）；本週期統計至 2027/01/03（消費優先順序，贈完為止）。",
             exclude: "1/4（一）起活動待公告，系統於 1/4 自動降檔；若當天官方公告續辦，可於上方手動開啟續辦開關。"
@@ -1390,39 +1456,67 @@
           defaultCapTwd: 4000,
           fee: 0,
           rules: {
-            breakdown: "韓國 TWQR 合作店享 5% OPENPOINT（每帳號上限200點，全活動總上限24萬點）＋免 1.5% 海外手續費；刷滿 NT$4,000 後降為 0%（免手續費）。",
+            breakdown: "韓國 TWQR 合作店享 5% OPENPOINT（每帳號上限 200 點，全活動總上限 24 萬點）＋免 1.5% 海外手續費；刷滿 NT$4,000 後降為 0%（免手續費）。",
             fee: "免收 1.5% 海外手續費（額度內實拿淨賺 5.0%）。",
             req: "效期至 2027/1/31。限使用 icash Pay 帳戶餘額或連結指定銀行帳戶付款。",
             exclude: "不可綁定信用卡；限支援 TWQR 之店家（CU/GS25/7-11/emart24、DAISO、EDIYA、COMPOSE、免稅店等）。"
           }
         },
         {
+          id: "ctbc_uniopen",
+          name: "中信 uniopen 聯名卡（實體 #1）",
+          shortSub: "免領券免換匯・全球國外實體 6% OPENPOINT",
+          channel: "card",
+          defaultCapTwd: 13333,
+          fee: 1.5,
+          rules: {
+            breakdown: "國外一般 2% 無上限 ＋ 國外實體 1% 無上限 ＋ 國外實體加碼 3%（每月上限 400 點）＝ 6.0% OPENPOINT；刷滿 NT$13,333／月後降為 3.0% 無上限。",
+            fee: "收 1.5% 海外手續費（額度內淨賺 4.5%，滿額後仍淨賺 1.5%）。",
+            req: "2027/1/1–6/30；免領券、免切換、免換匯，全球國外實體商店皆適用（國外線上僅 2% 無上限）。",
+            exclude: "額外加碼：新羅免稅店事前註冊啟用 Mastercard Travel Rewards 韓國季度優惠，可疊加至最高 16%。"
+          }
+        },
+        {
+          id: "obank_cama",
+          name: "王道 cama café 簽帳金融卡（實體 #2）",
+          shortSub: "台幣直接圈存免換匯・月封頂 3 萬（須搶登錄）",
+          channel: "card",
+          defaultCapTwd: 30000,
+          fee: 1.5,
+          cardWarn: "必看防雷：2027/01/05（二）14:00 搶登錄（月限 5,000 名）｜海外退稅視同退貨會扣回回饋，百貨／超市／OLIVE YOUNG／SPAO 辦退稅請改刷中信 uniopen 或永豐幣倍｜限實體刷卡、確認台幣餘額足夠。",
+          rules: {
+            breakdown: "海外基本 1% 無上限 ＋「海外購物是王道」登錄加碼 5%（每月上限 NT$1,500）＝ 6.0%；刷滿 NT$30,000／月後降為 1.0%（倒虧）。原 cama café 聯名卡海外 4% 標示至 2026/12/31，2027 未確定延續暫不計入。",
+            fee: "收 1.5% 海外手續費（額度內淨賺 4.5%，滿額或未搶到登錄為淨 -0.5% 倒虧）。",
+            req: "2027/1/1–3/31，須於 2027/01/05（二）14:00 搶登錄（月限 5,000 名）；台幣直接圈存扣款免換匯，行前須確認王道台幣帳戶餘額足夠。",
+            exclude: "1) 海外退稅交易視同退貨會扣回回饋金，至百貨、超市、OLIVE YOUNG、SPAO 辦退稅請改刷中信 uniopen 或永豐幣倍。2) 限實體刷卡，不可綁定行動支付。"
+          }
+        },
+        {
           id: "sinopac_currency",
-          name: "永豐幣倍卡（大戶實體主力）",
-          shortSub: "大戶等級解鎖・全韓國一般實體通吃",
+          name: "永豐幣倍卡（大戶・實體 #3）",
+          shortSub: "大戶免拚門檻・美金結付（排王道之後）",
           channel: "card",
           defaultCapTwd: 20000,
           fee: 1.5,
           rules: {
-            breakdown: "國外基本 2% 無上限 ＋ 海外實體／指定旅遊精選加碼 4%（每帳單期上限800元）＝ 6.0%；刷滿 NT$20,000 後降為 2.0%。",
+            breakdown: "國外基本 2% 無上限（美金）＋ 海外實體精選加碼 4%（台幣，每帳單期上限 NT$800）＝ 6.0%；刷滿 NT$20,000／帳單週期後降為 2.0%。",
             fee: "收 1.5% 海外手續費（額度內淨賺 4.5%，滿額後淨賺 0.5%）。",
-            req: "2027/1/1–6/30。當月 DAWHO 大戶等級免拚資產門檻，但須確認已設定永豐台幣＋外幣帳戶自扣與電子帳單。",
-            exclude: "限實體店刷卡或指定旅遊／精選網購，現場結帳務必選韓幣（KRW）。"
+            req: "2027/1/1–6/30；DAWHO 大戶等級免拚資產門檻，但須設定永豐台幣＋外幣帳戶自扣與電子帳單。",
+            exclude: "須美金結付與換匯（外幣帳戶不足時自動依銀行即期賣匯扣款），故排在王道 cama 之後；現場結帳一律選韓幣（KRW）。"
           }
         },
         {
-          id: "ctbc_uniopen",
-          name: "中信 uniopen 聯名卡",
-          shortSub: "2027 新制 6%・上限暫設去年（可手動改）",
-          channel: "card",
-          defaultCapTwd: 6250,
+          id: "esun_kuma",
+          name: "玉山熊本熊卡（指定韓店・實體 #4）",
+          shortSub: "僅計指定店 6%（不含滿 6,666 之 2.5%）",
+          channel: "kuma",
+          defaultCapTwd: 6667,
           fee: 1.5,
-          editableCap: true,
           rules: {
-            breakdown: "2027/1/1–6/30 百貨端搶先公告國外最高 6% OPENPOINT；每月封頂金額待中信官網正式公布，暫沿用去年 NT$6,250，刷滿暫估降為 2.0%。",
-            fee: "收 1.5% 海外手續費（額度內淨賺 4.5%，滿額後淨賺 0.5%）。",
-            req: "1/1 出發前請核對中信官網最新條款（確認是否須登錄／領券或限實體消費），並可於本頁直接更新封頂上限。",
-            exclude: "在官網細則未完整公布前，建議排在永豐幣倍卡之後接棒使用。"
+            breakdown: "僅計算指定韓國商店加碼 6.0%（每期上限 NT$400，與台／日指定店共用上限），不計入須累積滿 NT$6,666 才觸發的 2.5%；刷滿 NT$6,667 後降為 1.0%（若真的刷滿 NT$6,666 且另有完成 2.5% 登錄才會額外解鎖）。",
+            fee: "收 1.5% 海外手續費（額度內淨賺 4.5%，滿額後淨 -0.5% 倒虧）。",
+            req: "2027/1/1–3/31；須登錄指定商店活動，限韓元實體刷「一般卡」（非日圓雙幣卡）。",
+            exclude: "僅限 OLIVE YOUNG、樂天百貨／樂天超市、現代百貨、新世界免稅店、T-money 等指定店；百貨／車站／美食街內櫃位請款名稱若無法辨識，可能不計入 6%，故排在所有 6% 實體卡最後。"
           }
         }
       ];
@@ -1736,20 +1830,6 @@
             isDowngraded = true;
             activeRemain = 0;
           }
-        } else if (method.id === "esun_kuma") {
-          if (used < cap) {
-            nominal = 8.5;
-            net = 7.0;
-            tierLabel = "第 1 階・指定韓店 8.5%";
-            nextTierHint = "刷滿後降 2.5%（淨 1.0%）";
-          } else {
-            nominal = 2.5;
-            net = 1.0;
-            tierLabel = "已滿額・降檔";
-            nextTierHint = "已達 6% 上限（剩 2.5% 無上限）";
-            isDowngraded = true;
-            activeRemain = 0;
-          }
         } else if (method.id === "pxpay_zeropay") {
           const expired = isPxpayDateExpired() && !state.pxpayForceActive;
           if (expired) {
@@ -1786,11 +1866,39 @@
             isDowngraded = true;
             activeRemain = 0;
           }
+        } else if (method.id === "ctbc_uniopen") {
+          if (used < cap) {
+            nominal = 6.0;
+            net = 4.5;
+            tierLabel = "實體第 1 順位・免切換免換匯";
+            nextTierHint = "刷滿後降 3.0% 無上限（淨 1.5%）";
+          } else {
+            nominal = 3.0;
+            net = 1.5;
+            tierLabel = "已滿額・降檔 3.0% 無上限";
+            nextTierHint = "已達 3% 加碼上限（剩 3% 無上限）";
+            isDowngraded = true;
+            activeRemain = 0;
+          }
+        } else if (method.id === "obank_cama") {
+          if (used < cap) {
+            nominal = 6.0;
+            net = 4.5;
+            tierLabel = "實體第 2 順位・1/5 搶登錄＋勿退稅";
+            nextTierHint = "刷滿後降 1.0%（淨 -0.5% 倒虧）";
+          } else {
+            nominal = 1.0;
+            net = -0.5;
+            tierLabel = "已滿額・降檔倒虧";
+            nextTierHint = "已達 5% 上限（剩 1% 扣手續費倒虧）";
+            isDowngraded = true;
+            activeRemain = 0;
+          }
         } else if (method.id === "sinopac_currency") {
           if (used < cap) {
             nominal = 6.0;
             net = 4.5;
-            tierLabel = "第 1 階・大戶實體 6%";
+            tierLabel = "實體第 3 順位・大戶美金結付";
             nextTierHint = "刷滿後降 2.0%（淨 0.5%）";
           } else {
             nominal = 2.0;
@@ -1800,17 +1908,17 @@
             isDowngraded = true;
             activeRemain = 0;
           }
-        } else if (method.id === "ctbc_uniopen") {
+        } else if (method.id === "esun_kuma") {
           if (used < cap) {
             nominal = 6.0;
             net = 4.5;
-            tierLabel = "2027 新制 6%（暫定上限）";
-            nextTierHint = "滿額暫估降 2.0%（淨 0.5%）";
+            tierLabel = "實體第 4 順位・僅計指定韓店 6%";
+            nextTierHint = "刷滿後降 1.0%（淨 -0.5%，滿 6,666 另有登錄才解鎖 2.5%）";
           } else {
-            nominal = 2.0;
-            net = 0.5;
-            tierLabel = "已滿暫定額度";
-            nextTierHint = "官網公告新上限後可手動調高";
+            nominal = 1.0;
+            net = -0.5;
+            tierLabel = "已達 6% 上限・降檔";
+            nextTierHint = "若刷滿 NT$6,666 且另有 2.5% 登錄才會額外解鎖";
             isDowngraded = true;
             activeRemain = 0;
           }
@@ -1835,10 +1943,9 @@
         return list.slice().sort(function (a, b) {
           if (b.net !== a.net) return b.net - a.net;
           if (b.nominal !== a.nominal) return b.nominal - a.nominal;
-          if (a.method.id === "sinopac_currency" && b.method.id === "ctbc_uniopen") return -1;
-          if (b.method.id === "sinopac_currency" && a.method.id === "ctbc_uniopen") return 1;
-          if (a.method.id === "pxpay_zeropay" && b.method.id === "icash_twqr") return -1;
-          if (b.method.id === "pxpay_zeropay" && a.method.id === "icash_twqr") return 1;
+          const pa = PRIORITY_ORDER[a.method.id] || 99;
+          const pb = PRIORITY_ORDER[b.method.id] || 99;
+          if (pa !== pb) return pa - pb;
           return b.activeRemain - a.activeRemain;
         });
       }
@@ -2167,7 +2274,7 @@
           : fmtPct(ev.nominal);
         const netText = m.fee === 0
           ? "實拿 " + fmtPct(ev.net)
-          : "扣 1.5% 淨 " + fmtPct(ev.net);
+          : ("扣 1.5% 淨 " + fmtPct(ev.net) + (ev.net < 0 ? "（倒虧）" : ""));
 
         const remainText = ev.isDowngraded
           ? ev.tierLabel
@@ -2208,6 +2315,7 @@
               '<span>已刷 NT$' + fmtInt(ev.used) + ' / ' + fmtInt(ev.cap) + '（' + ev.pctUsed + '%）</span>' +
               '<span class="' + remainCls + '">' + remainText + '</span>' +
             '</div>' +
+            (m.cardWarn ? '<div class="card-warn-note">' + escHtml(m.cardWarn) + '</div>' : '') +
             overHtml +
           '</article>'
         );
@@ -2257,6 +2365,24 @@
         };
       }
 
+      function parseKrwClean(raw) {
+        const digits = String(raw || "").replace(/[^0-9]/g, "");
+        return digits ? (parseInt(digits, 10) || 0) : 0;
+      }
+
+      function updateEstTwdPreview(estKrw) {
+        const el = document.getElementById("estTwdPreview");
+        if (!el) return;
+        if (estKrw > 0) {
+          const twd = Math.round(estKrw / state.rate);
+          el.textContent = "≈ NT$" + fmtInt(twd);
+          el.classList.add("has-val");
+        } else {
+          el.textContent = "≈ NT$0";
+          el.classList.remove("has-val");
+        }
+      }
+
       function renderStoreView() {
         if (!isAuthed) return;
         const isCustom = state.storeMode === "custom";
@@ -2276,8 +2402,9 @@
           noteBox.style.display = "none";
         }
 
-        const estKrw = Number(document.getElementById("estKrwInput").value) || 0;
+        const estKrw = parseKrwClean(document.getElementById("estKrwInput").value);
         const estTwd = estKrw > 0 ? estKrw / state.rate : 0;
+        updateEstTwdPreview(estKrw);
 
         const eligible = METHODS.filter(function (m) {
           return ctx.channels.indexOf(m.channel) !== -1;
@@ -2363,6 +2490,9 @@
         }
 
         const specialBar = document.getElementById("detailSpecialBar");
+        specialBar.style.background = "";
+        specialBar.style.borderColor = "";
+        specialBar.style.color = "";
         if (method.editableCap) {
           specialBar.style.display = "flex";
           specialBar.innerHTML =
@@ -2376,6 +2506,12 @@
             '<button id="togglePxpayBtn" class="btn ' + (state.pxpayForceActive ? 'btn-primary' : 'btn-outline') + '" type="button" style="padding:0.32rem 0.65rem;">' +
               (state.pxpayForceActive ? "已手動開啟 1/4 續辦 5%" : "1/4 若續辦點此手動開啟") +
             '</button>';
+        } else if (method.cardWarn) {
+          specialBar.style.display = "flex";
+          specialBar.style.background = "var(--warn-bg)";
+          specialBar.style.borderColor = "var(--warn-border)";
+          specialBar.style.color = "#92400e";
+          specialBar.innerHTML = '<span>' + escHtml(method.cardWarn) + '</span>';
         } else {
           specialBar.style.display = "none";
           specialBar.innerHTML = "";
@@ -2627,7 +2763,11 @@
         renderStoreView();
       });
 
-      document.getElementById("estKrwInput").addEventListener("input", function () { renderStoreView(); });
+      document.getElementById("estKrwInput").addEventListener("input", function (e) {
+        const clean = e.target.value.replace(/[^0-9]/g, "");
+        if (e.target.value !== clean) e.target.value = clean;
+        renderStoreView();
+      });
       document.getElementById("clearEstBtn").addEventListener("click", function () {
         document.getElementById("estKrwInput").value = "";
         renderStoreView();
@@ -2638,7 +2778,7 @@
         if (!card) return;
         const methodId = card.getAttribute("data-method-id");
         const ctx = getActiveStoreContext();
-        const estKrw = Number(document.getElementById("estKrwInput").value) || 0;
+        const estKrw = parseKrwClean(document.getElementById("estKrwInput").value);
         openMethodDetail(methodId, ctx.name, estKrw);
       });
 
