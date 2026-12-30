@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>2027 釜山跨年・韓國付款回饋速查與額度追蹤</title>
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --card: #ffffff;
+      --card-sub: #faf9f6;
+      --text: #182230;
+      --text-sub: #475569;
+      --muted: #64748b;
+      --primary: #1b4965;
+      --primary-soft: #eef5f9;
+      --meiji: #b45309;
+      --meiji-soft: #fdf8ef;
+      --meiji-border: #f0cfa0;
+      --border: #e5e7eb;
+      --warn-bg: #fdf8ef;
+      --warn-border: #f0cfa0;
+      --warn-text: #b45309;
+      --ok-bg: #e7f6ef;
+      --ok-text: #0f5c41;
+      --danger-bg: #fceeee;
+      --danger-text: #9b2226;
+      --radius: 16px;
+    }
+
+    html {
+      font-size: 20px;
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* 頁首 */
+    .site-header {
+      background: linear-gradient(135deg, #102536, #1b4965, #2b6e91);
+      color: #ffffff;
+      padding: 0.85rem 0.85rem 0.95rem;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .header-sub {
+      margin: 0.18rem 0 0;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.36rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* 嵌入模式 (?embed=1) */
+    html.embed-mode .site-header {
+      display: none;
+    }
+
+    html.embed-mode .container {
+      padding: 0.35rem 0.4rem 0.9rem;
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.75rem 0.7rem 2.2rem;
+    }
+
+    /* 身份入口選擇卡（未選身份時顯示） */
+    .gate-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 0.95rem;
+      margin-bottom: 0.8rem;
+      text-align: center;
+    }
+
+    .gate-title {
+      margin: 0 0 0.35rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .gate-desc {
+      margin: 0 0 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    .gate-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .gate-btn {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 14px;
+      padding: 0.75rem 0.6rem;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .gate-btn.meiji {
+      border-color: var(--meiji);
+      background: var(--meiji-soft);
+      color: #92400e;
+    }
+
+    /* 身份切換條（進入後顯示於最上方） */
+    .user-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .user-bar.is-qq {
+      border-left: 5px solid var(--primary);
+    }
+
+    .user-bar.is-mj {
+      border-left: 5px solid var(--meiji);
+    }
+
+    .user-bar-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .user-badge {
+      display: inline-block;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .user-badge.qq {
+      background: var(--primary);
+    }
+
+    .user-badge.mj {
+      background: var(--meiji);
+    }
+
+    .user-switch-seg {
+      display: inline-flex;
+      background: var(--card-sub);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.16rem;
+      gap: 0.16rem;
+    }
+
+    .user-switch-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .user-switch-btn.active-qq {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .user-switch-btn.active-mj {
+      background: var(--meiji);
+      color: #ffffff;
+    }
+
+    /* 頂部主頁籤 + 同步狀態 */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+
+    .main-tabs {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.2rem;
+      gap: 0.2rem;
+      flex: 1 1 auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 0.48rem 0.6rem;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 0.42rem 0.72rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .sync-pill.synced {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: #bfe4d3;
+    }
+
+    .sync-pill.pending {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .sync-pill.error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: #f0c2c4;
+    }
+
+    /* 共用卡片 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.82rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      margin: 0 0 0.55rem;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .sub-note {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* 設定抽屜 */
+    .drawer {
+      display: none;
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 0.82rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .drawer.open {
+      display: block;
+    }
+
+    .form-row {
+      margin-bottom: 0.6rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 0.25rem;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--card-sub);
+      font-family: inherit;
+    }
+
+    .input:focus,
+    .select:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+      background: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 0.5rem 0.78rem;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--text-sub);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #f0c2c4;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* 提醒區塊 */
+    .tip-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.86rem;
+      margin-top: 0.55rem;
+      line-height: 1.52;
+    }
+
+    .tip-box strong {
+      color: #92400e;
+    }
+
+    .global-tip {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: var(--radius);
+      padding: 0.6rem 0.78rem;
+      font-size: 0.86rem;
+      margin-bottom: 0.7rem;
+      line-height: 1.52;
+    }
+
+    /* 選店模式切換 */
+    .seg-toggle {
+      display: inline-flex;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.18rem;
+      gap: 0.18rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 0.34rem 0.68rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .channel-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .chip-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.34rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: var(--card-sub);
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      font-family: inherit;
+    }
+
+    .chip-check.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .inline-2col {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.45rem;
+      align-items: center;
+      margin-top: 0.55rem;
+    }
+
+    /* 排行榜與總覽卡片 */
+    .rank-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .method-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.78rem 0.82rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .method-card:hover {
+      border-color: var(--primary);
+    }
+
+    .method-card:active {
+      transform: scale(0.995);
+    }
+
+    .method-card.top-pick {
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+    }
+
+    .method-card.is-full {
+      background: var(--card-sub);
+      border-color: #e2e0da;
+      opacity: 0.9;
+    }
+
+    .mc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .mc-left {
+      min-width: 0;
+    }
+
+    .mc-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .rank-num {
+      display: inline-block;
+      padding: 0.08rem 0.45rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .rank-num.muted {
+      background: #64748b;
+    }
+
+    .mc-sub {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      margin-top: 0.2rem;
+    }
+
+    .rate-box-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .rate-main {
+      display: inline-block;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      white-space: nowrap;
+    }
+
+    .rate-main.low {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .rate-net {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 0.14rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e5eaf0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.48rem 0 0.35rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .progress-fill.warn {
+      background: #d97706;
+    }
+
+    .progress-fill.full {
+      background: var(--danger-text);
+    }
+
+    .mc-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    .remain-ok {
+      font-weight: 800;
+      color: var(--ok-text);
+    }
+
+    .remain-warn {
+      font-weight: 800;
+      color: var(--warn-text);
+    }
+
+    .remain-full {
+      font-weight: 800;
+      color: var(--danger-text);
+    }
+
+    .over-alert {
+      margin-top: 0.42rem;
+      padding: 0.42rem 0.6rem;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* 標籤 */
+    .tag {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .tag-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .tag-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .tag-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    /* 視角 3：單卡累計頁 */
+    .detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .detail-title {
+      margin: 0.15rem 0 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin: 0.58rem 0;
+    }
+
+    .kpi-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.55rem 0.65rem;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 0.12rem;
+    }
+
+    .amount-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.45rem;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .conv-preview {
+      font-size: 0.84rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin: -0.22rem 0 0.55rem;
+    }
+
+    /* 紀錄清單 */
+    .log-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .log-item {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.58rem 0.68rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .log-main {
+      min-width: 0;
+    }
+
+    .log-store {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .log-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.12rem;
+    }
+
+    .log-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .log-amt {
+      text-align: right;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .log-amt small {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* 合作店家按鈕牆 */
+    .cat-group {
+      margin-bottom: 0.6rem;
+    }
+
+    .cat-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .store-wall {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .store-chip {
+      border: 1px solid #cbd5e1;
+      background: var(--card-sub);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.32rem 0.62rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .store-chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* 條款列表 */
+    .rule-dl {
+      display: grid;
+      grid-template-columns: 4.8rem minmax(0, 1fr);
+      gap: 0.4rem 0.55rem;
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-sub);
+    }
+
+    .rule-dl dt {
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .rule-dl dd {
+      margin: 0;
+    }
+
+    .special-bar {
+      background: var(--primary-soft);
+      border: 1px solid #c9dfec;
+      border-radius: 12px;
+      padding: 0.58rem 0.7rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1rem;
+      transform: translateX(-50%) translateY(120%);
+      background: #182230;
+      color: #ffffff;
+      padding: 0.52rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 999;
+      transition: transform 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-meta {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="header-title">韓國付款 5%+ 速查・額度追蹤</h1>
+        <p class="header-sub">2027/01/01–01/04 釜山專用（全全／明治各自獨立紀錄・滿額自動跳檔）</p>
+      </div>
+      <a class="back-btn" href="./busan.html">← 回行程</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 初次選擇身份（與行程頁共用同一支手機記憶） -->
+    <section id="identityGate" class="gate-card" style="display:none;">
+      <h2 class="gate-title">請先選擇你的身份</h2>
+      <p class="gate-desc">全全與明治各自獨立計算刷卡額度與消費明細，互不影響。</p>
+      <div class="gate-btn-row">
+        <button type="button" class="gate-btn" data-select-user="全全">我是 全全</button>
+        <button type="button" class="gate-btn meiji" data-select-user="明治">我是 明治</button>
+      </div>
+    </section>
+
+    <!-- 選完身份後顯示的主內容 -->
+    <div id="appBody" style="display:none;">
+      <!-- 獨立身份顯示與一鍵切換列 -->
+      <section id="userBar" class="user-bar">
+        <div class="user-bar-label">
+          <span id="userBadge" class="user-badge qq">全全</span>
+          <span>個人額度（獨立不互通）</span>
+        </div>
+        <div class="user-switch-seg" role="group" aria-label="切換使用者">
+          <button type="button" class="user-switch-btn" data-switch-user="全全">全全</button>
+          <button type="button" class="user-switch-btn" data-switch-user="明治">明治</button>
+        </div>
+      </section>
+
+      <!-- 主導覽 + 雲端狀態 -->
+      <div class="nav-bar">
+        <div class="main-tabs" role="tablist">
+          <button id="tabStore" class="tab-btn active" type="button">選商店算回饋</button>
+          <button id="tabCards" class="tab-btn" type="button">支付與額度</button>
+        </div>
+        <button id="syncToggleBtn" class="sync-pill" type="button">本機模式・設定</button>
+      </div>
+
+      <!-- 收合式設定與雲端同步抽屜 -->
+      <section id="settingsDrawer" class="drawer" aria-label="設定與雲端同步">
+        <div class="card-title">
+          <span>匯率與 Google Sheet（PayLogs）同步</span>
+          <button id="closeDrawerBtn" class="btn btn-outline" type="button" style="padding:0.24rem 0.6rem;">收合</button>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="rateInput">參考匯率（1 TWD = 多少 KRW）</label>
+          <input id="rateInput" class="input" type="number" step="0.1" min="20" max="60" inputmode="decimal" />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="gasUrlInput">GAS Web App 網址（已自動帶入，與釜山拆單共用）</label>
+          <input id="gasUrlInput" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="gasPassInput">後端存取密碼（與行程拆單自動共用，僅存本機）</label>
+          <input id="gasPassInput" class="input" type="password" placeholder="輸入與 GAS 相同的 SECRET_PASS" autocomplete="off" />
+        </div>
+
+        <div class="btn-row">
+          <button id="saveSettingsBtn" class="btn btn-primary" type="button">儲存設定並拉回同步</button>
+          <button id="pullCloudBtn" class="btn btn-soft" type="button">從雲端拉回</button>
+          <button id="retryPendingBtn" class="btn btn-outline" type="button">補傳待同步</button>
+          <button id="copyTsvBtn" class="btn btn-outline" type="button">複製 TSV 貼入 Sheet</button>
+          <button id="clearAllBtn" class="btn btn-danger" type="button">歸零目前身份全部紀錄</button>
+        </div>
+        <div id="syncMsg" class="sub-note" style="margin-top:0.5rem;"></div>
+      </section>
+
+      <div class="global-tip">
+        <strong>防雷：</strong>實體刷卡一律選 <strong>韓幣（KRW）</strong>避開 DCC｜滿 <strong>₩15,000</strong> 記得退稅｜熊本熊須雙登錄、LINE Pay 須開同意行銷｜全支付 5% 僅至 <strong>1/3</strong>。
+      </div>
+
+      <!-- ==================== 視角 1：選商店算回饋 ==================== -->
+      <section id="viewStore" class="view-panel active">
+        <div class="card">
+          <div class="seg-toggle" role="group" aria-label="選店模式">
+            <button id="modePresetBtn" class="seg-btn active" type="button">分類選大商店</button>
+            <button id="modeCustomBtn" class="seg-btn" type="button">自行輸入店家</button>
+          </div>
+
+          <!-- 分類下拉 -->
+          <div id="presetStoreArea">
+            <label class="form-label" for="storeSelect">選擇商店（6 大分類）</label>
+            <select id="storeSelect" class="select"></select>
+          </div>
+
+          <!-- 自訂輸入 -->
+          <div id="customStoreArea" style="display:none;">
+            <label class="form-label" for="customStoreInput">輸入店家名稱</label>
+            <input id="customStoreInput" class="input" type="text" placeholder="例如：味贊王鹽烤肉、廣安里咖啡廳" />
+            <div class="form-label" style="margin-top:0.5rem;">勾選現場支援的付款方式：</div>
+            <div id="customChannelChips" class="channel-chips"></div>
+          </div>
+
+          <!-- 選填本筆金額試算超額 -->
+          <div class="inline-2col">
+            <input id="estKrwInput" class="input" type="number" min="0" step="100" inputmode="numeric" placeholder="選填：預計消費韓幣 ₩（自動檢查是否超額）" />
+            <button id="clearEstBtn" class="btn btn-outline" type="button">清除</button>
+          </div>
+
+          <div id="storeNoteBox" class="tip-box" style="display:none;"></div>
+        </div>
+
+        <div class="card-title" style="margin:0.2rem 0 0.5rem;">
+          <span id="rankHeading">最高回饋排序（扣手續費實拿淨回饋）</span>
+          <span class="sub-note">點卡片直接記帳</span>
+        </div>
+        <div id="storeRankList" class="rank-stack"></div>
+      </section>
+
+      <!-- ==================== 視角 2：支付與額度總覽 ==================== -->
+      <section id="viewCards" class="view-panel">
+        <div class="card-title" style="margin:0.1rem 0 0.55rem;">
+          <span id="cardsOverviewTitle">5% 以上支付與剩餘額度（最高 % 優先）</span>
+          <span class="sub-note">點卡片記帳＆看合作店</span>
+        </div>
+        <div id="cardsOverviewList" class="rank-stack"></div>
+      </section>
+
+      <!-- ==================== 視角 3：單卡累計頁＆合作店家 ==================== -->
+      <section id="viewDetail" class="view-panel">
+        <div class="detail-head">
+          <button id="detailBackBtn" class="btn btn-outline" type="button">← 返回</button>
+          <span id="detailTierTag" class="tag tag-ok"></span>
+        </div>
+
+        <div class="card">
+          <h2 id="detailName" class="detail-title"></h2>
+          <div id="detailSub" class="sub-note" style="margin-top:0.18rem;"></div>
+
+          <div class="progress-track" style="height:12px; margin-top:0.65rem;">
+            <div id="detailProgressFill" class="progress-fill" style="width:0%"></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">已累計 / 封頂上限</div>
+              <div id="detailUsedText" class="kpi-val"></div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">剩餘可刷額度</div>
+              <div id="detailRemainText" class="kpi-val"></div>
+            </div>
+          </div>
+
+          <!-- 特定卡片專屬控制（中信 uniopen 改上限 / 全支付 1/4 續辦開關） -->
+          <div id="detailSpecialBar" class="special-bar" style="display:none;"></div>
+
+          <!-- 記帳輸入表單 -->
+          <div style="border-top:1px solid var(--border); padding-top:0.68rem; margin-top:0.58rem;">
+            <div id="addLogHeading" class="form-label">新增消費紀錄（自動累計並背景同步）</div>
+            <div class="amount-row">
+              <div class="seg-toggle" style="margin:0;">
+                <button id="logUnitKrw" class="seg-btn active" type="button">₩ 韓幣</button>
+                <button id="logUnitTwd" class="seg-btn" type="button">NT$</button>
+              </div>
+              <input id="logAmtInput" class="input" type="number" min="0" step="any" inputmode="decimal" placeholder="輸入消費金額" />
+            </div>
+            <div id="logConvPreview" class="conv-preview"></div>
+
+            <div class="form-row">
+              <input id="logStoreInput" class="input" type="text" placeholder="店家名稱（選填，從選店頁進入會自動帶入）" />
+            </div>
+            <div class="form-row">
+              <input id="logNoteInput" class="input" type="text" placeholder="備註（選填，例如：伴手禮、晚餐）" />
+            </div>
+
+            <div class="btn-row">
+              <button id="addLogBtn" class="btn btn-primary" type="button" style="flex:1;">+ 累加這筆消費</button>
+              <button id="clearMethodBtn" class="btn btn-danger" type="button">歸零此卡</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 消費明細 -->
+        <div class="card">
+          <div class="card-title">
+            <span id="detailLogHeading">此支付方式消費明細</span>
+            <span id="detailLogCount" class="sub-note"></span>
+          </div>
+          <ul id="detailLogList" class="log-list"></ul>
+        </div>
+
+        <!-- 合作店家清單（反向查詢） -->
+        <div class="card">
+          <div class="card-title">
+            <span>適用／合作店家清單</span>
+            <span class="sub-note">點店名可回選店頁比價</span>
+          </div>
+          <div id="detailPartnerStores"></div>
+        </div>
+
+        <!-- 回饋階梯與防雷 -->
+        <div class="card">
+          <div class="card-title">
+            <span>回饋階梯與防雷條款</span>
+          </div>
+          <dl id="detailRuleDl" class="rule-dl"></dl>
+        </div>
+      </section>
+
+      <p class="footer-meta">
+        2027 Q1 舊戶基準｜全全與明治資料獨立分開儲存，連網自動同步至 Google Sheet（PayLogs）
+      </p>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      // ============================================================
+      // 共用常數（與 busan.html 同步密碼、身份與預設 GAS 網址）
+      // ============================================================
+      const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxnsKpDWHeII6uEX8janWAr5uMJXDPLpj-8uxXPPVNVnfBZiTPkt-jlnrpiGZjc1pRdfg/exec";
+      const LEDGER_PASS_KEY = "busan_ledger_pass";
+      const LEDGER_ME_KEY = "busan_ledger_me";
+      const FX_CACHE_KEY = "busan_live_fx_v1";
+      const STATE_KEY_PREFIX = "busan_pay_2027_state_v2_";
+      const GAS_KEY = "busan_pay_2027_gas_v1";
+      const MEMBERS = ["全全", "明治"];
+      const DEFAULT_RATE = 40.4;
+
+      // ============================================================
+      // 網址參數處理（?embed=1、?pass=...、?user=全全|明治）
+      // ============================================================
+      const urlParams = new URLSearchParams(window.location.search);
+      const IS_EMBED = urlParams.get("embed") === "1";
+      if (IS_EMBED) {
+        document.documentElement.classList.add("embed-mode");
+      }
+
+      // 若透過 ?pass=... 開啟，立即存入共用密碼並從網址列清除
+      (function handleMagicParams() {
+        let dirty = false;
+        const passFromUrl = (urlParams.get("pass") || "").trim();
+        if (passFromUrl) {
+          try { localStorage.setItem(LEDGER_PASS_KEY, passFromUrl); } catch (e) {}
+          urlParams.delete("pass");
+          dirty = true;
+        }
+        const userFromUrl = (urlParams.get("user") || "").trim();
+        if (MEMBERS.indexOf(userFromUrl) !== -1) {
+          try { localStorage.setItem(LEDGER_ME_KEY, userFromUrl); } catch (e) {}
+          urlParams.delete("user");
+          dirty = true;
+        }
+        if (dirty) {
+          try {
+            const remaining = urlParams.toString();
+            const cleanUrl = window.location.pathname + (remaining ? "?" + remaining : "") + window.location.hash;
+            window.history.replaceState({}, document.title, cleanUrl);
+          } catch (e) {}
+        }
+      })();
+
+      function postEmbedHeight() {
+        if (!IS_EMBED || window.parent === window) return;
+        const h = Math.ceil(document.documentElement.scrollHeight);
+        try {
+          window.parent.postMessage({ type: "PAY_EMBED_HEIGHT", height: h }, "*");
+        } catch (e) {}
+      }
+
+      function getSharedLiveRate() {
+        try {
+          const raw = localStorage.getItem(FX_CACHE_KEY);
+          if (!raw) return DEFAULT_RATE;
+          const obj = JSON.parse(raw);
+          if (obj && isFinite(obj.ratePerKrw) && obj.ratePerKrw > 0.005 && obj.ratePerKrw < 0.2) {
+            const krwPerTwd = Math.round((1 / obj.ratePerKrw) * 10) / 10;
+            if (krwPerTwd >= 20 && krwPerTwd <= 60) return krwPerTwd;
+          }
+        } catch (e) {}
+        return DEFAULT_RATE;
+      }
+
+      function getOwnerPrefix(user) {
+        return user === "明治" ? "pay_mj_" : "pay_qq_";
+      }
+
+      function inferOwnerFromRow(r) {
+        const explicit = String((r && (r.owner || r.user)) || "").trim();
+        if (MEMBERS.indexOf(explicit) !== -1) return explicit;
+        const id = String((r && r.id) || "");
+        if (id.indexOf("pay_qq_") === 0) return "全全";
+        if (id.indexOf("pay_mj_") === 0) return "明治";
+        return "";
+      }
+
+      // ============================================================
+      // 6 大分類商店清冊（合併超商超市、合併大創百貨免稅）
+      // channels: lp_eat | lp_shop | kuma | zeropay | twqr | card
+      // ============================================================
+      const STORE_GROUPS = [
+        {
+          category: "超商／超市",
+          stores: [
+            { id: "711", name: "7-Eleven", channels: ["lp_eat", "twqr", "zeropay", "card"] },
+            { id: "cu", name: "CU 便利商店", channels: ["lp_eat", "twqr", "zeropay", "card"] },
+            { id: "emart24", name: "emart24", channels: ["lp_eat", "twqr", "zeropay", "card"] },
+            { id: "gs25", name: "GS25", channels: ["twqr", "zeropay", "card"], note: "注意：GS25 不在 LINE Pay 吃喝合作名單內，建議改用全支付（1/3前）或 icash Pay（免手續費 5%）。" },
+            { id: "lottemart", name: "樂天超市（LOTTE Mart）", channels: ["lp_shop", "kuma", "card"], note: "滿 ₩15,000 記得出示護照現場或機場退稅，可與刷卡回饋疊加。" },
+            { id: "emart", name: "E-Mart 易買得／一般超市", channels: ["zeropay", "card"], note: "E-Mart 門峴店現場掃碼若不支援 Zero Pay，直接刷永豐幣倍卡（6%）。" }
+          ]
+        },
+        {
+          category: "大創／百貨／免稅店",
+          stores: [
+            { id: "daiso", name: "DAISO 大創", channels: ["lp_shop", "twqr", "card"], note: "2027 Q1 大創已納入 LINE Pay 旅遊購物（DAWAY 9.5%）；刷滿後改用 icash Pay TWQR 免手續費 5%。" },
+            { id: "lottedept", name: "樂天百貨", channels: ["lp_shop", "kuma", "card"], note: "百貨內部分獨立餐飲或櫃位若請款名稱非樂天百貨，熊本熊 6% 可能不認列。" },
+            { id: "shinsegae", name: "新世界百貨（含 Centum City）", channels: ["lp_shop", "card"] },
+            { id: "hyundai", name: "現代百貨", channels: ["kuma", "card"] },
+            { id: "shinsegaedf", name: "新世界免稅店", channels: ["lp_shop", "kuma", "twqr", "card"] },
+            { id: "lottedf", name: "樂天免稅店", channels: ["lp_shop", "twqr", "card"] },
+            { id: "shilladf", name: "新羅免稅店", channels: ["lp_shop", "card"] }
+          ]
+        },
+        {
+          category: "美妝／藥妝",
+          stores: [
+            { id: "oliveyoung", name: "OLIVE YOUNG（獨立門市）", channels: ["lp_shop", "kuma", "zeropay", "card"], note: "請優先於街邊獨立門市結帳（百貨／車站內分店可能無法觸發熊本熊 6%）；單筆滿 ₩15,000 記得出示護照即場退稅。" },
+            { id: "innisfree", name: "INNISFREE", channels: ["lp_shop", "card"] },
+            { id: "sulwhasoo", name: "雪花秀（Sulwhasoo）", channels: ["lp_shop", "card"] }
+          ]
+        },
+        {
+          category: "服飾／鞋包",
+          stores: [
+            { id: "spao", name: "SPAO", channels: ["lp_shop", "card"] },
+            { id: "abcmart", name: "ABC-Mart", channels: ["lp_shop", "card"] },
+            { id: "mixxo", name: "MIXXO", channels: ["lp_shop", "card"] },
+            { id: "whoau", name: "WHO.A.U", channels: ["lp_shop", "card"] },
+            { id: "topten", name: "TOPTEN", channels: ["lp_shop", "card"] },
+            { id: "8seconds", name: "8seconds", channels: ["lp_shop", "card"] },
+            { id: "newbalance", name: "New Balance", channels: ["lp_shop", "card"] },
+            { id: "other_fashion", name: "其他服飾／鞋包店（一般刷卡）", channels: ["card"] }
+          ]
+        },
+        {
+          category: "咖啡／甜點",
+          stores: [
+            { id: "ediya", name: "EDIYA COFFEE", channels: ["lp_eat", "twqr", "zeropay", "card"] },
+            { id: "compose", name: "COMPOSE COFFEE", channels: ["twqr", "zeropay", "card"] },
+            { id: "br31", name: "31 冰淇淋（Baskin-Robbins）", channels: ["twqr", "zeropay", "card"] },
+            { id: "casabusano", name: "CASA BUSANO", channels: ["lp_eat", "card"] },
+            { id: "parkcafe", name: "P.ARK 咖啡廳（影島）", channels: ["lp_eat", "card"] },
+            { id: "osulloc", name: "OSULLOC 茶館", channels: ["lp_eat", "card"] },
+            { id: "other_cafe", name: "其他咖啡廳／甜點店（如 Momos Coffee）", channels: ["zeropay", "card"], note: "先看櫃檯有無 Zero Pay 貼紙（全支付 1/3 前 5% 免費）；無則刷永豐幣倍卡 6%。" }
+          ]
+        },
+        {
+          category: "餐廳／小吃／景點",
+          stores: [
+            { id: "general_food", name: "一般韓國餐廳（烤肉／豬腳／密麵等）", channels: ["zeropay", "card"], note: "櫃檯有貼 Zero Pay 可先刷全支付（1/3 前 5% 免費）；其餘直接刷永豐幣倍卡（6%）或中信 uniopen（6%）。" },
+            { id: "market", name: "傳統市場／路邊小吃（如釜田・東萊市場）", channels: ["zeropay"], note: "現金優先提醒：市場與路邊攤多數收韓幣現金，部分攤位支援 Zero Pay（全支付）。" },
+            { id: "busan_attr", name: "釜山合作體驗（Skyline Luge／Yacht Holic）", channels: ["lp_shop", "card"] },
+            { id: "tmoney", name: "T-money 儲值", channels: ["kuma"], note: "現金優先提醒：地鐵儲值機與多數超商皆收韓幣現金；僅限可刷卡之指定通路才適用玉山熊本熊 8.5%。" }
+          ]
+        }
+      ];
+
+      const ALL_STORES = [];
+      STORE_GROUPS.forEach(function (g) {
+        g.stores.forEach(function (s) {
+          ALL_STORES.push(Object.assign({ category: g.category }, s));
+        });
+      });
+
+      const CHANNEL_DEFS = [
+        { id: "card", label: "可刷實體卡" },
+        { id: "lp_eat", label: "LINE Pay 吃喝" },
+        { id: "lp_shop", label: "LINE Pay 購物" },
+        { id: "zeropay", label: "Zero Pay／全支付" },
+        { id: "twqr", label: "TWQR／icash Pay" },
+        { id: "kuma", label: "熊本熊指定韓店" }
+      ];
+
+      // ============================================================
+      // 8 條 5% 以上主力工具定義（嚴格不含低於 5% 卡片）
+      // ============================================================
+      const METHODS = [
+        {
+          id: "lp_daway_eat",
+          name: "LINE Pay × 永豐 DAWAY（吃喝）",
+          shortSub: "吃喝補給首選・含 DAWAY GO 1.5%",
+          channel: "lp_eat",
+          defaultCapTwd: 2000,
+          fee: 1.5,
+          rules: {
+            breakdown: "LINE Pay 5%（上限100點）＋ Visa 10%（上限200點）＋ DAWAY 韓國加碼 7.5% ＋ DAWAY GO 1.5% ＋ 國外基本 2.5% ＝ 26.5%；刷滿 NT$2,000 後降為 4.0%（GO 1.5%＋基本 2.5%）。",
+            fee: "收 1.5% 海外手續費（額度內淨賺 25.0%，滿額後淨賺 2.5%）。",
+            req: "2027/1/1–3/31（韓國時間 1/1 00:00 啟用）。須於 LINE Pay 開啟「同意行銷資訊提供政策」，並維持 DAWAY GO 條件。",
+            exclude: "與聯邦賴點卡共用同一 LINE Pay 帳號之平台 5%＋Visa 10% 額度，建議優先刷滿這張再切賴點卡。"
+          }
+        },
+        {
+          id: "lp_linepoint_eat",
+          name: "LINE Pay × 聯邦賴點（吃喝第 2 棒）",
+          shortSub: "與 DAWAY 共用吃喝池・滿後自動切 10%",
+          channel: "lp_eat",
+          defaultCapTwd: 2000,
+          fee: 1.5,
+          rules: {
+            breakdown: "單獨刷滿共用池時為 25%（LP 5%＋Visa 10%＋聯邦 7%＋基本 3%）；若已由 DAWAY 吃滿共用池，接棒仍享聯邦 7%（上限140點，總額5萬點）＋基本 3% ＝ 10.0%。刷滿 NT$2,000 後降為 3.0%。",
+            fee: "收 1.5% 海外手續費（接棒 10% 時淨賺 8.5%，滿額後淨賺 1.5%）。",
+            req: "2027/1/1–3/31。須開啟 LINE Pay 同意行銷資訊提供政策。",
+            exclude: "聯邦 7% 加碼設有每月全體 5 萬點總額上限，若額滿則只剩基本 3%。"
+          }
+        },
+        {
+          id: "lp_daway_shop",
+          name: "LINE Pay × 永豐 DAWAY（購物）",
+          shortSub: "旅遊購物合作店・DAISO／藥妝／服飾",
+          channel: "lp_shop",
+          defaultCapTwd: 5000,
+          fee: 1.5,
+          rules: {
+            breakdown: "Visa 3%（上限150點）＋ DAWAY 韓國加碼 2.5% ＋ DAWAY GO 1.5% ＋ 國外基本 2.5% ＝ 9.5%；刷滿 NT$5,000 後降為 4.0%（GO 1.5%＋基本 2.5%）。",
+            fee: "收 1.5% 海外手續費（額度內淨賺 8.0%，滿額後淨賺 2.5%）。",
+            req: "2027/1/1–3/31。須開啟 LINE Pay 同意行銷資訊提供政策。",
+            exclude: "僅限 LINE Pay 韓國旅遊購物合作清單店家（如 OLIVE YOUNG、DAISO、SPAO、樂天超市／百貨、新世界百貨等）。"
+          }
+        },
+        {
+          id: "esun_kuma",
+          name: "玉山熊本熊卡（韓國指定店）",
+          shortSub: "OLIVE YOUNG／樂天／現代／新世界免稅",
+          channel: "kuma",
+          defaultCapTwd: 6666,
+          fee: 1.5,
+          rules: {
+            breakdown: "韓國實體累積滿 NT$6,666 享 2.5% 無上限（1%+1.5%）＋ 指定韓店加碼 6%（上限400元）＝ 最高 8.5%；刷滿 NT$6,666 後降為 2.5%。",
+            fee: "收 1.5% 海外手續費（額度內淨賺 7.0%，滿額後淨賺 1.0%）。",
+            req: "2027/1/1–3/31。須完成「韓國實體 2.5%」與「指定韓店 6%」兩次登錄；限韓元實體刷一般卡（非日圓雙幣卡）。",
+            exclude: "設於百貨、車站或美食街內導致請款名稱無法辨識之櫃位，可能不計入 6% 加碼。"
+          }
+        },
+        {
+          id: "pxpay_zeropay",
+          name: "全支付（Zero Pay 銀行帳戶）",
+          shortSub: "免 1.5% 手續費・僅至 1/3（日）止",
+          channel: "zeropay",
+          defaultCapTwd: 2000,
+          fee: 0,
+          hasDateToggle: true,
+          rules: {
+            breakdown: "連結國泰世華／將來／王道銀行帳戶掃 Zero Pay，享每週加碼 5% 全點（上限100點）＋免 1.5% 海外手續費；滿額或 1/4 起降為 0%（免手續費）。",
+            fee: "免收 1.5% 海外手續費（額度內實拿淨賺 5.0%）。",
+            req: "限直接連結指定銀行帳戶扣款（不可綁信用卡）；本週期統計至 2027/01/03（消費優先順序，贈完為止）。",
+            exclude: "1/4（一）起活動待公告，系統於 1/4 自動降檔；若當天官方公告續辦，可於上方手動開啟續辦開關。"
+          }
+        },
+        {
+          id: "icash_twqr",
+          name: "icash Pay（韓國 TWQR）",
+          shortSub: "免 1.5% 手續費・四大超商／大創／免稅",
+          channel: "twqr",
+          defaultCapTwd: 4000,
+          fee: 0,
+          rules: {
+            breakdown: "韓國 TWQR 合作店享 5% OPENPOINT（每帳號上限200點，全活動總上限24萬點）＋免 1.5% 海外手續費；刷滿 NT$4,000 後降為 0%（免手續費）。",
+            fee: "免收 1.5% 海外手續費（額度內實拿淨賺 5.0%）。",
+            req: "效期至 2027/1/31。限使用 icash Pay 帳戶餘額或連結指定銀行帳戶付款。",
+            exclude: "不可綁定信用卡；限支援 TWQR 之店家（CU/GS25/7-11/emart24、DAISO、EDIYA、COMPOSE、免稅店等）。"
+          }
+        },
+        {
+          id: "sinopac_currency",
+          name: "永豐幣倍卡（大戶實體主力）",
+          shortSub: "大戶等級解鎖・全韓國一般實體通吃",
+          channel: "card",
+          defaultCapTwd: 20000,
+          fee: 1.5,
+          rules: {
+            breakdown: "國外基本 2% 無上限 ＋ 海外實體／指定旅遊精選加碼 4%（每帳單期上限800元）＝ 6.0%；刷滿 NT$20,000 後降為 2.0%。",
+            fee: "收 1.5% 海外手續費（額度內淨賺 4.5%，滿額後淨賺 0.5%）。",
+            req: "2027/1/1–6/30。當月 DAWHO 大戶等級免拚資產門檻，但須確認已設定永豐台幣＋外幣帳戶自扣與電子帳單。",
+            exclude: "限實體店刷卡或指定旅遊／精選網購，現場結帳務必選韓幣（KRW）。"
+          }
+        },
+        {
+          id: "ctbc_uniopen",
+          name: "中信 uniopen 聯名卡",
+          shortSub: "2027 新制 6%・上限暫設去年（可手動改）",
+          channel: "card",
+          defaultCapTwd: 6250,
+          fee: 1.5,
+          editableCap: true,
+          rules: {
+            breakdown: "2027/1/1–6/30 百貨端搶先公告國外最高 6% OPENPOINT；每月封頂金額待中信官網正式公布，暫沿用去年 NT$6,250，刷滿暫估降為 2.0%。",
+            fee: "收 1.5% 海外手續費（額度內淨賺 4.5%，滿額後淨賺 0.5%）。",
+            req: "1/1 出發前請核對中信官網最新條款（確認是否須登錄／領券或限實體消費），並可於本頁直接更新封頂上限。",
+            exclude: "在官網細則未完整公布前，建議排在永豐幣倍卡之後接棒使用。"
+          }
+        }
+      ];
+
+      function getMethodById(id) {
+        return METHODS.find(function (m) { return m.id === id; });
+      }
+
+      // ============================================================
+      // 身份與狀態載入／儲存（全全與明治完全隔離）
+      // ============================================================
+      function loadGasConfig() {
+        let saved = { url: "", pass: "" };
+        try {
+          const raw = localStorage.getItem(GAS_KEY);
+          if (raw) {
+            const obj = JSON.parse(raw);
+            saved.url = String(obj.url || "").trim();
+            saved.pass = String(obj.pass || "").trim();
+          }
+        } catch (e) {}
+
+        let sharedPass = "";
+        try {
+          sharedPass = String(localStorage.getItem(LEDGER_PASS_KEY) || "").trim();
+        } catch (e) {}
+
+        return {
+          url: saved.url || DEFAULT_GAS_URL,
+          pass: saved.pass || sharedPass
+        };
+      }
+
+      function saveGasConfig(cfg) {
+        try {
+          localStorage.setItem(GAS_KEY, JSON.stringify(cfg));
+          if (cfg.pass) {
+            localStorage.setItem(LEDGER_PASS_KEY, cfg.pass);
+          }
+        } catch (e) {}
+      }
+
+      function getSavedUser() {
+        try {
+          const u = String(localStorage.getItem(LEDGER_ME_KEY) || "").trim();
+          return MEMBERS.indexOf(u) !== -1 ? u : "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function stateKeyFor(user) {
+        return STATE_KEY_PREFIX + user;
+      }
+
+      function loadStateForUser(user) {
+        const defaultRate = getSharedLiveRate();
+        const fallback = {
+          rate: defaultRate,
+          logs: [],
+          customCaps: {},
+          pxpayForceActive: false,
+          selectedStoreId: "oliveyoung",
+          storeMode: "preset",
+          customStoreName: "",
+          customChannels: ["card"],
+          logUnit: "KRW"
+        };
+        if (!user) return fallback;
+        try {
+          const raw = localStorage.getItem(stateKeyFor(user));
+          if (!raw) return fallback;
+          const p = JSON.parse(raw);
+          return {
+            rate: Number.isFinite(Number(p.rate)) && Number(p.rate) >= 20 ? Number(p.rate) : defaultRate,
+            logs: Array.isArray(p.logs) ? p.logs : [],
+            customCaps: p.customCaps && typeof p.customCaps === "object" ? p.customCaps : {},
+            pxpayForceActive: Boolean(p.pxpayForceActive),
+            selectedStoreId: typeof p.selectedStoreId === "string" ? p.selectedStoreId : "oliveyoung",
+            storeMode: p.storeMode === "custom" ? "custom" : "preset",
+            customStoreName: typeof p.customStoreName === "string" ? p.customStoreName : "",
+            customChannels: Array.isArray(p.customChannels) && p.customChannels.length ? p.customChannels : ["card"],
+            logUnit: p.logUnit === "TWD" ? "TWD" : "KRW"
+          };
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveState() {
+        if (!currentUser) return;
+        try {
+          localStorage.setItem(stateKeyFor(currentUser), JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let gasConfig = loadGasConfig();
+      let currentUser = getSavedUser();
+      let state = loadStateForUser(currentUser);
+      let currentView = "store"; // 'store' | 'cards' | 'detail'
+      let prevTab = "store";
+      let activeDetailId = null;
+      let syncStatus = "local"; // 'local' | 'syncing' | 'synced' | 'pending' | 'error'
+      let lastSyncNote = "";
+      let serverSupportsOwner = false;
+
+      // ============================================================
+      // 通用格式化與工具函式
+      // ============================================================
+      function escHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function fmtInt(n) {
+        return Math.round(Number(n) || 0).toLocaleString("zh-TW");
+      }
+
+      function fmtPct(n) {
+        const v = Math.round(n * 10) / 10;
+        return (v % 1 === 0 ? v.toFixed(1) : v.toString()) + "%";
+      }
+
+      function twdToKrwDisplay(twd) {
+        const krw = Math.round((twd * state.rate) / 100) * 100;
+        return "₩" + fmtInt(krw);
+      }
+
+      function formatNowTimestamp() {
+        const d = new Date();
+        const pad = function (n) { return String(n).padStart(2, "0"); };
+        return (
+          d.getFullYear() + "-" +
+          pad(d.getMonth() + 1) + "-" +
+          pad(d.getDate()) + " " +
+          pad(d.getHours()) + ":" +
+          pad(d.getMinutes()) + ":" +
+          pad(d.getSeconds())
+        );
+      }
+
+      function isPxpayDateExpired() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = d.getMonth() + 1;
+        const day = d.getDate();
+        if (y > 2027) return true;
+        if (y === 2027 && (m > 1 || (m === 1 && day >= 4))) return true;
+        return false;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2300);
+      }
+
+      // ============================================================
+      // 身份切換控制（各看各的，完全獨立）
+      // ============================================================
+      function updateUserUI() {
+        const gateEl = document.getElementById("identityGate");
+        const bodyEl = document.getElementById("appBody");
+
+        if (!currentUser) {
+          gateEl.style.display = "block";
+          bodyEl.style.display = "none";
+          postEmbedHeight();
+          return;
+        }
+
+        gateEl.style.display = "none";
+        bodyEl.style.display = "block";
+
+        const isQQ = currentUser === "全全";
+        const bar = document.getElementById("userBar");
+        bar.className = "user-bar " + (isQQ ? "is-qq" : "is-mj");
+
+        const badge = document.getElementById("userBadge");
+        badge.textContent = currentUser;
+        badge.className = "user-badge " + (isQQ ? "qq" : "mj");
+
+        document.querySelectorAll("[data-switch-user]").forEach(function (btn) {
+          const u = btn.getAttribute("data-switch-user");
+          btn.classList.remove("active-qq", "active-mj");
+          if (u === currentUser) {
+            btn.classList.add(u === "全全" ? "active-qq" : "active-mj");
+          }
+        });
+
+        document.getElementById("cardsOverviewTitle").textContent = currentUser + " 的 5%+ 支付與剩餘額度";
+        document.getElementById("clearAllBtn").textContent = "歸零「" + currentUser + "」全部紀錄";
+      }
+
+      function selectUser(user, silent) {
+        if (MEMBERS.indexOf(user) === -1) return;
+        const changed = currentUser !== user;
+        currentUser = user;
+        try { localStorage.setItem(LEDGER_ME_KEY, user); } catch (e) {}
+
+        state = loadStateForUser(currentUser);
+        document.getElementById("rateInput").value = state.rate;
+        initStoreDropdown();
+        updateUserUI();
+
+        if (changed && currentView === "detail") {
+          currentView = prevTab || "store";
+          document.getElementById("viewStore").classList.toggle("active", currentView === "store");
+          document.getElementById("viewCards").classList.toggle("active", currentView === "cards");
+          document.getElementById("viewDetail").classList.remove("active");
+          document.getElementById("tabStore").classList.toggle("active", currentView === "store");
+          document.getElementById("tabCards").classList.toggle("active", currentView === "cards");
+        }
+
+        lastSyncNote = "";
+        syncStatus = hasGasConfig() ? (getPendingLogs().length > 0 ? "pending" : "synced") : "local";
+        updateSyncBadge();
+        renderCurrentView();
+
+        if (!silent) {
+          showToast("已切換為「" + currentUser + "」的獨立額度");
+        }
+
+        if (hasGasConfig()) {
+          pullFromCloud(true);
+        }
+      }
+
+      // ============================================================
+      // 核心引擎：計算每張卡當下已刷、剩餘、自動跳檔後的真實回饋 %
+      // ============================================================
+      function getCapTwd(method) {
+        if (method.editableCap && Number(state.customCaps[method.id]) > 0) {
+          return Number(state.customCaps[method.id]);
+        }
+        return method.defaultCapTwd;
+      }
+
+      function getMethodLogs(methodId) {
+        return state.logs.filter(function (l) { return l.methodId === methodId; });
+      }
+
+      function getUsedTwd(methodId) {
+        return state.logs.reduce(function (sum, l) {
+          return l.methodId === methodId ? sum + (Number(l.twd) || 0) : sum;
+        }, 0);
+      }
+
+      function evaluateMethod(method) {
+        const cap = getCapTwd(method);
+        const used = getUsedTwd(method.id);
+        const remain = Math.max(0, cap - used);
+        const pctUsed = cap > 0 ? Math.min(100, Math.round((used / cap) * 100)) : 100;
+
+        // 計算該使用者本人的 LINE Pay 吃喝共用池（DAWAY + 賴點共用 LP 5% + Visa 10%，上限 NT$2,000）
+        const sharedEatUsed = getUsedTwd("lp_daway_eat") + getUsedTwd("lp_linepoint_eat");
+        const sharedEatRemain = Math.max(0, 2000 - sharedEatUsed);
+
+        let nominal = 0;
+        let net = 0;
+        let tierLabel = "";
+        let nextTierHint = "";
+        let isDowngraded = false;
+        let activeRemain = remain;
+
+        if (method.id === "lp_daway_eat") {
+          if (used < cap && sharedEatUsed < 2000) {
+            nominal = 26.5;
+            net = 25.0;
+            tierLabel = "第 1 階・吃喝滿血";
+            nextTierHint = "刷滿後降 4.0%（淨 2.5%）";
+            activeRemain = Math.min(remain, sharedEatRemain);
+          } else if (used < cap) {
+            nominal = 11.5;
+            net = 10.0;
+            tierLabel = "共用池滿・銀行加碼";
+            nextTierHint = "刷滿後降 4.0%（淨 2.5%）";
+            activeRemain = remain;
+          } else {
+            nominal = 4.0;
+            net = 2.5;
+            tierLabel = "已滿額・降檔";
+            nextTierHint = "已達加碼上限";
+            isDowngraded = true;
+            activeRemain = 0;
+          }
+        } else if (method.id === "lp_linepoint_eat") {
+          if (used < cap && sharedEatUsed < 2000) {
+            nominal = 25.0;
+            net = 23.5;
+            tierLabel = "共用池未滿（建議先刷 DAWAY）";
+            nextTierHint = "共用池滿後自動切 10.0%（淨 8.5%）";
+            activeRemain = Math.min(remain, sharedEatRemain);
+          } else if (used < cap) {
+            nominal = 10.0;
+            net = 8.5;
+            tierLabel = "第 2 棒接手・銀行 7%+3%";
+            nextTierHint = "刷滿後降 3.0%（淨 1.5%）";
+            activeRemain = remain;
+          } else {
+            nominal = 3.0;
+            net = 1.5;
+            tierLabel = "已滿額・降檔";
+            nextTierHint = "已達加碼上限";
+            isDowngraded = true;
+            activeRemain = 0;
+          }
+        } else if (method.id === "lp_daway_shop") {
+          if (used < cap) {
+            nominal = 9.5;
+            net = 8.0;
+            tierLabel = "第 1 階・購物加碼";
+            nextTierHint = "刷滿後降 4.0%（淨 2.5%）";
+          } else {
+            nominal = 4.0;
+            net = 2.5;
+            tierLabel = "已滿額・降檔";
+            nextTierHint = "已達加碼上限";
+            isDowngraded = true;
+            activeRemain = 0;
+          }
+        } else if (method.id === "esun_kuma") {
+          if (used < cap) {
+            nominal = 8.5;
+            net = 7.0;
+            tierLabel = "第 1 階・指定韓店 8.5%";
+            nextTierHint = "刷滿後降 2.5%（淨 1.0%）";
+          } else {
+            nominal = 2.5;
+            net = 1.0;
+            tierLabel = "已滿額・降檔";
+            nextTierHint = "已達 6% 上限（剩 2.5% 無上限）";
+            isDowngraded = true;
+            activeRemain = 0;
+          }
+        } else if (method.id === "pxpay_zeropay") {
+          const expired = isPxpayDateExpired() && !state.pxpayForceActive;
+          if (expired) {
+            nominal = 0;
+            net = 0;
+            tierLabel = "1/4 已截止（可手動覆寫）";
+            nextTierHint = "免手續費但無 5% 加碼";
+            isDowngraded = true;
+            activeRemain = 0;
+          } else if (used < cap) {
+            nominal = 5.0;
+            net = 5.0;
+            tierLabel = state.pxpayForceActive ? "手動續辦・免手續費 5%" : "限 1/3 前・免手續費 5%";
+            nextTierHint = "刷滿或 1/4 起降 0%";
+          } else {
+            nominal = 0;
+            net = 0;
+            tierLabel = "本週已滿額";
+            nextTierHint = "免手續費（無 5% 加碼）";
+            isDowngraded = true;
+            activeRemain = 0;
+          }
+        } else if (method.id === "icash_twqr") {
+          if (used < cap) {
+            nominal = 5.0;
+            net = 5.0;
+            tierLabel = "第 1 階・免手續費 5%";
+            nextTierHint = "刷滿後降 0%（免手續費）";
+          } else {
+            nominal = 0;
+            net = 0;
+            tierLabel = "已滿額";
+            nextTierHint = "免手續費（無 5% 加碼）";
+            isDowngraded = true;
+            activeRemain = 0;
+          }
+        } else if (method.id === "sinopac_currency") {
+          if (used < cap) {
+            nominal = 6.0;
+            net = 4.5;
+            tierLabel = "第 1 階・大戶實體 6%";
+            nextTierHint = "刷滿後降 2.0%（淨 0.5%）";
+          } else {
+            nominal = 2.0;
+            net = 0.5;
+            tierLabel = "已滿額・降檔";
+            nextTierHint = "已達 4% 加碼上限";
+            isDowngraded = true;
+            activeRemain = 0;
+          }
+        } else if (method.id === "ctbc_uniopen") {
+          if (used < cap) {
+            nominal = 6.0;
+            net = 4.5;
+            tierLabel = "2027 新制 6%（暫定上限）";
+            nextTierHint = "滿額暫估降 2.0%（淨 0.5%）";
+          } else {
+            nominal = 2.0;
+            net = 0.5;
+            tierLabel = "已滿暫定額度";
+            nextTierHint = "官網公告新上限後可手動調高";
+            isDowngraded = true;
+            activeRemain = 0;
+          }
+        }
+
+        return {
+          method: method,
+          cap: cap,
+          used: used,
+          remain: remain,
+          activeRemain: activeRemain,
+          pctUsed: pctUsed,
+          nominal: nominal,
+          net: net,
+          tierLabel: tierLabel,
+          nextTierHint: nextTierHint,
+          isDowngraded: isDowngraded
+        };
+      }
+
+      function sortEvaluated(list) {
+        return list.slice().sort(function (a, b) {
+          if (b.net !== a.net) return b.net - a.net;
+          if (b.nominal !== a.nominal) return b.nominal - a.nominal;
+          if (a.method.id === "sinopac_currency" && b.method.id === "ctbc_uniopen") return -1;
+          if (b.method.id === "sinopac_currency" && a.method.id === "ctbc_uniopen") return 1;
+          if (a.method.id === "pxpay_zeropay" && b.method.id === "icash_twqr") return -1;
+          if (b.method.id === "pxpay_zeropay" && a.method.id === "icash_twqr") return 1;
+          return b.activeRemain - a.activeRemain;
+        });
+      }
+
+      // ============================================================
+      // Google Apps Script (PayLogs) 背景同步邏輯（嚴格依身份隔離）
+      // ============================================================
+      function hasGasConfig() {
+        return Boolean(gasConfig.url && gasConfig.pass);
+      }
+
+      function getPendingLogs() {
+        return state.logs.filter(function (l) { return l._sync === "pending"; });
+      }
+
+      function updateSyncBadge() {
+        const btn = document.getElementById("syncToggleBtn");
+        const msgEl = document.getElementById("syncMsg");
+        const pendingCnt = getPendingLogs().length;
+
+        btn.classList.remove("synced", "pending", "error");
+
+        if (!hasGasConfig()) {
+          btn.textContent = "本機模式・設定";
+          msgEl.textContent = "尚未填寫密碼（或尚未於行程拆單登入），目前以純本機模式獨立運作。";
+          return;
+        }
+
+        if (syncStatus === "syncing") {
+          btn.textContent = "同步中…";
+          btn.classList.add("pending");
+        } else if (pendingCnt > 0) {
+          btn.textContent = "待補傳 (" + pendingCnt + ")";
+          btn.classList.add("pending");
+        } else if (syncStatus === "error") {
+          btn.textContent = "同步異常・設定";
+          btn.classList.add("error");
+        } else {
+          btn.textContent = "已同步 Sheet";
+          btn.classList.add("synced");
+        }
+
+        msgEl.textContent = lastSyncNote || ("目前同步「" + currentUser + "」的專屬紀錄，待補傳：" + pendingCnt + " 筆。");
+      }
+
+      async function gasPost(payload) {
+        if (!hasGasConfig()) {
+          return { ok: false, error: "NO_CONFIG", message: "尚未設定 GAS" };
+        }
+        const body = Object.assign({ pass: gasConfig.pass }, payload);
+        const res = await fetch(gasConfig.url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(body),
+          redirect: "follow"
+        });
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status);
+        }
+        return await res.json();
+      }
+
+      function mergeServerLogs(serverLogs, targetUser) {
+        // 避免非同步回來時使用者已切換身份，寫錯人
+        if (targetUser !== currentUser) return;
+
+        const serverIds = new Set();
+        const syncedList = (Array.isArray(serverLogs) ? serverLogs : [])
+          .filter(function (r) {
+            return inferOwnerFromRow(r) === targetUser;
+          })
+          .map(function (r) {
+            serverIds.add(String(r.id));
+            return {
+              id: String(r.id),
+              owner: targetUser,
+              timestamp: String(r.timestamp || ""),
+              store: String(r.store || ""),
+              methodId: String(r.methodId || ""),
+              methodName: String(r.methodName || ""),
+              rawAmount: Number(r.rawAmount) || 0,
+              currency: String(r.currency || "KRW"),
+              rate: Number(r.rate) || state.rate,
+              twd: Number(r.twd) || 0,
+              note: String(r.note || ""),
+              _sync: "synced"
+            };
+          });
+
+        const keptPending = state.logs.filter(function (l) {
+          return l._sync === "pending" && !serverIds.has(l.id);
+        });
+
+        state.logs = keptPending.concat(syncedList);
+        saveState();
+      }
+
+      async function pullFromCloud(silent) {
+        if (!currentUser) return;
+        if (!hasGasConfig()) {
+          if (!silent) showToast("請先輸入後端密碼（或於行程頁拆單登入一次）");
+          updateSyncBadge();
+          return;
+        }
+        const targetUser = currentUser;
+        syncStatus = "syncing";
+        updateSyncBadge();
+        try {
+          const data = await gasPost({ action: "pay_list", owner: targetUser });
+          if (!data || !data.ok) {
+            throw new Error((data && data.message) || "同步失敗");
+          }
+          if (data.supportsOwner) serverSupportsOwner = true;
+          if (targetUser !== currentUser) return;
+          mergeServerLogs(data.logs, targetUser);
+          syncStatus = getPendingLogs().length > 0 ? "pending" : "synced";
+          lastSyncNote = "已同步「" + targetUser + "」紀錄：" + formatNowTimestamp() + "（共 " + state.logs.length + " 筆）";
+          renderCurrentView();
+          updateSyncBadge();
+          if (!silent) showToast("已同步「" + targetUser + "」的最新紀錄");
+        } catch (err) {
+          if (targetUser !== currentUser) return;
+          syncStatus = "error";
+          lastSyncNote = "拉回失敗：" + (err && err.message ? err.message : "網路異常");
+          updateSyncBadge();
+          if (!silent) showToast("雲端同步失敗：" + lastSyncNote);
+        }
+      }
+
+      async function pushSingleLog(entry, targetUser) {
+        if (!hasGasConfig()) return;
+        syncStatus = "syncing";
+        updateSyncBadge();
+        try {
+          const data = await gasPost({
+            action: "pay_add",
+            id: entry.id,
+            owner: targetUser,
+            timestamp: entry.timestamp,
+            store: entry.store,
+            methodId: entry.methodId,
+            methodName: entry.methodName,
+            rawAmount: entry.rawAmount,
+            currency: entry.currency,
+            rate: entry.rate,
+            twd: entry.twd,
+            note: entry.note
+          });
+          if (!data || !data.ok) {
+            throw new Error((data && data.message) || "寫入失敗");
+          }
+          if (data.supportsOwner) serverSupportsOwner = true;
+          if (targetUser !== currentUser) return;
+          const localItem = state.logs.find(function (l) { return l.id === entry.id; });
+          if (localItem) localItem._sync = "synced";
+          if (Array.isArray(data.logs)) {
+            mergeServerLogs(data.logs, targetUser);
+          } else {
+            saveState();
+          }
+          syncStatus = getPendingLogs().length > 0 ? "pending" : "synced";
+          lastSyncNote = "已寫入「" + targetUser + "」的 PayLogs：" + formatNowTimestamp();
+          renderCurrentView();
+          updateSyncBadge();
+        } catch (err) {
+          if (targetUser !== currentUser) return;
+          syncStatus = "pending";
+          lastSyncNote = "本機已存，背景上傳失敗（可稍後按「補傳待同步」）";
+          updateSyncBadge();
+        }
+      }
+
+      async function retryPendingUploads() {
+        if (!hasGasConfig()) {
+          showToast("請先設定 GAS 網址與密碼");
+          return;
+        }
+        const targetUser = currentUser;
+        const pending = getPendingLogs();
+        if (pending.length === 0) {
+          showToast("目前沒有待補傳紀錄");
+          return;
+        }
+        showToast("正在補傳 " + pending.length + " 筆紀錄…");
+        for (let i = 0; i < pending.length; i++) {
+          if (targetUser !== currentUser) return;
+          await pushSingleLog(pending[i], targetUser);
+        }
+        const remain = getPendingLogs().length;
+        showToast(remain === 0 ? "全部補傳完成！" : "尚有 " + remain + " 筆未上傳");
+      }
+
+      async function deleteLogEntry(logId) {
+        const targetUser = currentUser;
+        state.logs = state.logs.filter(function (l) { return l.id !== logId; });
+        saveState();
+        renderCurrentView();
+        showToast("已刪除該筆紀錄");
+
+        if (!hasGasConfig()) return;
+        syncStatus = "syncing";
+        updateSyncBadge();
+        try {
+          const data = await gasPost({ action: "pay_delete", id: logId, owner: targetUser });
+          if (!data || !data.ok) throw new Error((data && data.message) || "刪除失敗");
+          if (data.supportsOwner) serverSupportsOwner = true;
+          if (targetUser !== currentUser) return;
+          if (Array.isArray(data.logs)) mergeServerLogs(data.logs, targetUser);
+          syncStatus = getPendingLogs().length > 0 ? "pending" : "synced";
+          lastSyncNote = "雲端已同步刪除：" + formatNowTimestamp();
+          renderCurrentView();
+          updateSyncBadge();
+        } catch (err) {
+          if (targetUser !== currentUser) return;
+          syncStatus = "error";
+          lastSyncNote = "本機已刪，但雲端刪除失敗（請連網後檢查 Sheet）";
+          updateSyncBadge();
+        }
+      }
+
+      async function clearLogsByScope(methodId) {
+        const targetUser = currentUser;
+        const idsToDelete = state.logs
+          .filter(function (l) { return !methodId || l.methodId === methodId; })
+          .map(function (l) { return l.id; });
+
+        if (methodId) {
+          state.logs = state.logs.filter(function (l) { return l.methodId !== methodId; });
+        } else {
+          state.logs = [];
+        }
+        saveState();
+        renderCurrentView();
+        showToast(methodId ? "已歸零「" + targetUser + "」此卡紀錄" : "已清空「" + targetUser + "」全部紀錄");
+
+        if (!hasGasConfig() || idsToDelete.length === 0) return;
+        syncStatus = "syncing";
+        updateSyncBadge();
+        try {
+          if (serverSupportsOwner) {
+            const payload = methodId
+              ? { action: "pay_clear", owner: targetUser, methodId: methodId }
+              : { action: "pay_clear", owner: targetUser };
+            const data = await gasPost(payload);
+            if (!data || !data.ok) throw new Error((data && data.message) || "清空失敗");
+            if (targetUser !== currentUser) return;
+            if (Array.isArray(data.logs)) mergeServerLogs(data.logs, targetUser);
+          } else {
+            // 安全防護：若後端尚未更新支援 owner 欄位，僅逐筆刪除本人 ID，絕不影響另一人資料
+            for (let i = 0; i < idsToDelete.length; i++) {
+              await gasPost({ action: "pay_delete", id: idsToDelete[i], owner: targetUser });
+            }
+          }
+          if (targetUser !== currentUser) return;
+          syncStatus = "synced";
+          lastSyncNote = "雲端已同步清空「" + targetUser + "」紀錄：" + formatNowTimestamp();
+          renderCurrentView();
+          updateSyncBadge();
+        } catch (err) {
+          if (targetUser !== currentUser) return;
+          syncStatus = "error";
+          lastSyncNote = "本機已清空，但雲端清空失敗";
+          updateSyncBadge();
+        }
+      }
+
+      // ============================================================
+      // 渲染卡片共用元件
+      // ============================================================
+      function renderMethodCardHtml(ev, idx, estTwd, contextMode) {
+        const m = ev.method;
+        const isTop = idx === 0 && !ev.isDowngraded && ev.net > 0;
+        const isWarn = !ev.isDowngraded && ev.pctUsed >= 80;
+        const cardCls = "method-card" + (isTop ? " top-pick" : "") + (ev.isDowngraded ? " is-full" : "");
+        const fillCls = "progress-fill" + (ev.isDowngraded ? " full" : (isWarn ? " warn" : ""));
+        const remainCls = ev.isDowngraded ? "remain-full" : (isWarn ? "remain-warn" : "remain-ok");
+
+        const rateText = m.fee === 0
+          ? (ev.nominal > 0 ? fmtPct(ev.nominal) + " 免手續費" : "0% 免手續費")
+          : fmtPct(ev.nominal);
+        const netText = m.fee === 0
+          ? "實拿 " + fmtPct(ev.net)
+          : "扣 1.5% 淨 " + fmtPct(ev.net);
+
+        const remainText = ev.isDowngraded
+          ? ev.tierLabel
+          : "剩約 " + twdToKrwDisplay(ev.activeRemain) + "（NT$" + fmtInt(ev.activeRemain) + "）";
+
+        let overHtml = "";
+        if (contextMode === "store" && estTwd > 0 && !ev.isDowngraded && estTwd > ev.activeRemain) {
+          const overKrw = twdToKrwDisplay(estTwd - ev.activeRemain);
+          overHtml =
+            '<div class="over-alert">' +
+              '本筆約 NT$' + fmtInt(estTwd) + ' 將超出剩餘額度約 ' + overKrw + '，建議改刷下一順位或拆刷！' +
+            '</div>';
+        }
+
+        const rankLabel = contextMode === "store"
+          ? (isTop ? "第 1 順位" : "第 " + (idx + 1) + " 順位")
+          : ("#" + (idx + 1));
+
+        return (
+          '<article class="' + cardCls + '" data-method-id="' + m.id + '">' +
+            '<div class="mc-top">' +
+              '<div class="mc-left">' +
+                '<div class="mc-name">' +
+                  '<span class="rank-num' + (isTop ? '' : ' muted') + '">' + rankLabel + '</span>' +
+                  '<span>' + escHtml(m.name) + '</span>' +
+                '</div>' +
+                '<div class="mc-sub">' + escHtml(ev.tierLabel) + '｜' + escHtml(ev.nextTierHint) + '</div>' +
+              '</div>' +
+              '<div class="rate-box-col">' +
+                '<span class="rate-main' + (ev.isDowngraded ? ' low' : '') + '">' + rateText + '</span>' +
+                '<span class="rate-net">' + netText + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="progress-track">' +
+              '<div class="' + fillCls + '" style="width:' + ev.pctUsed + '%"></div>' +
+            '</div>' +
+            '<div class="mc-foot">' +
+              '<span>已刷 NT$' + fmtInt(ev.used) + ' / ' + fmtInt(ev.cap) + '（' + ev.pctUsed + '%）</span>' +
+              '<span class="' + remainCls + '">' + remainText + '</span>' +
+            '</div>' +
+            overHtml +
+          '</article>'
+        );
+      }
+
+      // ============================================================
+      // 渲染：視角 1（選商店算回饋）
+      // ============================================================
+      function initStoreDropdown() {
+        const sel = document.getElementById("storeSelect");
+        sel.innerHTML = STORE_GROUPS.map(function (g) {
+          const opts = g.stores.map(function (s) {
+            return '<option value="' + s.id + '">' + escHtml(s.name) + '</option>';
+          }).join("");
+          return '<optgroup label="' + escHtml(g.category) + '">' + opts + '</optgroup>';
+        }).join("");
+        if (ALL_STORES.some(function (s) { return s.id === state.selectedStoreId; })) {
+          sel.value = state.selectedStoreId;
+        }
+      }
+
+      function renderCustomChannelChips() {
+        const wrap = document.getElementById("customChannelChips");
+        wrap.innerHTML = CHANNEL_DEFS.map(function (ch) {
+          const active = state.customChannels.indexOf(ch.id) !== -1;
+          return (
+            '<button type="button" class="chip-check' + (active ? ' active' : '') + '" data-ch="' + ch.id + '">' +
+              (active ? "✓ " : "+ ") + escHtml(ch.label) +
+            '</button>'
+          );
+        }).join("");
+      }
+
+      function getActiveStoreContext() {
+        if (state.storeMode === "custom") {
+          return {
+            name: state.customStoreName.trim() || "自訂商店",
+            channels: state.customChannels.slice(),
+            note: ""
+          };
+        }
+        const found = ALL_STORES.find(function (s) { return s.id === state.selectedStoreId; }) || ALL_STORES[0];
+        return {
+          name: found.name,
+          channels: found.channels.slice(),
+          note: found.note || ""
+        };
+      }
+
+      function renderStoreView() {
+        if (!currentUser) return;
+        const isCustom = state.storeMode === "custom";
+        document.getElementById("modePresetBtn").classList.toggle("active", !isCustom);
+        document.getElementById("modeCustomBtn").classList.toggle("active", isCustom);
+        document.getElementById("presetStoreArea").style.display = isCustom ? "none" : "block";
+        document.getElementById("customStoreArea").style.display = isCustom ? "block" : "none";
+        document.getElementById("customStoreInput").value = state.customStoreName;
+        renderCustomChannelChips();
+
+        const ctx = getActiveStoreContext();
+        const noteBox = document.getElementById("storeNoteBox");
+        if (ctx.note) {
+          noteBox.innerHTML = "<strong>店家提醒：</strong>" + escHtml(ctx.note);
+          noteBox.style.display = "block";
+        } else {
+          noteBox.style.display = "none";
+        }
+
+        const estKrw = Number(document.getElementById("estKrwInput").value) || 0;
+        const estTwd = estKrw > 0 ? estKrw / state.rate : 0;
+
+        const eligible = METHODS.filter(function (m) {
+          return ctx.channels.indexOf(m.channel) !== -1;
+        });
+
+        const evaluated = sortEvaluated(eligible.map(evaluateMethod));
+        const listEl = document.getElementById("storeRankList");
+
+        if (evaluated.length === 0) {
+          listEl.innerHTML =
+            '<div class="card" style="text-align:center; color:var(--muted); font-size:0.88rem;">' +
+              '此店未勾選可支援的 5%+ 支付方式，建議準備韓幣現金或勾選「可刷實體卡」。' +
+            '</div>';
+        } else {
+          listEl.innerHTML = evaluated.map(function (ev, idx) {
+            return renderMethodCardHtml(ev, idx, estTwd, "store");
+          }).join("");
+        }
+
+        postEmbedHeight();
+      }
+
+      // ============================================================
+      // 渲染：視角 2（支付與額度總覽）
+      // ============================================================
+      function renderCardsOverview() {
+        if (!currentUser) return;
+        const evaluated = sortEvaluated(METHODS.map(evaluateMethod));
+        const listEl = document.getElementById("cardsOverviewList");
+        listEl.innerHTML = evaluated.map(function (ev, idx) {
+          return renderMethodCardHtml(ev, idx, 0, "overview");
+        }).join("");
+        postEmbedHeight();
+      }
+
+      // ============================================================
+      // 渲染：視角 3（單卡累計頁＆合作店家）
+      // ============================================================
+      function updateLogConvPreview() {
+        const val = Number(document.getElementById("logAmtInput").value) || 0;
+        const el = document.getElementById("logConvPreview");
+        if (val <= 0) {
+          el.textContent = "";
+          return;
+        }
+        if (state.logUnit === "KRW") {
+          const twd = Math.round((val / state.rate) * 10) / 10;
+          el.textContent = "約折合台幣 NT$" + twd.toLocaleString("zh-TW") + "（匯率 " + state.rate + "）";
+        } else {
+          el.textContent = "約折合韓幣 " + twdToKrwDisplay(val) + "（匯率 " + state.rate + "）";
+        }
+      }
+
+      function renderDetailView() {
+        if (!currentUser) return;
+        const method = getMethodById(activeDetailId);
+        if (!method) return;
+        const ev = evaluateMethod(method);
+
+        document.getElementById("detailName").textContent = method.name;
+        document.getElementById("detailSub").textContent = method.shortSub + "｜" + ev.nextTierHint;
+        document.getElementById("addLogHeading").textContent = "新增「" + currentUser + "」的消費紀錄（自動累計並背景同步）";
+        document.getElementById("detailLogHeading").textContent = currentUser + " 的此卡消費明細";
+
+        const tierTag = document.getElementById("detailTierTag");
+        tierTag.textContent = (method.fee === 0 ? fmtPct(ev.nominal) + " 免手續費" : fmtPct(ev.nominal) + "（淨 " + fmtPct(ev.net) + "）");
+        tierTag.className = "tag " + (ev.isDowngraded ? "tag-danger" : "tag-ok");
+
+        const fill = document.getElementById("detailProgressFill");
+        fill.style.width = ev.pctUsed + "%";
+        fill.className = "progress-fill" + (ev.isDowngraded ? " full" : (ev.pctUsed >= 80 ? " warn" : ""));
+
+        document.getElementById("detailUsedText").textContent =
+          "NT$" + fmtInt(ev.used) + " / " + fmtInt(ev.cap) + "（" + ev.pctUsed + "%）";
+
+        const remainEl = document.getElementById("detailRemainText");
+        if (ev.isDowngraded) {
+          remainEl.textContent = "已滿額・降檔中";
+          remainEl.style.color = "var(--danger-text)";
+        } else {
+          remainEl.textContent = twdToKrwDisplay(ev.activeRemain) + "（NT$" + fmtInt(ev.activeRemain) + "）";
+          remainEl.style.color = ev.pctUsed >= 80 ? "var(--warn-text)" : "var(--ok-text)";
+        }
+
+        const specialBar = document.getElementById("detailSpecialBar");
+        if (method.editableCap) {
+          specialBar.style.display = "flex";
+          specialBar.innerHTML =
+            '<span>目前封頂上限：<strong>NT$' + fmtInt(ev.cap) + '</strong>（官網公告後可改）</span>' +
+            '<button id="editCapBtn" class="btn btn-soft" type="button" style="padding:0.32rem 0.65rem;">修改上限</button>';
+        } else if (method.hasDateToggle) {
+          specialBar.style.display = "flex";
+          const expired = isPxpayDateExpired();
+          specialBar.innerHTML =
+            '<span>' + (expired ? "今日已達 1/4，預設降 0%：" : "全支付 5% 效期至 1/3（日）：") + '</span>' +
+            '<button id="togglePxpayBtn" class="btn ' + (state.pxpayForceActive ? 'btn-primary' : 'btn-outline') + '" type="button" style="padding:0.32rem 0.65rem;">' +
+              (state.pxpayForceActive ? "已手動開啟 1/4 續辦 5%" : "1/4 若續辦點此手動開啟") +
+            '</button>';
+        } else {
+          specialBar.style.display = "none";
+          specialBar.innerHTML = "";
+        }
+
+        document.getElementById("logUnitKrw").classList.toggle("active", state.logUnit === "KRW");
+        document.getElementById("logUnitTwd").classList.toggle("active", state.logUnit === "TWD");
+        document.getElementById("logAmtInput").placeholder =
+          state.logUnit === "KRW" ? "輸入韓幣，例如 35000" : "輸入台幣，例如 850";
+        updateLogConvPreview();
+
+        const logs = getMethodLogs(method.id);
+        document.getElementById("detailLogCount").textContent = "共 " + logs.length + " 筆";
+        const logListEl = document.getElementById("detailLogList");
+        if (logs.length === 0) {
+          logListEl.innerHTML = '<li style="font-size:0.86rem; color:var(--muted); text-align:center; padding:0.45rem 0;">尚無消費紀錄</li>';
+        } else {
+          logListEl.innerHTML = logs.map(function (l) {
+            const syncTag = !hasGasConfig()
+              ? ""
+              : (l._sync === "pending"
+                ? ' <span class="tag tag-warn">待補傳</span>'
+                : ' <span class="tag tag-ok">已同步</span>');
+            const rawStr = l.currency === "KRW" ? ("₩" + fmtInt(l.rawAmount)) : ("NT$" + fmtInt(l.rawAmount));
+            const subStr = l.currency === "KRW" ? ("約 NT$" + fmtInt(l.twd)) : ("約 " + twdToKrwDisplay(l.twd));
+            const notePart = l.note ? ("｜" + escHtml(l.note)) : "";
+            return (
+              '<li class="log-item">' +
+                '<div class="log-main">' +
+                  '<div class="log-store">' + escHtml(l.store || "未填店家") + syncTag + '</div>' +
+                  '<div class="log-meta">' + escHtml(l.timestamp) + notePart + '</div>' +
+                '</div>' +
+                '<div class="log-right">' +
+                  '<div class="log-amt">' + rawStr + '<small>' + subStr + '</small></div>' +
+                  '<button class="btn btn-outline" type="button" data-del-id="' + escHtml(l.id) + '" style="padding:0.28rem 0.52rem; font-size:0.82rem;">刪</button>' +
+                '</div>' +
+              '</li>'
+            );
+          }).join("");
+        }
+
+        const partnerWrap = document.getElementById("detailPartnerStores");
+        const groupsHtml = STORE_GROUPS.map(function (g) {
+          const matched = g.stores.filter(function (s) {
+            return s.channels.indexOf(method.channel) !== -1;
+          });
+          if (matched.length === 0) return "";
+          const chips = matched.map(function (s) {
+            return '<button type="button" class="store-chip" data-jump-store="' + s.id + '">' + escHtml(s.name) + '</button>';
+          }).join("");
+          return (
+            '<div class="cat-group">' +
+              '<div class="cat-label">' + escHtml(g.category) + '</div>' +
+              '<div class="store-wall">' + chips + '</div>' +
+            '</div>'
+          );
+        }).join("");
+        partnerWrap.innerHTML = groupsHtml || '<div class="sub-note">適用於所有可刷實體卡之韓國門市</div>';
+
+        const dl = document.getElementById("detailRuleDl");
+        dl.innerHTML =
+          '<dt>回饋拆解</dt><dd>' + escHtml(method.rules.breakdown) + '</dd>' +
+          '<dt>封頂額度</dt><dd>NT$' + fmtInt(ev.cap) + '（約 ' + twdToKrwDisplay(ev.cap) + '）</dd>' +
+          '<dt>手續費</dt><dd>' + escHtml(method.rules.fee) + '</dd>' +
+          '<dt>條件登錄</dt><dd>' + escHtml(method.rules.req) + '</dd>' +
+          '<dt>排除防雷</dt><dd>' + escHtml(method.rules.exclude) + '</dd>';
+
+        postEmbedHeight();
+      }
+
+      // ============================================================
+      // 視角切換控制
+      // ============================================================
+      function switchView(viewName) {
+        currentView = viewName;
+        document.getElementById("viewStore").classList.toggle("active", viewName === "store");
+        document.getElementById("viewCards").classList.toggle("active", viewName === "cards");
+        document.getElementById("viewDetail").classList.toggle("active", viewName === "detail");
+
+        document.getElementById("tabStore").classList.toggle("active", viewName === "store");
+        document.getElementById("tabCards").classList.toggle("active", viewName === "cards");
+
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderCurrentView() {
+        if (!currentUser) return;
+        if (currentView === "store") renderStoreView();
+        else if (currentView === "cards") renderCardsOverview();
+        else if (currentView === "detail") renderDetailView();
+      }
+
+      function openMethodDetail(methodId, prefillStoreName, prefillKrw) {
+        prevTab = currentView === "cards" ? "cards" : "store";
+        activeDetailId = methodId;
+        document.getElementById("logStoreInput").value = prefillStoreName || "";
+        document.getElementById("logNoteInput").value = "";
+        if (prefillKrw && prefillKrw > 0) {
+          state.logUnit = "KRW";
+          document.getElementById("logAmtInput").value = String(prefillKrw);
+        } else {
+          document.getElementById("logAmtInput").value = "";
+        }
+        switchView("detail");
+      }
+
+      // ============================================================
+      // 複製 TSV（僅匯出目前身份紀錄）
+      // ============================================================
+      function copyLogsAsTsv() {
+        if (state.logs.length === 0) {
+          showToast("目前沒有消費紀錄可複製");
+          return;
+        }
+        const headers = ["id", "owner", "timestamp", "store", "methodId", "methodName", "rawAmount", "currency", "rate", "twd", "note"];
+        const lines = [headers.join("\t")];
+        state.logs.slice().reverse().forEach(function (l) {
+          const row = [
+            l.id, l.owner || currentUser, l.timestamp, l.store, l.methodId, l.methodName,
+            l.rawAmount, l.currency, l.rate, l.twd, l.note
+          ].map(function (v) {
+            return String(v == null ? "" : v).replace(/\t|\r|\n/g, " ");
+          });
+          lines.push(row.join("\t"));
+        });
+        const tsv = lines.join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tsv).then(function () {
+            showToast("已複製「" + currentUser + "」" + state.logs.length + " 筆 TSV");
+          }).catch(function () {
+            window.prompt("請全選複製以下 TSV：", tsv);
+          });
+        } else {
+          window.prompt("請全選複製以下 TSV：", tsv);
+        }
+      }
+
+      // ============================================================
+      // 事件綁定
+      // ============================================================
+      document.querySelectorAll("[data-select-user]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectUser(btn.getAttribute("data-select-user"), false);
+        });
+      });
+
+      document.querySelectorAll("[data-switch-user]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const nextUser = btn.getAttribute("data-switch-user");
+          if (nextUser === currentUser) return;
+          selectUser(nextUser, false);
+        });
+      });
+
+      document.getElementById("tabStore").addEventListener("click", function () {
+        switchView("store");
+      });
+
+      document.getElementById("tabCards").addEventListener("click", function () {
+        switchView("cards");
+      });
+
+      document.getElementById("detailBackBtn").addEventListener("click", function () {
+        switchView(prevTab);
+      });
+
+      const drawerEl = document.getElementById("settingsDrawer");
+      document.getElementById("syncToggleBtn").addEventListener("click", function () {
+        drawerEl.classList.toggle("open");
+        postEmbedHeight();
+      });
+      document.getElementById("closeDrawerBtn").addEventListener("click", function () {
+        drawerEl.classList.remove("open");
+        postEmbedHeight();
+      });
+
+      document.getElementById("saveSettingsBtn").addEventListener("click", function () {
+        const rateVal = Number(document.getElementById("rateInput").value);
+        if (Number.isFinite(rateVal) && rateVal >= 20 && rateVal <= 60) {
+          state.rate = Math.round(rateVal * 10) / 10;
+          saveState();
+        }
+        gasConfig = {
+          url: document.getElementById("gasUrlInput").value.trim() || DEFAULT_GAS_URL,
+          pass: document.getElementById("gasPassInput").value.trim()
+        };
+        saveGasConfig(gasConfig);
+        updateSyncBadge();
+        renderCurrentView();
+        if (hasGasConfig()) {
+          pullFromCloud(false);
+        } else {
+          showToast("已儲存匯率設定（純本機模式）");
+        }
+      });
+
+      document.getElementById("pullCloudBtn").addEventListener("click", function () {
+        pullFromCloud(false);
+      });
+
+      document.getElementById("retryPendingBtn").addEventListener("click", function () {
+        retryPendingUploads();
+      });
+
+      document.getElementById("copyTsvBtn").addEventListener("click", copyLogsAsTsv);
+
+      document.getElementById("clearAllBtn").addEventListener("click", function () {
+        if (!window.confirm("確定要清空「" + currentUser + "」所有卡片的累積紀錄嗎？（不會影響另一人的紀錄）")) return;
+        clearLogsByScope(null);
+      });
+
+      document.getElementById("modePresetBtn").addEventListener("click", function () {
+        state.storeMode = "preset";
+        saveState();
+        renderStoreView();
+      });
+
+      document.getElementById("modeCustomBtn").addEventListener("click", function () {
+        state.storeMode = "custom";
+        saveState();
+        renderStoreView();
+      });
+
+      document.getElementById("storeSelect").addEventListener("change", function (e) {
+        state.selectedStoreId = e.target.value;
+        saveState();
+        renderStoreView();
+      });
+
+      document.getElementById("customStoreInput").addEventListener("input", function (e) {
+        state.customStoreName = e.target.value;
+        saveState();
+      });
+
+      document.getElementById("customChannelChips").addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-ch]");
+        if (!btn) return;
+        const ch = btn.getAttribute("data-ch");
+        const idx = state.customChannels.indexOf(ch);
+        if (idx === -1) state.customChannels.push(ch);
+        else state.customChannels.splice(idx, 1);
+        saveState();
+        renderStoreView();
+      });
+
+      document.getElementById("estKrwInput").addEventListener("input", function () {
+        renderStoreView();
+      });
+
+      document.getElementById("clearEstBtn").addEventListener("click", function () {
+        document.getElementById("estKrwInput").value = "";
+        renderStoreView();
+      });
+
+      document.getElementById("storeRankList").addEventListener("click", function (e) {
+        const card = e.target.closest(".method-card[data-method-id]");
+        if (!card) return;
+        const methodId = card.getAttribute("data-method-id");
+        const ctx = getActiveStoreContext();
+        const estKrw = Number(document.getElementById("estKrwInput").value) || 0;
+        openMethodDetail(methodId, ctx.name, estKrw);
+      });
+
+      document.getElementById("cardsOverviewList").addEventListener("click", function (e) {
+        const card = e.target.closest(".method-card[data-method-id]");
+        if (!card) return;
+        openMethodDetail(card.getAttribute("data-method-id"), "", 0);
+      });
+
+      document.getElementById("logUnitKrw").addEventListener("click", function () {
+        state.logUnit = "KRW";
+        saveState();
+        renderDetailView();
+      });
+
+      document.getElementById("logUnitTwd").addEventListener("click", function () {
+        state.logUnit = "TWD";
+        saveState();
+        renderDetailView();
+      });
+
+      document.getElementById("logAmtInput").addEventListener("input", updateLogConvPreview);
+
+      function submitNewLog() {
+        if (!currentUser) return;
+        const method = getMethodById(activeDetailId);
+        if (!method) return;
+        const amtInput = document.getElementById("logAmtInput");
+        const rawVal = Number(amtInput.value);
+        if (!Number.isFinite(rawVal) || rawVal <= 0) {
+          amtInput.focus();
+          showToast("請輸入有效的消費金額");
+          return;
+        }
+        const twd = state.logUnit === "KRW"
+          ? Math.round((rawVal / state.rate) * 10) / 10
+          : Math.round(rawVal * 10) / 10;
+
+        const targetUser = currentUser;
+        const entry = {
+          id: getOwnerPrefix(targetUser) + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+          owner: targetUser,
+          timestamp: formatNowTimestamp(),
+          store: document.getElementById("logStoreInput").value.trim(),
+          methodId: method.id,
+          methodName: method.name,
+          rawAmount: rawVal,
+          currency: state.logUnit,
+          rate: state.rate,
+          twd: twd,
+          note: document.getElementById("logNoteInput").value.trim(),
+          _sync: hasGasConfig() ? "pending" : "local"
+        };
+
+        state.logs.unshift(entry);
+        saveState();
+        amtInput.value = "";
+        document.getElementById("logNoteInput").value = "";
+        document.getElementById("estKrwInput").value = "";
+        renderDetailView();
+        showToast("已記在「" + targetUser + "」名下 NT$" + fmtInt(twd) + (hasGasConfig() ? "，同步中…" : ""));
+
+        if (hasGasConfig()) {
+          pushSingleLog(entry, targetUser);
+        }
+      }
+
+      document.getElementById("addLogBtn").addEventListener("click", submitNewLog);
+      document.getElementById("logAmtInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") submitNewLog();
+      });
+
+      document.getElementById("clearMethodBtn").addEventListener("click", function () {
+        const m = getMethodById(activeDetailId);
+        if (!m) return;
+        if (!window.confirm("確定要歸零「" + currentUser + "」的「" + m.name + "」累積紀錄嗎？")) return;
+        clearLogsByScope(m.id);
+      });
+
+      document.getElementById("detailLogList").addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-del-id]");
+        if (!btn) return;
+        if (!window.confirm("確定刪除這筆紀錄？")) return;
+        deleteLogEntry(btn.getAttribute("data-del-id"));
+      });
+
+      document.getElementById("detailPartnerStores").addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-jump-store]");
+        if (!btn) return;
+        const storeId = btn.getAttribute("data-jump-store");
+        state.storeMode = "preset";
+        state.selectedStoreId = storeId;
+        saveState();
+        document.getElementById("storeSelect").value = storeId;
+        switchView("store");
+      });
+
+      document.getElementById("detailSpecialBar").addEventListener("click", function (e) {
+        if (e.target.id === "editCapBtn") {
+          const m = getMethodById(activeDetailId);
+          const cur = getCapTwd(m);
+          const ans = window.prompt("請輸入新的封頂刷卡台幣上限（NT$）：", String(cur));
+          if (ans === null) return;
+          const num = Number(ans);
+          if (!Number.isFinite(num) || num <= 0) {
+            showToast("請輸入有效正整數");
+            return;
+          }
+          state.customCaps[m.id] = Math.round(num);
+          saveState();
+          renderDetailView();
+          showToast("已更新「" + currentUser + "」上限為 NT$" + fmtInt(num));
+        } else if (e.target.id === "togglePxpayBtn") {
+          state.pxpayForceActive = !state.pxpayForceActive;
+          saveState();
+          renderDetailView();
+          showToast(state.pxpayForceActive ? "已手動開啟全支付 5%" : "已恢復依日期判斷");
+        }
+      });
+
+      window.addEventListener("message", function (e) {
+        if (!e.data || typeof e.data !== "object") return;
+        if (e.data.type === "PAY_SET_CONFIG" && e.data.url && e.data.pass) {
+          gasConfig = {
+            url: String(e.data.url).trim(),
+            pass: String(e.data.pass).trim()
+          };
+          saveGasConfig(gasConfig);
+          document.getElementById("gasUrlInput").value = gasConfig.url;
+          document.getElementById("gasPassInput").value = gasConfig.pass;
+          updateSyncBadge();
+          if (currentUser) pullFromCloud(true);
+        }
+      });
+
+      if (IS_EMBED && typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(postEmbedHeight);
+        ro.observe(document.body);
+      }
+
+      // ============================================================
+      // 初始化啟動
+      // ============================================================
+      document.getElementById("rateInput").value = state.rate;
+      document.getElementById("gasUrlInput").value = gasConfig.url;
+      document.getElementById("gasPassInput").value = gasConfig.pass;
+
+      initStoreDropdown();
+      updateUserUI();
+      updateSyncBadge();
+
+      if (currentUser) {
+        renderStoreView();
+        if (hasGasConfig()) {
+          pullFromCloud(true);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
